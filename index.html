@@ -120,15 +120,48 @@
     }
     .card.pending { border-color: rgba(255, 183, 77, 0.7); }
     .card.blocked { border-color: rgba(255, 82, 82, 0.7); }
+    .card.tier-free { border-left: 4px solid #1ed760; }
+    .card.tier-paid { border-left: 4px solid #ff4d4f; }
+    .card.tier-free.is-live { background: linear-gradient(135deg, rgba(30,215,96,0.10), var(--card)); border-color: rgba(30,215,96,0.55); }
+    .card.tier-paid.is-live { background: linear-gradient(135deg, rgba(255,77,79,0.12), var(--card)); border-color: rgba(255,77,79,0.65); }
+    .live-banner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
+    }
+    .live-box {
+      border-radius: 16px; padding: 14px; border: 1px solid var(--border);
+      cursor: pointer; text-align: left; width: 100%; font-family: inherit;
+    }
+    .live-box-free {
+      background: linear-gradient(145deg, rgba(30,215,96,0.16), #0d1812);
+      border-color: rgba(30,215,96,0.55); color: #eefef3;
+    }
+    .live-box-paid {
+      background: linear-gradient(145deg, rgba(255,77,79,0.18), #1b0f10);
+      border-color: rgba(255,77,79,0.65); color: #fff1f1;
+    }
+    .live-box-title {
+      display: flex; align-items: center; gap: 7px; font-size: 11px;
+      font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .live-box-val { font-size: 28px; font-weight: 900; margin-top: 6px; line-height: 1; }
+    .dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto;
+    }
+    .dot-free { background: #1ed760; box-shadow: 0 0 10px #1ed760; }
+    .dot-paid { background: #ff4d4f; box-shadow: 0 0 10px #ff4d4f; }
+    .dot-off { background: #5a6b61; }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .wrap { flex-wrap: wrap; }
     .badge {
       font-size: 10px; font-weight: 800; padding: 4px 8px;
       border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .b-green { background: var(--accent-soft); color: var(--accent); }
     .b-warn { background: var(--warn-soft); color: var(--warn); }
     .b-red { background: var(--danger-soft); color: var(--danger); }
+    .b-free-solid { background: rgba(30,215,96,0.20); color: #4dff8c; border: 1px solid rgba(30,215,96,0.5); }
+    .b-paid-solid { background: rgba(255,77,79,0.22); color: #ff7875; border: 1px solid rgba(255,77,79,0.55); }
     .meta { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 6px; word-break: break-all; }
     .mono { font-family: var(--mono); color: #cde2d4; }
     .btn {
@@ -228,13 +261,25 @@
     </div>
 
     <section id="tab-overview">
+      <div class="live-banner">
+        <button id="liveFreeCard" class="live-box live-box-free" type="button">
+          <div class="live-box-title"><span class="dot dot-free"></span> Free Live Now</div>
+          <div id="stLiveFree" class="live-box-val" style="color:#4dff8c;">0</div>
+          <div class="meta" style="margin-top:4px;color:#b8e8c8;">Using app right now &bull; Free/Trial</div>
+        </button>
+        <button id="livePaidCard" class="live-box live-box-paid" type="button">
+          <div class="live-box-title"><span class="dot dot-paid"></span> Paid Live Now</div>
+          <div id="stLivePaid" class="live-box-val" style="color:#ff7875;">0</div>
+          <div class="meta" style="margin-top:4px;color:#f5c2c2;">Using app right now &bull; Active Paid</div>
+        </button>
+      </div>
       <div class="stats">
-        <div class="stat"><div class="stat-label">Users</div><div id="stUsers" class="stat-val" style="color:var(--accent)">0</div></div>
+        <div class="stat"><div class="stat-label">Total Live</div><div id="stLiveTotal" class="stat-val" style="color:var(--text)">0</div></div>
+        <div class="stat"><div class="stat-label">Total Users</div><div id="stUsers" class="stat-val" style="color:var(--accent)">0</div></div>
         <div class="stat"><div class="stat-label">Locked / Banned</div><div id="stBlocked" class="stat-val" style="color:var(--danger)">0</div></div>
         <div class="stat"><div class="stat-label">Pending Pay</div><div id="stPending" class="stat-val" style="color:var(--warn)">0</div></div>
         <div class="stat"><div class="stat-label">Revenue (PKR)</div><div id="stRevenue" class="stat-val">Rs. 0</div></div>
-        <div class="stat"><div class="stat-label">Trial Locks</div><div id="stTrials" class="stat-val">0</div></div>
-        <div class="stat"><div class="stat-label">Active Paid</div><div id="stPaid" class="stat-val" style="color:var(--accent)">0</div></div>
+        <div class="stat"><div class="stat-label">Active Paid</div><div id="stPaid" class="stat-val" style="color:#ff7875">0</div></div>
       </div>
       <div class="card">
         <div class="row wrap">
@@ -261,6 +306,14 @@
 
     <section id="tab-users" class="hidden">
       <div class="field"><input id="userSearch" type="search" placeholder="Search email, phone, device ID, IP..." /></div>
+      <div class="chips" id="userFilters">
+        <button class="chip active" data-ufilter="ALL">All</button>
+        <button class="chip" data-ufilter="LIVE">Live Now</button>
+        <button class="chip" data-ufilter="FREE_LIVE" style="border-color:rgba(30,215,96,0.5);color:#4dff8c;">Free Live</button>
+        <button class="chip" data-ufilter="PAID_LIVE" style="border-color:rgba(255,77,79,0.55);color:#ff7875;">Paid Live</button>
+        <button class="chip" data-ufilter="FREE">Free</button>
+        <button class="chip" data-ufilter="PAID">Paid</button>
+      </div>
       <div id="usersList"></div>
     </section>
 
@@ -310,11 +363,26 @@
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const fmtDate = (ms) => (!ms || ms <= 0) ? "Not set" : new Date(ms).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
+    const ONLINE_WINDOW_MS = 150000;
     let users = [];
     let payments = [];
     let trials = [];
     let payFilter = "ALL";
+    let userFilter = "ALL";
     let unsubs = [];
+
+    const isPaidUser = (u, now) => ["basic_399", "pro_999", "ultra_1999"].includes(u.plan) && !u.locked && u.status !== "banned" && (u.expiresAtMs || 0) > now;
+    const isLiveUser = (u, now) => Boolean(u.online) && (now - Number(u.lastActiveAtMs || 0)) <= ONLINE_WINDOW_MS;
+    const fmtAgo = (ms, now) => {
+      if (!ms || ms <= 0) return "Never";
+      const sec = Math.max(0, Math.floor((now - ms) / 1000));
+      if (sec < 60) return `${sec}s ago`;
+      const min = Math.floor(sec / 60);
+      if (min < 60) return `${min}m ago`;
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return `${hr}h ago`;
+      return `${Math.floor(hr / 24)}d ago`;
+    };
 
     let toastTimer;
     function toast(msg) {
@@ -411,13 +479,17 @@
       const revenue = payments.filter((p) => p.status === "APPROVED").reduce((s, p) => s + Number(p.amountPkr || 0), 0);
       const pendingList = payments.filter((p) => p.status === "PENDING");
       const blockedCount = users.filter((u) => u.locked || u.status === "banned").length;
-      const paidActive = users.filter((u) => ["basic_399", "pro_999", "ultra_1999"].includes(u.plan) && !u.locked && u.status !== "banned" && (u.expiresAtMs || 0) > now).length;
+      const paidActive = users.filter((u) => isPaidUser(u, now)).length;
+      const liveFreeCount = users.filter((u) => isLiveUser(u, now) && !isPaidUser(u, now)).length;
+      const livePaidCount = users.filter((u) => isLiveUser(u, now) && isPaidUser(u, now)).length;
 
+      $("stLiveFree").textContent = liveFreeCount;
+      $("stLivePaid").textContent = livePaidCount;
+      $("stLiveTotal").textContent = liveFreeCount + livePaidCount;
       $("stUsers").textContent = users.length;
       $("stBlocked").textContent = blockedCount;
       $("stPending").textContent = pendingList.length;
       $("stRevenue").textContent = `Rs. ${revenue.toLocaleString("en-PK")}`;
-      $("stTrials").textContent = trials.length;
       $("stPaid").textContent = paidActive;
 
       $("overviewPending").innerHTML = pendingList.length
@@ -435,22 +507,46 @@
 
       const uq = ($("userSearch").value || "").trim().toLowerCase();
       const filteredUsers = users.filter((u) => {
+        const paid = isPaidUser(u, now);
+        const live = isLiveUser(u, now);
+        if (userFilter === "LIVE" && !live) return false;
+        if (userFilter === "FREE_LIVE" && !(live && !paid)) return false;
+        if (userFilter === "PAID_LIVE" && !(live && paid)) return false;
+        if (userFilter === "FREE" && paid) return false;
+        if (userFilter === "PAID" && !paid) return false;
         if (!uq) return true;
         return [u.email, u.phoneMasked, u.deviceIdHash, u.lastIp, u.plan, u.status]
           .some((x) => String(x || "").toLowerCase().includes(uq));
+      }).sort((a, b) => {
+        const la = isLiveUser(a, now) ? 1 : 0;
+        const lb = isLiveUser(b, now) ? 1 : 0;
+        if (lb !== la) return lb - la;
+        return (b.lastActiveAtMs || 0) - (a.lastActiveAtMs || 0);
       });
+
       $("usersList").innerHTML = filteredUsers.length ? filteredUsers.map((u) => {
         const blocked = Boolean(u.locked || u.status === "banned");
+        const paid = isPaidUser(u, now);
+        const live = isLiveUser(u, now);
         const expired = (u.expiresAtMs || 0) > 0 && u.expiresAtMs < now;
-        const badgeCls = blocked ? "b-red" : expired ? "b-warn" : "b-green";
-        return `<div class="card ${blocked ? "blocked" : ""}">
-          <div class="row">
-            <strong style="word-break:break-all;">${esc(u.email || u.phoneMasked || u.id)}</strong>
-            <span class="badge ${badgeCls}">${esc((u.status || "active").toUpperCase())}</span>
+        const tierCls = paid ? "tier-paid" : "tier-free";
+        const dotCls = live ? (paid ? "dot-paid" : "dot-free") : "dot-off";
+        const tierBadgeCls = paid ? "b-paid-solid" : "b-free-solid";
+        const tierLabel = paid ? (live ? "LIVE • PAID" : "PAID") : (live ? "LIVE • FREE" : "FREE");
+        const liveText = live
+          ? `<strong style="color:${paid ? "#ff7875" : "#4dff8c"};">Using app right now</strong>`
+          : `Last seen: ${esc(fmtAgo(Number(u.lastActiveAtMs || 0), now))}`;
+        return `<div class="card ${tierCls} ${live ? "is-live" : ""} ${blocked ? "blocked" : ""}">
+          <div class="row wrap">
+            <strong style="word-break:break-all;display:inline-flex;align-items:center;gap:7px;">
+              <span class="dot ${dotCls}"></span>${esc(u.email || u.phoneMasked || u.id)}
+            </strong>
+            <span class="badge ${tierBadgeCls}">${esc(tierLabel)}</span>
           </div>
           <div class="meta">
+            Status: ${liveText} &bull; Account: <span class="mono">${esc((u.status || "active").toUpperCase())}</span><br/>
             Phone: ${esc(u.phoneMasked)} &bull; Plan: <span class="mono">${esc(u.plan)}</span> (${Number(u.maxNumbers || 1)} slots)<br/>
-            Expiry: <strong style="color:${expired ? "var(--danger)" : "var(--accent)"}">${esc(fmtDate(u.expiresAtMs))}</strong><br/>
+            Expiry: <strong style="color:${expired ? "var(--danger)" : (paid ? "#ff7875" : "var(--accent)")}">${esc(fmtDate(u.expiresAtMs))}</strong><br/>
             Public IP: <span class="mono">${esc(u.lastIp)}</span> <button class="copy-btn" data-copy="${esc(u.lastIp)}">Copy</button><br/>
             Device ID: <span class="mono">${esc(u.deviceIdHash)}</span> <button class="copy-btn" data-copy="${esc(u.deviceIdHash)}">Copy</button>
           </div>
@@ -579,8 +675,33 @@
       });
     });
 
+    const selectUserFilter = (f) => {
+      userFilter = f;
+      document.querySelectorAll("#userFilters .chip").forEach((x) => x.classList.toggle("active", x.dataset.ufilter === f));
+      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x.dataset.tab === "users"));
+      ["overview", "payments", "users", "config"].forEach((k) => $(`tab-${k}`).classList.toggle("hidden", k !== "users"));
+      renderAll();
+    };
+
+    document.querySelectorAll("#userFilters .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        userFilter = c.dataset.ufilter;
+        document.querySelectorAll("#userFilters .chip").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        renderAll();
+      });
+    });
+
+    $("liveFreeCard").addEventListener("click", () => selectUserFilter("FREE_LIVE"));
+    $("livePaidCard").addEventListener("click", () => selectUserFilter("PAID_LIVE"));
+
     $("paySearch").addEventListener("input", renderAll);
     $("userSearch").addEventListener("input", renderAll);
+
+    // Re-evaluate live presence window every 15s even without new Firestore snapshots
+    setInterval(() => {
+      if (!$("appScreen").classList.contains("hidden")) renderAll();
+    }, 15000);
 
     $("saveCfgBtn").addEventListener("click", async () => {
       try {
