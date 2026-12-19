@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GhostLink Admin Console</title>
+  <style>
+    :root {
+      --bg: #070b09;
+      --bg-2: #0f1612;
+      --card: #131c17;
+      --card-2: #18231d;
+      --border: #223229;
+      --text: #eef6f0;
+      --muted: #93a89a;
+      --accent: #1ed760;
+      --accent-soft: rgba(30, 215, 96, 0.14);
+      --danger: #ff5252;
+      --danger-soft: rgba(255, 82, 82, 0.14);
+      --warn: #ffb74d;
+      --warn-soft: rgba(255, 183, 77, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #102619 0%, var(--bg) 42%);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+    .hidden { display: none !important; }
+    .container { max-width: 820px; margin: 0 auto; padding: 14px 14px 84px; }
+    .auth-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .brand-dot {
+      width: 56px; height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(30, 215, 96, 0.4);
+      display: grid; place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 24px;
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 8px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 8px 0 12px;
+    }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--accent); font-weight: 700; margin-top: 3px;
+    }
+    .live-pill::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    }
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 6px; background: var(--bg-2); padding: 5px;
+      border-radius: 14px; border: 1px solid var(--border);
+      position: sticky; top: 8px; z-index: 10;
+      margin-bottom: 14px;
+    }
+    .tab {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 700; padding: 11px 4px;
+      border-radius: 10px; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #05140b; }
+    .stats {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 10px; margin-bottom: 14px;
+    }
+    @media (min-width: 600px) {
+      .stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 6px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 11px;
+    }
+    .card.pending { border-color: rgba(255, 183, 77, 0.7); }
+    .card.blocked { border-color: rgba(255, 82, 82, 0.7); }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .wrap { flex-wrap: wrap; }
+    .badge {
+      font-size: 10px; font-weight: 800; padding: 4px 8px;
+      border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .b-green { background: var(--accent-soft); color: var(--accent); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+    .meta { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 6px; word-break: break-all; }
+    .mono { font-family: var(--mono); color: #cde2d4; }
+    .btn {
+      min-height: 42px; padding: 0 14px; border-radius: 11px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1px solid transparent; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: var(--accent); color: #05140b; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline-danger { background: transparent; border-color: rgba(255,82,82,0.55); color: var(--danger); }
+    .btn-full { width: 100%; min-height: 48px; }
+    .btn-sm { min-height: 38px; padding: 0 10px; font-size: 12px; border-radius: 9px; flex: 1 1 auto; }
+    .actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--muted); border-radius: 999px;
+      padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .field { margin-bottom: 11px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input {
+      width: 100%; min-height: 46px; padding: 10px 12px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 12px; color: var(--text); font-size: 14px;
+    }
+    input:focus { outline: none; border-color: var(--accent); }
+    .err-banner {
+      background: var(--danger-soft); border: 1px solid var(--danger);
+      color: #ffd3d3; border-radius: 12px; padding: 10px 12px;
+      font-size: 12px; margin-bottom: 12px; word-break: break-word;
+    }
+    .empty { color: var(--muted); text-align: center; padding: 26px 12px; font-size: 13px; }
+    .copy-btn {
+      background: transparent; border: 0; color: var(--accent);
+      font-size: 11px; font-weight: 700; padding: 2px 6px; cursor: pointer;
+    }
+    #toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #1c2b22; border: 1px solid var(--accent); color: var(--text);
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45); z-index: 99; max-width: 92vw;
+    }
+  </style>
+</head>
+<body>
+  <div id="authScreen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand-dot">GL</div>
+      <h1>GhostLink Admin</h1>
+      <p id="authSubtitle" class="sub">
+        Owner-only live web console connected directly to GhostLink Firestore. No APK build required.
+      </p>
+      <div id="authError" class="err-banner hidden"></div>
+      <div style="margin-top: 18px; display: grid; gap: 10px;">
+        <button id="signInBtn" class="btn btn-primary btn-full">Sign in with Owner Google Account</button>
+        <button id="authSignOutBtn" class="btn btn-outline btn-full hidden">Sign Out &amp; Switch Account</button>
+      </div>
+      <p class="sub" style="margin-top: 16px; font-size: 11px;">
+        Restricted strictly to verified owner email <span class="mono">zongpayment95@gmail.com</span>.
+      </p>
+    </div>
+  </div>
+
+  <div id="appScreen" class="container hidden">
+    <div class="topbar">
+      <div>
+        <h1>GhostLink Admin</h1>
+        <div id="ownerEmail" class="live-pill">LIVE</div>
+      </div>
+      <button id="signOutBtn" class="btn btn-outline btn-sm" style="flex: 0 0 auto;">Sign Out</button>
+    </div>
+
+    <div id="syncError" class="err-banner hidden"></div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="payments">Payments</button>
+      <button class="tab" data-tab="users">Users</button>
+      <button class="tab" data-tab="config">Config</button>
+    </div>
+
+    <section id="tab-overview">
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Users</div><div id="stUsers" class="stat-val" style="color:var(--accent)">0</div></div>
+        <div class="stat"><div class="stat-label">Locked / Banned</div><div id="stBlocked" class="stat-val" style="color:var(--danger)">0</div></div>
+        <div class="stat"><div class="stat-label">Pending Pay</div><div id="stPending" class="stat-val" style="color:var(--warn)">0</div></div>
+        <div class="stat"><div class="stat-label">Revenue (PKR)</div><div id="stRevenue" class="stat-val">Rs. 0</div></div>
+        <div class="stat"><div class="stat-label">Trial Locks</div><div id="stTrials" class="stat-val">0</div></div>
+        <div class="stat"><div class="stat-label">Active Paid</div><div id="stPaid" class="stat-val" style="color:var(--accent)">0</div></div>
+      </div>
+      <div class="card">
+        <div class="row wrap">
+          <div>
+            <strong>Quick Export</strong>
+            <div class="meta">Download live users &amp; payments backup from browser.</div>
+          </div>
+          <button id="exportCsvBtn" class="btn btn-outline btn-sm" style="flex:0 0 auto;">Export CSV</button>
+        </div>
+      </div>
+      <div id="overviewPending"></div>
+    </section>
+
+    <section id="tab-payments" class="hidden">
+      <div class="field"><input id="paySearch" type="search" placeholder="Search TID, sender, email, IP..." /></div>
+      <div class="chips" id="payFilters">
+        <button class="chip active" data-filter="ALL">All</button>
+        <button class="chip" data-filter="PENDING">Pending</button>
+        <button class="chip" data-filter="APPROVED">Approved</button>
+        <button class="chip" data-filter="REJECTED">Rejected</button>
+      </div>
+      <div id="paymentsList"></div>
+    </section>
+
+    <section id="tab-users" class="hidden">
+      <div class="field"><input id="userSearch" type="search" placeholder="Search email, phone, device ID, IP..." /></div>
+      <div id="usersList"></div>
+    </section>
+
+    <section id="tab-config" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:16px;">Live Receiving Accounts &amp; Updates</h3>
+        <div class="field"><label for="cfgNpHandle">NayaPay IBAN / ID</label><input id="cfgNpHandle" /></div>
+        <div class="field"><label for="cfgNpTitle">NayaPay &amp; Easypaisa Title</label><input id="cfgNpTitle" /></div>
+        <div class="field"><label for="cfgJcNum">Easypaisa / JazzCash Number</label><input id="cfgJcNum" /></div>
+        <div class="field"><label for="cfgWa">Support WhatsApp</label><input id="cfgWa" /></div>
+        <div class="field"><label for="cfgGh">GitHub Repo URL</label><input id="cfgGh" /></div>
+        <button id="saveCfgBtn" class="btn btn-primary btn-full">Push Live Config to All Users</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, onAuthStateChanged,
+      signInWithPopup, signInWithRedirect, getRedirectResult, signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, onSnapshot,
+      getDoc, setDoc, updateDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const OWNER_EMAIL = "zongpayment95@gmail.com";
+    const DATABASE_ID = "ai-studio-android-ghostlin-4ce8f757-ed69-4243-afd3-2df08a9eb5ed";
+    const firebaseConfig = {
+      apiKey: "AIzaSyCFGsuZywfJPk1p_UCJuMs7hb9F1gIdVh4",
+      authDomain: "gen-lang-client-0740207776.firebaseapp.com",
+      projectId: "gen-lang-client-0740207776",
+      storageBucket: "gen-lang-client-0740207776.firebasestorage.app",
+      messagingSenderId: "219090974154"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app, DATABASE_ID);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmtDate = (ms) => (!ms || ms <= 0) ? "Not set" : new Date(ms).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
+    let users = [];
+    let payments = [];
+    let trials = [];
+    let payFilter = "ALL";
+    let unsubs = [];
+
+    let toastTimer;
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function showSyncErr(msg) {
+      const el = $("syncError");
+      if (!msg) { el.classList.add("hidden"); return; }
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function showAuthErr(msg) {
+      const el = $("authError");
+      if (!msg) { el.classList.add("hidden"); return; }
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function stopListeners() {
+      unsubs.forEach((fn) => fn());
+      unsubs = [];
+    }
+
+    function startListeners() {
+      stopListeners();
+      showSyncErr("");
+      const onErr = (label) => (err) => {
+        showSyncErr(`${label}: ${err.message || err.code}`);
+      };
+
+      unsubs.push(onSnapshot(collection(db, "users"), (snap) => {
+        users = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.expiresAtMs || 0) - (a.expiresAtMs || 0));
+        renderAll();
+      }, onErr("Users sync error")));
+
+      unsubs.push(onSnapshot(collection(db, "paymentRequests"), (snap) => {
+        payments = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => {
+            if (a.status === "PENDING" && b.status !== "PENDING") return -1;
+            if (b.status === "PENDING" && a.status !== "PENDING") return 1;
+            return (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0);
+          });
+        renderAll();
+      }, onErr("Payments sync error")));
+
+      unsubs.push(onSnapshot(collection(db, "trialRegistry"), (snap) => {
+        trials = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, onErr("Trials sync error")));
+
+      unsubs.push(onSnapshot(doc(db, "appConfig", "payments"), (snap) => {
+        const d = snap.exists() ? snap.data() : {};
+        $("cfgNpHandle").value = d.nayaPayHandle || "PK92NAYA1234503421302311";
+        $("cfgNpTitle").value = d.nayaPayTitle || "GhostLink Official";
+        $("cfgJcNum").value = d.jazzCashNumber || "03243435286";
+        $("cfgWa").value = d.supportWhatsApp || "+923243435286";
+        $("cfgGh").value = d.githubRepoUrl || "https://github.com/PRINCE99418/Ghost-link";
+      }, onErr("Config sync error")));
+    }
+
+    function paymentCard(p) {
+      const badgeCls = p.status === "APPROVED" ? "b-green" : p.status === "REJECTED" ? "b-red" : "b-warn";
+      const btns = p.status === "PENDING"
+        ? `<div class="actions">
+            <button class="btn btn-primary btn-sm" data-approve="${esc(p.tid)}">Approve</button>
+            <button class="btn btn-danger btn-sm" data-reject="${esc(p.tid)}">Reject</button>
+          </div>`
+        : "";
+      return `<div class="card ${p.status === "PENDING" ? "pending" : ""}">
+        <div class="row">
+          <strong class="mono">TID: ${esc(p.tid)}</strong>
+          <span class="badge ${badgeCls}">${esc(p.status)}</span>
+        </div>
+        <div style="margin-top:6px;font-weight:700;">${esc(p.planLabel)} &bull; Rs. ${Number(p.amountPkr || 0)} &bull; ${esc(p.senderName)}</div>
+        <div class="meta">
+          Method: ${esc(p.method)} &bull; Days: ${Number(p.planDays || 30)}<br/>
+          Email: ${esc(p.email)} &bull; Phone: ${esc(p.userNumberMasked)}<br/>
+          IP: <span class="mono">${esc(p.ipAddress)}</span> <button class="copy-btn" data-copy="${esc(p.ipAddress)}">Copy</button><br/>
+          Device: <span class="mono">${esc(p.deviceIdHash)}</span> <button class="copy-btn" data-copy="${esc(p.deviceIdHash)}">Copy</button>
+        </div>
+        ${btns}
+      </div>`;
+    }
+
+    function renderAll() {
+      const now = Date.now();
+      const revenue = payments.filter((p) => p.status === "APPROVED").reduce((s, p) => s + Number(p.amountPkr || 0), 0);
+      const pendingList = payments.filter((p) => p.status === "PENDING");
+      const blockedCount = users.filter((u) => u.locked || u.status === "banned").length;
+      const paidActive = users.filter((u) => ["basic_399", "pro_999", "ultra_1999"].includes(u.plan) && !u.locked && u.status !== "banned" && (u.expiresAtMs || 0) > now).length;
+
+      $("stUsers").textContent = users.length;
+      $("stBlocked").textContent = blockedCount;
+      $("stPending").textContent = pendingList.length;
+      $("stRevenue").textContent = `Rs. ${revenue.toLocaleString("en-PK")}`;
+      $("stTrials").textContent = trials.length;
+      $("stPaid").textContent = paidActive;
+
+      $("overviewPending").innerHTML = pendingList.length
+        ? `<h3 style="margin:12px 2px 8px;font-size:15px;">Pending Verification (${pendingList.length})</h3>` + pendingList.slice(0, 5).map(paymentCard).join("")
+        : `<div class="card empty">No pending payments right now.</div>`;
+
+      const pq = ($("paySearch").value || "").trim().toLowerCase();
+      const filteredPay = payments.filter((p) => {
+        if (payFilter !== "ALL" && p.status !== payFilter) return false;
+        if (!pq) return true;
+        return [p.tid, p.senderName, p.email, p.ipAddress, p.userNumberMasked, p.planLabel]
+          .some((x) => String(x || "").toLowerCase().includes(pq));
+      });
+      $("paymentsList").innerHTML = filteredPay.length ? filteredPay.map(paymentCard).join("") : `<div class="card empty">No matching payment requests.</div>`;
+
+      const uq = ($("userSearch").value || "").trim().toLowerCase();
+      const filteredUsers = users.filter((u) => {
+        if (!uq) return true;
+        return [u.email, u.phoneMasked, u.deviceIdHash, u.lastIp, u.plan, u.status]
+          .some((x) => String(x || "").toLowerCase().includes(uq));
+      });
+      $("usersList").innerHTML = filteredUsers.length ? filteredUsers.map((u) => {
+        const blocked = Boolean(u.locked || u.status === "banned");
+        const expired = (u.expiresAtMs || 0) > 0 && u.expiresAtMs < now;
+        const badgeCls = blocked ? "b-red" : expired ? "b-warn" : "b-green";
+        return `<div class="card ${blocked ? "blocked" : ""}">
+          <div class="row">
+            <strong style="word-break:break-all;">${esc(u.email || u.phoneMasked || u.id)}</strong>
+            <span class="badge ${badgeCls}">${esc((u.status || "active").toUpperCase())}</span>
+          </div>
+          <div class="meta">
+            Phone: ${esc(u.phoneMasked)} &bull; Plan: <span class="mono">${esc(u.plan)}</span> (${Number(u.maxNumbers || 1)} slots)<br/>
+            Expiry: <strong style="color:${expired ? "var(--danger)" : "var(--accent)"}">${esc(fmtDate(u.expiresAtMs))}</strong><br/>
+            Public IP: <span class="mono">${esc(u.lastIp)}</span> <button class="copy-btn" data-copy="${esc(u.lastIp)}">Copy</button><br/>
+            Device ID: <span class="mono">${esc(u.deviceIdHash)}</span> <button class="copy-btn" data-copy="${esc(u.deviceIdHash)}">Copy</button>
+          </div>
+          <div class="actions">
+            <button class="btn btn-outline btn-sm" data-lock="${esc(u.userId || u.id)}" data-next="${u.locked ? "0" : "1"}">${u.locked ? "Unlock" : "Lock"}</button>
+            <button class="btn btn-outline btn-sm" data-ext="${esc(u.userId || u.id)}" data-days="7">+7d</button>
+            <button class="btn btn-outline btn-sm" data-ext="${esc(u.userId || u.id)}" data-days="30">+30d</button>
+            <button class="btn btn-outline btn-sm" data-plan="${esc(u.userId || u.id)}" data-pid="pro_999" data-slots="2">Pro</button>
+            <button class="btn btn-outline btn-sm" data-plan="${esc(u.userId || u.id)}" data-pid="ultra_1999" data-slots="3">Ultra</button>
+            <button class="btn btn-outline-danger btn-sm" data-ban="${esc(u.userId || u.id)}">Ban</button>
+          </div>
+        </div>`;
+      }).join("") : `<div class="card empty">No matching users.</div>`;
+    }
+
+    async function handleAction(e) {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      try {
+        if (btn.dataset.copy !== undefined) {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          toast("Copied!");
+          return;
+        }
+        if (btn.dataset.approve) {
+          const p = payments.find((x) => x.tid === btn.dataset.approve);
+          if (!p) return;
+          await updateDoc(doc(db, "paymentRequests", p.tid), {
+            status: "APPROVED",
+            adminNote: "Approved via GhostLink Web Admin",
+            updatedAt: serverTimestamp()
+          });
+          const maxNums = p.planId === "ultra_1999" ? 3 : p.planId === "pro_999" ? 2 : 1;
+          const uRef = doc(db, "users", p.userId);
+          if ((await getDoc(uRef)).exists()) {
+            await updateDoc(uRef, {
+              plan: p.planId,
+              status: "active",
+              locked: false,
+              maxNumbers: maxNums,
+              expiresAtMs: Date.now() + Math.max(1, Number(p.planDays || 30)) * 86400000,
+              updatedAt: serverTimestamp()
+            });
+          }
+          toast(`Approved ${p.tid}`);
+          return;
+        }
+        if (btn.dataset.reject) {
+          const tid = btn.dataset.reject;
+          await updateDoc(doc(db, "paymentRequests", tid), {
+            status: "REJECTED",
+            adminNote: "TID not matched",
+            updatedAt: serverTimestamp()
+          });
+          toast(`Rejected ${tid}`);
+          return;
+        }
+        if (btn.dataset.lock) {
+          const locked = btn.dataset.next === "1";
+          await updateDoc(doc(db, "users", btn.dataset.lock), {
+            locked,
+            status: locked ? "locked" : "active",
+            updatedAt: serverTimestamp()
+          });
+          toast(locked ? "User locked" : "User unlocked");
+          return;
+        }
+        if (btn.dataset.ext) {
+          const uid = btn.dataset.ext;
+          const days = Number(btn.dataset.days || 7);
+          const u = users.find((x) => (x.userId || x.id) === uid);
+          const base = Math.max(u?.expiresAtMs || 0, Date.now());
+          await updateDoc(doc(db, "users", uid), {
+            expiresAtMs: base + days * 86400000,
+            status: "active",
+            locked: false,
+            updatedAt: serverTimestamp()
+          });
+          toast(`Added +${days} days`);
+          return;
+        }
+        if (btn.dataset.plan) {
+          await updateDoc(doc(db, "users", btn.dataset.plan), {
+            plan: btn.dataset.pid,
+            maxNumbers: Number(btn.dataset.slots || 2),
+            expiresAtMs: Date.now() + 30 * 86400000,
+            status: "active",
+            locked: false,
+            updatedAt: serverTimestamp()
+          });
+          toast(`Granted ${btn.dataset.pid} (30d)`);
+          return;
+        }
+        if (btn.dataset.ban) {
+          if (!confirm("Ban this user and clear their expiry immediately?")) return;
+          await updateDoc(doc(db, "users", btn.dataset.ban), {
+            locked: true,
+            status: "banned",
+            expiresAtMs: 0,
+            updatedAt: serverTimestamp()
+          });
+          toast("User banned");
+        }
+      } catch (err) {
+        toast("Action failed");
+        showSyncErr(err.message || String(err));
+      }
+    }
+
+    document.body.addEventListener("click", handleAction);
+
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        ["overview", "payments", "users", "config"].forEach((k) => $(`tab-${k}`).classList.toggle("hidden", k !== t.dataset.tab));
+      });
+    });
+
+    document.querySelectorAll("#payFilters .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll("#payFilters .chip").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        payFilter = c.dataset.filter;
+        renderAll();
+      });
+    });
+
+    $("paySearch").addEventListener("input", renderAll);
+    $("userSearch").addEventListener("input", renderAll);
+
+    $("saveCfgBtn").addEventListener("click", async () => {
+      try {
+        await setDoc(doc(db, "appConfig", "payments"), {
+          nayaPayHandle: $("cfgNpHandle").value.trim().slice(0, 80),
+          nayaPayTitle: $("cfgNpTitle").value.trim().slice(0, 80),
+          jazzCashNumber: $("cfgJcNum").value.trim().slice(0, 40),
+          supportWhatsApp: $("cfgWa").value.trim().slice(0, 40),
+          githubRepoUrl: $("cfgGh").value.trim().slice(0, 200),
+          updatedAt: serverTimestamp()
+        });
+        toast("Live config pushed to all users!");
+      } catch (err) {
+        showSyncErr(err.message || String(err));
+      }
+    });
+
+    $("exportCsvBtn").addEventListener("click", () => {
+      const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [
+        ["email", "phoneMasked", "plan", "status", "locked", "maxNumbers", "expiresAt", "lastIp", "deviceIdHash"].join(","),
+        ...users.map((u) => [u.email, u.phoneMasked, u.plan, u.status, u.locked, u.maxNumbers, fmtDate(u.expiresAtMs), u.lastIp, u.deviceIdHash].map(q).join(","))
+      ];
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ghostlink-users-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast("Users CSV downloaded");
+    });
+
+    $("signInBtn").addEventListener("click", async () => {
+      showAuthErr("");
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") {
+          await signInWithRedirect(auth, provider);
+        } else {
+          showAuthErr(err.message || err.code);
+        }
+      }
+    });
+
+    const doSignOut = async () => { stopListeners(); await signOut(auth); };
+    $("signOutBtn").addEventListener("click", doSignOut);
+    $("authSignOutBtn").addEventListener("click", doSignOut);
+
+    getRedirectResult(auth).catch((err) => showAuthErr(err.message || err.code));
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        stopListeners();
+        $("appScreen").classList.add("hidden");
+        $("authScreen").classList.remove("hidden");
+        $("signInBtn").classList.remove("hidden");
+        $("authSignOutBtn").classList.add("hidden");
+        $("authSubtitle").textContent = "Owner-only live web console connected directly to GhostLink Firestore. No APK build required.";
+        return;
+      }
+      const isOwner = user.emailVerified && String(user.email || "").toLowerCase() === OWNER_EMAIL;
+      if (!isOwner) {
+        stopListeners();
+        $("appScreen").classList.add("hidden");
+        $("authScreen").classList.remove("hidden");
+        $("signInBtn").classList.add("hidden");
+        $("authSignOutBtn").classList.remove("hidden");
+        $("authSubtitle").textContent = `Access Denied — ${user.email} is not authorized. Sign in with ${OWNER_EMAIL}.`;
+        showAuthErr("Blocked by owner allowlist and server-side Firestore Security Rules.");
+        return;
+      }
+      showAuthErr("");
+      $("authScreen").classList.add("hidden");
+      $("appScreen").classList.remove("hidden");
+      $("ownerEmail").textContent = `LIVE • ${user.email}`;
+      startListeners();
+    });
+  </script>
+</body>
+</html>
