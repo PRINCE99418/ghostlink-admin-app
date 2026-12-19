@@ -196,7 +196,7 @@
         <button id="authSignOutBtn" class="btn btn-outline btn-full hidden">Sign Out &amp; Switch Account</button>
       </div>
       <p class="sub" style="margin-top: 16px; font-size: 11px;">
-        Restricted strictly to verified owner email <span class="mono">zongpayment95@gmail.com</span>.
+        Restricted strictly to the authorized administrator account.
       </p>
     </div>
   </div>
@@ -290,7 +290,7 @@
       getDoc, setDoc, updateDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const OWNER_EMAIL = "zongpayment95@gmail.com";
+    const OWNER_EMAIL_HASH = "3bb2223ae1cafb0fb34347017b4cc82833fc48b42ce493a7dd80b1403a5f1be1";
     const DATABASE_ID = "ai-studio-android-ghostlin-4ce8f757-ed69-4243-afd3-2df08a9eb5ed";
     const firebaseConfig = {
       apiKey: "AIzaSyCFGsuZywfJPk1p_UCJuMs7hb9F1gIdVh4",
@@ -632,7 +632,13 @@
 
     getRedirectResult(auth).catch((err) => showAuthErr(err.message || err.code));
 
-    onAuthStateChanged(auth, (user) => {
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    onAuthStateChanged(auth, async (user) => {
       if (!user) {
         stopListeners();
         $("appScreen").classList.add("hidden");
@@ -642,21 +648,22 @@
         $("authSubtitle").textContent = "Owner-only live web console connected directly to GhostLink Firestore. No APK build required.";
         return;
       }
-      const isOwner = user.emailVerified && String(user.email || "").toLowerCase() === OWNER_EMAIL;
+      const emailHash = await sha256Hex(String(user.email || "").trim().toLowerCase());
+      const isOwner = user.emailVerified && emailHash === OWNER_EMAIL_HASH;
       if (!isOwner) {
         stopListeners();
         $("appScreen").classList.add("hidden");
         $("authScreen").classList.remove("hidden");
         $("signInBtn").classList.add("hidden");
         $("authSignOutBtn").classList.remove("hidden");
-        $("authSubtitle").textContent = `Access Denied — ${user.email} is not authorized. Sign in with ${OWNER_EMAIL}.`;
+        $("authSubtitle").textContent = "Access Denied — this account is not authorized to view this console.";
         showAuthErr("Blocked by owner allowlist and server-side Firestore Security Rules.");
         return;
       }
       showAuthErr("");
       $("authScreen").classList.add("hidden");
       $("appScreen").classList.remove("hidden");
-      $("ownerEmail").textContent = `LIVE • ${user.email}`;
+      $("ownerEmail").textContent = "LIVE • Owner Verified";
       startListeners();
     });
 
