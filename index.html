@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#070b09" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GL Admin" />
   <title>GhostLink Admin Console</title>
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d2b1b'/%3E%3Cstop offset='100%25' stop-color='%23060a08'/%3E%3C/linearGradient%3E%3ClinearGradient id='e' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234dff8c'/%3E%3Cstop offset='100%25' stop-color='%2312a849'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)' stroke='%231ed760' stroke-opacity='.45' stroke-width='3'/%3E%3Cpath d='M64 18L26 34v28c0 24.5 16.2 46.8 38 54 21.8-7.2 38-29.5 38-54V34L64 18z' fill='%2308160e' stroke='url(%23e)' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M52 63a12 12 0 1 1 24 0v9h4v20H48V72h4v-9zm6 0v9h12v-9a6 6 0 1 0-12 0z' fill='url(%23e)'/%3E%3C/svg%3E" />
+  <link id="appleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2308160e'/%3E%3Cpath d='M64 18L26 34v28c0 24.5 16.2 46.8 38 54 21.8-7.2 38-29.5 38-54V34L64 18z' fill='%230c2215' stroke='%231ed760' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M52 63a12 12 0 1 1 24 0v9h4v20H48V72h4v-9zm6 0v9h12v-9a6 6 0 1 0-12 0z' fill='%231ed760'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #070b09;
@@ -50,16 +57,23 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     .brand-dot {
-      width: 56px; height: 56px;
+      width: 68px; height: 68px;
       margin: 0 auto 14px;
-      border-radius: 16px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(30, 215, 96, 0.4);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #0d2b1b, #060a08);
+      border: 1px solid rgba(30, 215, 96, 0.5);
       display: grid; place-items: center;
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 24px;
+      box-shadow: 0 10px 26px rgba(30, 215, 96, 0.18);
     }
+    .brand-mini {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #0d2b1b, #060a08);
+      border: 1px solid rgba(30, 215, 96, 0.45);
+      display: grid; place-items: center;
+      flex: 0 0 auto;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
     h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
     .sub { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 8px; }
     .topbar {
@@ -166,7 +180,12 @@
 <body>
   <div id="authScreen" class="auth-wrap">
     <div class="auth-card">
-      <div class="brand-dot">GL</div>
+      <div class="brand-dot" aria-label="GhostLink Admin">
+        <svg width="40" height="40" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M64 12L22 30v30c0 27 17.8 51.6 42 59.5C88.2 111.6 106 87 106 60V30L64 12z" fill="#091a10" stroke="#1ed760" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M51 62a13 13 0 1 1 26 0v10h5v22H46V72h5V62zm7 0v10h12V62a6 6 0 1 0-12 0z" fill="#1ed760"/>
+        </svg>
+      </div>
       <h1>GhostLink Admin</h1>
       <p id="authSubtitle" class="sub">
         Owner-only live web console connected directly to GhostLink Firestore. No APK build required.
@@ -184,9 +203,17 @@
 
   <div id="appScreen" class="container hidden">
     <div class="topbar">
-      <div>
-        <h1>GhostLink Admin</h1>
-        <div id="ownerEmail" class="live-pill">LIVE</div>
+      <div class="brand-row">
+        <div class="brand-mini" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M64 12L22 30v30c0 27 17.8 51.6 42 59.5C88.2 111.6 106 87 106 60V30L64 12z" fill="#091a10" stroke="#1ed760" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M51 62a13 13 0 1 1 26 0v10h5v22H46V72h5V62zm7 0v10h12V62a6 6 0 1 0-12 0z" fill="#1ed760"/>
+          </svg>
+        </div>
+        <div>
+          <h1>GhostLink Admin</h1>
+          <div id="ownerEmail" class="live-pill">LIVE</div>
+        </div>
       </div>
       <button id="signOutBtn" class="btn btn-outline btn-sm" style="flex: 0 0 auto;">Sign Out</button>
     </div>
@@ -632,6 +659,50 @@
       $("ownerEmail").textContent = `LIVE • ${user.email}`;
       startListeners();
     });
+
+    // Generate crisp 512x512 PNG Home Screen icon & Web App Manifest dynamically
+    (() => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 512; c.height = 512;
+        const g = c.getContext("2d");
+        const bg = g.createLinearGradient(0, 0, 512, 512);
+        bg.addColorStop(0, "#0e2f1d"); bg.addColorStop(1, "#060a08");
+        g.fillStyle = bg;
+        g.beginPath(); g.roundRect(0, 0, 512, 512, 112); g.fill();
+        g.strokeStyle = "rgba(30,215,96,0.55)"; g.lineWidth = 10;
+        g.beginPath(); g.roundRect(12, 12, 488, 488, 102); g.stroke();
+        g.fillStyle = "#08170e"; g.strokeStyle = "#1ed760"; g.lineWidth = 24; g.lineJoin = "round";
+        g.beginPath();
+        g.moveTo(256, 76); g.lineTo(108, 140); g.lineTo(108, 250);
+        g.bezierCurveTo(108, 344, 174, 418, 256, 444);
+        g.bezierCurveTo(338, 418, 404, 344, 404, 250);
+        g.lineTo(404, 140); g.closePath();
+        g.fill(); g.stroke();
+        g.strokeStyle = "#1ed760"; g.lineWidth = 24; g.lineCap = "round";
+        g.beginPath(); g.arc(256, 240, 44, Math.PI, 0, false); g.stroke();
+        g.fillStyle = "#1ed760";
+        g.beginPath(); g.roundRect(194, 252, 124, 96, 20); g.fill();
+        g.fillStyle = "#08170e";
+        g.beginPath(); g.arc(256, 294, 14, 0, Math.PI * 2); g.fill();
+        g.fillRect(249, 300, 14, 24);
+        const png = c.toDataURL("image/png");
+        document.getElementById("appleIcon").href = png;
+        const manifest = {
+          name: "GhostLink Admin",
+          short_name: "GL Admin",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#070b09",
+          theme_color: "#070b09",
+          icons: [{ src: png, sizes: "512x512", type: "image/png", purpose: "any maskable" }]
+        };
+        const ml = document.createElement("link");
+        ml.rel = "manifest";
+        ml.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+        document.head.appendChild(ml);
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>
