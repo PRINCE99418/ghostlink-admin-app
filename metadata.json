@@ -1,0 +1,6 @@
+{
+  "name": "GhostLink Admin",
+  "description": "Owner-only admin console for GhostLink to manage users, payment approvals, trial locks, and live payment configuration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

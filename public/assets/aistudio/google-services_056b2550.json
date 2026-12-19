@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "219090974154",
+    "project_id": "gen-lang-client-0740207776",
+    "storage_bucket": "gen-lang-client-0740207776.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219090974154:android:f0f2a63801b688eebe0b33",
+        "android_client_info": {
+          "package_name": "com.aistudio.ghostlink.kxvrmq"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "219090974154-c8cl2jj73uvqvkukhp50mu684ftj53sg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.ghostlink.kxvrmq",
+            "certificate_hash": "e67d5d87a372c29befd4e22e85cc30c9d1edef38"
+          }
+        },
+        {
+          "client_id": "219090974154-6p7r7j9iqbvnrcpol8pot6ij5rc099fq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFGsuZywfJPk1p_UCJuMs7hb9F1gIdVh4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "219090974154-6p7r7j9iqbvnrcpol8pot6ij5rc099fq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219090974154:android:9de6582fb312bcb0be0b33",
+        "android_client_info": {
+          "package_name": "com.aistudio.ghostlinkadmin.zpnvqr"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "219090974154-6p7r7j9iqbvnrcpol8pot6ij5rc099fq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFGsuZywfJPk1p_UCJuMs7hb9F1gIdVh4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "219090974154-6p7r7j9iqbvnrcpol8pot6ij5rc099fq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

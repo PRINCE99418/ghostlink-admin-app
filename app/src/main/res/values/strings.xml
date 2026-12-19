@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GhostLink Admin</string>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-ghostlin-4ce8f757-ed69-4243-afd3-2df08a9eb5ed</string>
+    <string name="owner_email" translatable="false">zongpayment95@gmail.com</string>
+
+    <!-- Navigation -->
+    <string name="nav_overview">Overview</string>
+    <string name="nav_payments">Payments</string>
+    <string name="nav_users">Users</string>
+    <string name="nav_config">Config</string>
+
+    <!-- Auth -->
+    <string name="auth_title">GhostLink Admin</string>
+    <string name="auth_subtitle">Owner-only operations console. Sign in with the authorized Google account to manage live payments, users, and configuration.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_verifying">Verifying session…</string>
+    <string name="auth_flag_secure_note">Screenshot protection &amp; strict email verification enabled</string>
+    <string name="access_denied_title">Access Denied</string>
+    <string name="access_denied_message">This console is restricted strictly to the verified owner account. The signed-in account does not have permission to view or modify GhostLink data.</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="cd_sign_out">Sign out of admin account</string>
+
+    <!-- Sync Banner -->
+    <string name="sync_error_title">Firestore Sync Error</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="status_live_sync">LIVE</string>
+
+    <!-- Overview -->
+    <string name="overview_revenue_label">Approved Revenue</string>
+    <string name="overview_total_users">Total Users</string>
+    <string name="overview_locked_banned">Locked / Banned</string>
+    <string name="overview_pending_payments">Pending Payments</string>
+    <string name="overview_trial_locks">Cloud Trial Locks</string>
+    <string name="overview_pending_queue">Pending Approvals</string>
+    <string name="overview_view_all">View all</string>
+    <string name="overview_trial_registry">Recent Trial Locks</string>
+    <string name="overview_plan_mix">Plan Breakdown</string>
+    <string name="overview_no_pending">No pending payment requests right now.</string>
+    <string name="overview_no_trials">No trial lock records found.</string>
+
+    <!-- Payments -->
+    <string name="payments_search_hint">Search TID, email, sender, phone…</string>
+    <string name="action_approve">Approve</string>
+    <string name="action_reject">Reject</string>
+    <string name="payments_empty">No payment requests match this filter.</string>
+    <string name="payments_reject_title">Reject Payment Request</string>
+    <string name="payments_reject_note_label">Admin note (optional)</string>
+    <string name="payments_reject_note_placeholder">e.g., TID not found in statement</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm_reject">Confirm Reject</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+
+    <!-- Users -->
+    <string name="users_search_hint">Search email, phone, plan, IP, hash…</string>
+    <string name="users_empty">No users match this filter.</string>
+    <string name="action_lock">Lock</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="action_plus_7d">+7d</string>
+    <string name="action_grant_pro">Grant Pro</string>
+    <string name="action_ban">Ban</string>
+    <string name="action_unban">Unban</string>
+    <string name="users_ban_title">Ban User Account?</string>
+    <string name="users_ban_message">This will immediately set status to BANNED and lock access for this user.</string>
+    <string name="action_confirm_ban">Ban User</string>
+
+    <!-- Config -->
+    <string name="config_header">Live Payment Configuration</string>
+    <string name="config_subtitle">Updates push immediately to appConfig/payments for all active GhostLink clients.</string>
+    <string name="config_nayapay_iban">NayaPay IBAN</string>
+    <string name="config_title_label">NayaPay &amp; Easypaisa Title</string>
+    <string name="config_jazzcash_label">Easypaisa / JazzCash Number</string>
+    <string name="config_whatsapp_label">Support WhatsApp</string>
+    <string name="config_github_label">GitHub Repo URL</string>
+    <string name="config_push_live">Push Live Config</string>
+    <string name="config_revert">Revert</string>
+    <string name="config_unsaved">Unsaved changes</string>
+    <string name="config_synced">Synced with Firestore</string>
+    <string name="config_preview_title">Client Payment Card Preview</string>
+    <string name="config_default_title" translatable="false">GhostLink Official</string>
+    <string name="config_saved_success">Live payment config updated</string>
+    <string name="config_invalid_url">GitHub Repo URL must start with https://</string>
+    <string name="config_required_error">Title cannot be blank</string>
+</resources>

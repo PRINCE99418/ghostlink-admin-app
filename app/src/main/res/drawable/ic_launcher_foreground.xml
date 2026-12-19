@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bold geometric security shield silhouette strictly inside 66dp safe zone (center 54,54) -->
+    <path
+        android:fillColor="#1ED760"
+        android:pathData="M54,23L31,32.5V51.5C31,66.2 40.8,79.9 54,84.5C67.2,79.9 77,66.2 77,51.5V32.5L54,23Z" />
+    <!-- Inner obsidian shield cutout -->
+    <path
+        android:fillColor="#0B0F0D"
+        android:pathData="M54,29.5L36.8,36.8V51.2C36.8,62.4 44.1,72.9 54,76.8C63.9,72.9 71.2,62.4 71.2,51.2V36.8L54,29.5Z" />
+    <!-- GhostLink crown/keyhole node emblem inside shield -->
+    <path
+        android:fillColor="#1ED760"
+        android:pathData="M54,41.5C49.6,41.5 46,45.1 46,49.5C46,52.6 47.8,55.3 50.5,56.6L48.5,67H59.5L57.5,56.6C60.2,55.3 62,52.6 62,49.5C62,45.1 58.4,41.5 54,41.5Z" />
+</vector>
