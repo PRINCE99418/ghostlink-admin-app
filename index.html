@@ -11,164 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="WA Ghost Admin" />
 <title>WA Ghost Admin Console</title>
 <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23060504' stroke='%23d4af37' stroke-width='4'/%3E%3Cpath d='M64 22L28 38v26c0 23 15.4 44 36 51 20.6-7 36-28 36-51V38L64 22z' fill='%23120e04' stroke='%23d4af37' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M78 14l5 12 13-5-4 16H64l4-16 10-7z' fill='%23f2cf66'/%3E%3C/svg%3E" />
-<style>
-:root,body[data-theme="gold"]{--bg:#060504;--bg-2:#0d0b07;--card:rgba(16,13,8,0.88);--card-solid:#100d08;--card-2:rgba(25,20,11,0.94);--border:rgba(212,175,55,0.22);--border-strong:rgba(242,207,102,0.5);--text:#f9f3e3;--muted:#b0a284;--accent:#d4af37;--accent-2:#b88e20;--accent-hi:#f2cf66;--accent-ink:#120e04;--accent-soft:rgba(212,175,55,0.14);--vip:#16c47f;--vip-soft:rgba(22,196,127,0.15);--gold:#f2cf66;--gold-soft:rgba(242,207,102,0.14);--danger:#ff5c5c;--danger-soft:rgba(255,92,92,0.15);--warn:#ffb74d;--warn-soft:rgba(255,183,77,0.15);--blue:#62b0ff;--blue-soft:rgba(98,176,255,0.15);--purple:#b894ff;--purple-soft:rgba(184,148,255,0.15);--input-bg:rgba(9,7,4,0.92);--nav-bg:rgba(11,9,5,0.88);--aura-1:rgba(212,175,55,0.2);--aura-2:rgba(22,196,127,0.1);--hero-bg:linear-gradient(135deg,#1b1407 0%,#0d0b07 58%,#0a1f16 100%);--hero-text:#fbf4e2;--shadow:0 18px 46px rgba(0,0,0,0.5);--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
-body[data-theme="emerald"]{--bg:#050907;--bg-2:#0c1410;--card:rgba(15,25,20,0.88);--card-solid:#0f1914;--card-2:rgba(22,36,29,0.94);--border:rgba(146,196,166,0.16);--border-strong:rgba(34,224,102,0.44);--text:#f2fbf5;--muted:#8fa899;--accent:#22e066;--accent-2:#12b851;--accent-hi:#66ff9e;--accent-ink:#04140a;--accent-soft:rgba(34,224,102,0.14);--vip:#16c47f;--vip-soft:rgba(22,196,127,0.16);--gold:#f5c542;--gold-soft:rgba(245,197,66,0.15);--danger:#ff5454;--danger-soft:rgba(255,84,84,0.15);--warn:#ffb74d;--warn-soft:rgba(255,183,77,0.15);--blue:#4ba3ff;--blue-soft:rgba(75,163,255,0.15);--purple:#b388ff;--purple-soft:rgba(179,136,255,0.15);--input-bg:rgba(8,14,11,0.92);--nav-bg:rgba(10,18,14,0.88);--aura-1:rgba(34,224,102,0.24);--aura-2:rgba(245,197,66,0.14);--hero-bg:linear-gradient(135deg,#102a1b 0%,#0b1410 62%,#241c09 100%);--hero-text:#f2fbf5;--shadow:0 18px 46px rgba(0,0,0,0.44)}
-body[data-theme="light"]{--bg:#f4f6f3;--bg-2:#e9eee8;--card:rgba(255,255,255,0.96);--card-solid:#ffffff;--card-2:#f6f8f5;--border:rgba(20,32,24,0.12);--border-strong:rgba(154,118,18,0.42);--text:#111915;--muted:#56665d;--accent:#9a7612;--accent-2:#7e5f0d;--accent-hi:#b98f18;--accent-ink:#ffffff;--accent-soft:rgba(154,118,18,0.12);--vip:#0f9660;--vip-soft:rgba(15,150,96,0.12);--gold:#9a7612;--gold-soft:rgba(185,143,24,0.14);--danger:#d12e2e;--danger-soft:rgba(209,46,46,0.1);--warn:#b46200;--warn-soft:rgba(180,98,0,0.12);--blue:#1864c4;--blue-soft:rgba(24,100,196,0.1);--purple:#6b38cc;--purple-soft:rgba(107,56,204,0.1);--input-bg:#f8faf8;--nav-bg:rgba(255,255,255,0.92);--aura-1:rgba(212,175,55,0.14);--aura-2:rgba(22,196,127,0.08);--hero-bg:linear-gradient(135deg,#1b160a 0%,#111612 65%,#0c261c 100%);--hero-text:#faf4e6;--shadow:0 12px 30px rgba(15,28,20,0.09)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;font-variant-numeric:tabular-nums;transition:background .25s ease,color .25s ease}
-body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(105px);pointer-events:none;z-index:-1;opacity:.72;animation:drift 26s ease-in-out infinite alternate}
-body::before{width:480px;height:480px;top:-180px;right:-130px;background:radial-gradient(circle,var(--aura-1),transparent 70%)}
-body::after{width:420px;height:420px;bottom:-160px;left:-120px;background:radial-gradient(circle,var(--aura-2),transparent 70%);animation-duration:32s;animation-direction:alternate-reverse}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-28px,22px) scale(1.06)}}
-@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.38);opacity:.55}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes crownDrop{0%{opacity:0;transform:translateY(-10px) rotate(-18deg) scale(.8)}70%{opacity:1;transform:translateY(2px) rotate(-6deg) scale(1.05)}100%{opacity:1;transform:translateY(0) rotate(-8deg) scale(1)}}
-.hidden{display:none!important}
-.mono{font-family:var(--mono);word-break:break-all}
-.container{max-width:980px;margin:0 auto;padding:14px 14px 104px}
-.auth-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-card{width:100%;max-width:420px;background:linear-gradient(160deg,rgba(20,16,9,.96),rgba(8,7,4,.98));color:#f9f3e3;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(212,175,55,.36);border-radius:26px;padding:32px 24px;text-align:center;box-shadow:0 32px 72px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,240,190,.1);animation:fadeUp .32s ease}
-.auth-card .sub{color:#b7a98c}
-.brand-hero{position:relative;width:78px;height:78px;margin:0 auto 18px;border-radius:24px;background:radial-gradient(circle at 30% 25%,#2a210c,#0a0804 75%);border:1px solid rgba(242,207,102,.52);display:grid;place-items:center;box-shadow:0 14px 36px rgba(212,175,55,.24),inset 0 1px 0 rgba(255,240,190,.2)}
-.crown-float{position:absolute;top:-15px;right:-8px;transform:rotate(-8deg);filter:drop-shadow(0 4px 10px rgba(212,175,55,.45));animation:crownDrop .65s cubic-bezier(.2,.9,.25,1.15) forwards}
-.brand-mini{position:relative;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#241b09,#090704);border:1px solid var(--border-strong);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.brand-mini .crown-mini{position:absolute;top:-9px;right:-5px;transform:rotate(-10deg)}
-body[data-theme="emerald"] .brand-mini{background:linear-gradient(145deg,#0d2e1b,#060e09)}
-.wordmark{margin:0;font-size:19px;font-weight:850;letter-spacing:-.025em;white-space:nowrap;background:linear-gradient(135deg,var(--accent-hi),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="light"] .wordmark{background:linear-gradient(135deg,#7c5c09,#b98f18);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:13px;line-height:1.5;margin-top:6px}
-.meta{color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 12px;flex-wrap:wrap}
-.brand-row{display:flex;align-items:center;gap:11px;min-width:0}
-.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--vip);font-weight:700;margin-top:3px;background:var(--vip-soft);border:1px solid rgba(22,196,127,.3);padding:2px 9px;border-radius:999px}
-.live-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--vip);box-shadow:0 0 8px var(--vip);animation:pulseDot 1.8s infinite}
-.topbar-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.theme-switch{display:inline-flex;align-items:center;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--border);gap:2px}
-.theme-btn{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;padding:6px 10px;border-radius:9px;cursor:pointer;transition:all .16s ease;display:inline-flex;align-items:center;gap:4px;min-height:32px}
-.theme-btn:hover{color:var(--text)}
-.theme-btn.active{background:var(--accent-soft);color:var(--accent-hi);border:1px solid var(--border-strong)}
-body[data-theme="light"] .theme-btn.active{color:var(--accent)}
-.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:all .16s ease;flex:0 0 auto}
-.icon-btn:hover{border-color:var(--border-strong);transform:translateY(-1px)}
-.desktop-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:5px;border-radius:16px;border:1px solid var(--border);position:sticky;top:8px;z-index:25;margin-bottom:14px;box-shadow:0 10px 26px rgba(0,0,0,.2)}
-.tab{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:10px 8px;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .18s ease;white-space:nowrap}
-.tab:hover{color:var(--text);background:var(--accent-soft)}
-.tab.active{background:linear-gradient(135deg,var(--accent-hi),var(--accent));color:var(--accent-ink);box-shadow:0 6px 18px rgba(0,0,0,.24)}
-.tab svg{width:15px;height:15px}
-.mobile-nav{display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--nav-bg);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--border);border-radius:20px;padding:6px 4px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.mnav-btn{position:relative;border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:700;padding:7px 2px 6px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .16s ease;min-height:48px;justify-content:center}
-.mnav-btn svg{width:19px;height:19px}
-.mnav-btn.active{background:var(--accent-soft);color:var(--accent-hi);box-shadow:inset 0 0 0 1px var(--border-strong)}
-body[data-theme="light"] .mnav-btn.active{color:var(--accent)}
-.nav-badge{background:var(--danger);color:#fff;font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:inline-grid;place-items:center;line-height:1}
-.tab.active .nav-badge{background:var(--accent-ink);color:var(--accent-hi)}
-.mnav-btn .nav-badge{position:absolute;top:3px;right:12%}
-@media(max-width:760px){.desktop-tabs{display:none}.mobile-nav{display:grid}.container{padding:10px 12px 98px}}
-section{animation:fadeUp .2s ease}
-.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 10px 28px rgba(0,0,0,.14)}
-.card.vip-glow{border-color:rgba(22,196,127,.65);box-shadow:0 0 0 1px rgba(212,175,55,.3),0 12px 32px rgba(22,196,127,.14);background:linear-gradient(155deg,rgba(22,196,127,.08),var(--card) 42%,rgba(212,175,55,.07))}
-.card.flagged-card{border-color:rgba(255,92,92,.5)}
-.rev-hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);border:1px solid rgba(212,175,55,.4);border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,240,190,.12)}
-.rev-hero::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(242,207,102,.22),transparent 68%);pointer-events:none}
-.rev-kicker{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#d8c79e;font-weight:700}
-.rev-amount{font-size:clamp(28px,6vw,40px);font-weight:850;letter-spacing:-.03em;margin:4px 0 6px;color:#f2cf66}
-.rev-sub{font-size:12px;color:#c7bba0}
-.rev-periods{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.rev-chip{border:1px solid rgba(242,207,102,.28);background:rgba(255,255,255,.05);color:#f3e8c8;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
-.rev-chip.active{background:#d4af37;color:#120e04;border-color:#d4af37}
-.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
-@media(max-width:720px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.kpi-grid .kpi:last-child{grid-column:span 2}}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 13px}
-.kpi-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
-.kpi-val{font-size:22px;font-weight:850;margin-top:4px;letter-spacing:-.02em}
-.kpi-note{font-size:11px;color:var(--muted);margin-top:2px}
-.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:680px){.split-grid{grid-template-columns:1fr}}
-.split-row{margin-bottom:10px}.split-row:last-child{margin-bottom:0}
-.split-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px}
-.bar-track{height:9px;border-radius:999px;background:var(--input-bg);border:1px solid var(--border);overflow:hidden}
-.bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
-.bar-basic{background:linear-gradient(90deg,#a68523,#d4af37)}
-.bar-pro{background:linear-gradient(90deg,#d4af37,#f5d87d)}
-.bar-vip{background:linear-gradient(90deg,#16c47f,#f2cf66)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.wrap{flex-wrap:wrap}
-.toolbar-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.search-wrap{flex:1 1 200px;min-width:0}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
-.section-head h3{margin:0;font-size:14.5px;letter-spacing:-.01em}
-.field{margin-bottom:10px}
-.field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
-input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:13.5px;font-family:inherit;outline:none;transition:border-color .16s ease,box-shadow .16s ease}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-textarea{resize:vertical;min-height:76px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
-.chip{border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;transition:all .15s ease;min-height:32px;display:inline-flex;align-items:center;gap:5px}
-.chip:hover{color:var(--text);border-color:var(--border-strong)}
-.chip.active{background:var(--accent-soft);color:var(--accent-hi);border-color:var(--accent)}
-body[data-theme="light"] .chip.active{color:var(--accent)}
-.chip.chip-vip.active{background:var(--vip-soft);color:var(--vip);border-color:var(--vip)}
-.chip.chip-danger.active{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
-.badges{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
-.b-gold{background:var(--gold-soft);color:var(--gold);border-color:rgba(212,175,55,.36)}
-.b-vip{background:var(--vip-soft);color:var(--vip);border-color:rgba(22,196,127,.44)}
-.b-accent{background:var(--accent-soft);color:var(--accent-hi);border-color:var(--border-strong)}
-body[data-theme="light"] .b-accent{color:var(--accent)}
-.b-danger{background:var(--danger-soft);color:var(--danger);border-color:rgba(255,92,92,.36)}
-.b-warn{background:var(--warn-soft);color:var(--warn);border-color:rgba(255,183,77,.36)}
-.b-blue{background:var(--blue-soft);color:var(--blue);border-color:rgba(98,176,255,.34)}
-.b-purple{background:var(--purple-soft);color:var(--purple);border-color:rgba(184,148,255,.34)}
-.b-muted{background:rgba(128,128,128,.14);color:var(--muted);border-color:var(--border)}
-.dot-live{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--vip);box-shadow:0 0 8px var(--vip);animation:pulseDot 1.8s infinite;flex:0 0 auto}
-.btn{border:1px solid transparent;border-radius:12px;font-family:inherit;font-weight:750;font-size:13px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease,opacity .15s ease,border-color .15s ease;min-height:40px;text-decoration:none}
-.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-sm{padding:7px 11px;font-size:11.5px;border-radius:10px;min-height:34px}.btn-full{width:100%}
-.btn-primary{background:linear-gradient(135deg,var(--accent-hi),var(--accent));color:var(--accent-ink);box-shadow:0 8px 20px rgba(0,0,0,.22)}
-.btn-vip{background:linear-gradient(135deg,#16c47f,#0d9961);color:#03150d}
-.btn-danger{background:var(--danger);color:#fff}
-.btn-outline{background:transparent;color:var(--text);border-color:var(--border)}
-.btn-outline:hover{border-color:var(--border-strong);background:var(--accent-soft)}
-.btn-outline-danger{background:transparent;color:var(--danger);border-color:rgba(255,92,92,.44)}
-.btn-outline-danger:hover{background:var(--danger-soft)}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;align-items:center}
-.kv-list{display:grid;gap:6px;margin-top:10px}
-.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;background:var(--input-bg);border:1px solid var(--border);font-size:12px}
-.kv-k{color:var(--muted);font-weight:600;flex:0 0 auto}.kv-v{font-weight:700;text-align:right;min-width:0}
-.price-matrix-wrap{overflow-x:auto;margin:10px 0 12px}
-.price-matrix{width:100%;min-width:520px;border-collapse:separate;border-spacing:8px}
-.price-matrix th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800;text-align:left;padding:2px 6px}
-.price-cell{background:var(--input-bg);border:1px solid var(--border);border-radius:14px;padding:10px;vertical-align:top}
-.price-cell.pro-col{border-color:var(--border-strong);background:var(--accent-soft)}
-.price-cell.vip-col{border-color:rgba(22,196,127,.42);background:var(--vip-soft)}
-.price-cell input{font-size:14px;font-weight:800;padding:7px 9px;margin-top:4px;background:var(--card-solid)}
-.price-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--muted)}
-.save-pill{color:var(--vip);background:var(--vip-soft);padding:2px 6px;border-radius:999px;font-size:9.5px;font-weight:800}
-.bc-preview{border-radius:14px;padding:11px 13px;margin:10px 0;border:1px solid var(--border);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:9px}
-.bc-INFO{background:var(--blue-soft);border-color:rgba(98,176,255,.45);color:var(--blue)}
-.bc-OFFER{background:var(--gold-soft);border-color:var(--border-strong);color:var(--gold)}
-.bc-ALERT{background:var(--danger-soft);border-color:rgba(255,92,92,.45);color:var(--danger)}
-.bulk-bar{position:sticky;bottom:82px;z-index:30;background:linear-gradient(135deg,#1b1508,#0f0d08);color:#faf3e0;border:1px solid var(--border-strong);border-radius:16px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:0 18px 40px rgba(0,0,0,.55)}
-.sel-chk{width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex:0 0 auto}
-.modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
-.modal-card{width:100%;max-width:480px;max-height:90dvh;overflow-y:auto;background:var(--card-solid);border:1px solid var(--border-strong);border-radius:22px;padding:20px;box-shadow:0 28px 64px rgba(0,0,0,.6);animation:fadeUp .2s ease}
-.modal-opt{background:var(--input-bg);border:1px solid var(--border);border-radius:14px;padding:13px;margin-top:10px}
-.receipt-box{background:linear-gradient(160deg,#181308,#0a0804);color:#f9f3e3;border:1px solid rgba(242,207,102,.52);border-radius:18px;padding:18px;margin:12px 0;position:relative;overflow:hidden}
-.receipt-box::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(22,196,127,.2),transparent 70%)}
-.receipt-code{font-family:var(--mono);font-size:13px;font-weight:800;color:#f2cf66;letter-spacing:.04em}
-.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--input-bg);border:1px solid var(--border);margin-bottom:10px}
-.toggle{position:relative;width:46px;height:26px;flex:0 0 auto;cursor:pointer}
-.toggle input{opacity:0;width:0;height:0}
-.toggle span{position:absolute;inset:0;border-radius:999px;background:rgba(128,128,128,.3);transition:.2s}
-.toggle span::before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
-.toggle input:checked+span{background:var(--accent)}
-.toggle input:checked+span::before{transform:translateX(20px);background:var(--accent-ink)}
-.empty{text-align:center;padding:28px 16px;color:var(--muted);border:1px dashed var(--border);border-radius:16px;font-size:13px}
-#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:120;background:#14110a;color:#fbf4e2;border:1px solid rgba(242,207,102,.48);padding:10px 16px;border-radius:13px;font-size:12.5px;font-weight:700;max-width:min(92vw,460px);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.55);animation:fadeUp .18s ease}
-.err-text{color:var(--danger);font-size:12px;font-weight:700;margin-top:8px}
-</style>
+<style>:root,body[data-theme="gold"]{--bg:#060504;--bg-2:#0d0b07;--card:rgba(16,13,8,0.88);--card-solid:#100d08;--card-2:rgba(25,20,11,0.94);--border:rgba(212,175,55,0.22);--border-strong:rgba(242,207,102,0.5);--text:#f9f3e3;--muted:#b0a284;--accent:#d4af37;--accent-2:#b88e20;--accent-hi:#f2cf66;--accent-ink:#120e04;--accent-soft:rgba(212,175,55,0.14);--vip:#16c47f;--vip-soft:rgba(22,196,127,0.15);--gold:#f2cf66;--gold-soft:rgba(242,207,102,0.14);--danger:#ff5c5c;--danger-soft:rgba(255,92,92,0.15);--warn:#ffb74d;--warn-soft:rgba(255,183,77,0.15);--blue:#62b0ff;--blue-soft:rgba(98,176,255,0.15);--purple:#b894ff;--purple-soft:rgba(184,148,255,0.15);--input-bg:rgba(9,7,4,0.92);--nav-bg:rgba(11,9,5,0.88);--aura-1:rgba(212,175,55,0.2);--aura-2:rgba(22,196,127,0.1);--hero-bg:linear-gradient(135deg,#1b1407 0%,#0d0b07 58%,#0a1f16 100%);--hero-text:#fbf4e2;--shadow:0 18px 46px rgba(0,0,0,0.5);--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}body[data-theme="emerald"]{--bg:#050907;--bg-2:#0c1410;--card:rgba(15,25,20,0.88);--card-solid:#0f1914;--card-2:rgba(22,36,29,0.94);--border:rgba(146,196,166,0.16);--border-strong:rgba(34,224,102,0.44);--text:#f2fbf5;--muted:#8fa899;--accent:#22e066;--accent-2:#12b851;--accent-hi:#66ff9e;--accent-ink:#04140a;--accent-soft:rgba(34,224,102,0.14);--vip:#16c47f;--vip-soft:rgba(22,196,127,0.16);--gold:#f5c542;--gold-soft:rgba(245,197,66,0.15);--danger:#ff5454;--danger-soft:rgba(255,84,84,0.15);--warn:#ffb74d;--warn-soft:rgba(255,183,77,0.15);--blue:#4ba3ff;--blue-soft:rgba(75,163,255,0.15);--purple:#b388ff;--purple-soft:rgba(179,136,255,0.15);--input-bg:rgba(8,14,11,0.92);--nav-bg:rgba(10,18,14,0.88);--aura-1:rgba(34,224,102,0.24);--aura-2:rgba(245,197,66,0.14);--hero-bg:linear-gradient(135deg,#102a1b 0%,#0b1410 62%,#241c09 100%);--hero-text:#f2fbf5;--shadow:0 18px 46px rgba(0,0,0,0.44);}body[data-theme="light"]{--bg:#f4f6f3;--bg-2:#e9eee8;--card:rgba(255,255,255,0.96);--card-solid:#ffffff;--card-2:#f6f8f5;--border:rgba(20,32,24,0.12);--border-strong:rgba(154,118,18,0.42);--text:#111915;--muted:#56665d;--accent:#9a7612;--accent-2:#7e5f0d;--accent-hi:#b98f18;--accent-ink:#ffffff;--accent-soft:rgba(154,118,18,0.12);--vip:#0f9660;--vip-soft:rgba(15,150,96,0.12);--gold:#9a7612;--gold-soft:rgba(185,143,24,0.14);--danger:#d12e2e;--danger-soft:rgba(209,46,46,0.1);--warn:#b46200;--warn-soft:rgba(180,98,0,0.12);--blue:#1864c4;--blue-soft:rgba(24,100,196,0.1);--purple:#6b38cc;--purple-soft:rgba(107,56,204,0.1);--input-bg:#f8faf8;--nav-bg:rgba(255,255,255,0.92);--aura-1:rgba(212,175,55,0.14);--aura-2:rgba(22,196,127,0.08);--hero-bg:linear-gradient(135deg,#1b160a 0%,#111612 65%,#0c261c 100%);--hero-text:#faf4e6;--shadow:0 12px 30px rgba(15,28,20,0.09);}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}html,body{margin:0;padding:0;}body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;font-variant-numeric:tabular-nums;transition:background 0.25s ease,color 0.25s ease;}body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(105px);pointer-events:none;z-index:-1;opacity:0.72;animation:drift 26s ease-in-out infinite alternate;}body::before{width:480px;height:480px;top:-180px;right:-130px;background:radial-gradient(circle,var(--aura-1),transparent 70%);}body::after{width:420px;height:420px;bottom:-160px;left:-120px;background:radial-gradient(circle,var(--aura-2),transparent 70%);animation-duration:32s;animation-direction:alternate-reverse;}@keyframes drift{0%{transform:translate(0,0) scale(1);}100%{transform:translate(-28px,22px) scale(1.06);}}@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.38);opacity:0.55;}}@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}@keyframes crownDrop{0%{opacity:0;transform:translateY(-10px) rotate(-18deg) scale(0.8);}70%{opacity:1;transform:translateY(2px) rotate(-6deg) scale(1.05);}100%{opacity:1;transform:translateY(0) rotate(-8deg) scale(1);}}.hidden{display:none !important;}.mono{font-family:var(--mono);word-break:break-all;}.container{max-width:980px;margin:0 auto;padding:14px 14px 104px;}.auth-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;}.auth-card{width:100%;max-width:420px;background:linear-gradient(160deg,rgba(20,16,9,0.96),rgba(8,7,4,0.98));color:#f9f3e3;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(212,175,55,0.36);border-radius:26px;padding:32px 24px;text-align:center;box-shadow:0 32px 72px rgba(0,0,0,0.65),inset 0 1px 0 rgba(255,240,190,0.1);animation:fadeUp 0.32s ease;}.auth-card .sub{color:#b7a98c;}.brand-hero{position:relative;width:78px;height:78px;margin:0 auto 18px;border-radius:24px;background:radial-gradient(circle at 30% 25%,#2a210c,#0a0804 75%);border:1px solid rgba(242,207,102,0.52);display:grid;place-items:center;box-shadow:0 14px 36px rgba(212,175,55,0.24),inset 0 1px 0 rgba(255,240,190,0.2);}.crown-float{position:absolute;top:-15px;right:-8px;transform:rotate(-8deg);filter:drop-shadow(0 4px 10px rgba(212,175,55,0.45));animation:crownDrop 0.65s cubic-bezier(0.2,0.9,0.25,1.15) forwards;}.brand-mini{position:relative;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#241b09,#090704);border:1px solid var(--border-strong);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 6px 18px rgba(0,0,0,0.35);}.brand-mini .crown-mini{position:absolute;top:-9px;right:-5px;transform:rotate(-10deg);}body[data-theme="emerald"] .brand-mini{background:linear-gradient(145deg,#0d2e1b,#060e09);}.wordmark{margin:0;font-size:19px;font-weight:850;letter-spacing:-0.025em;white-space:nowrap;background:linear-gradient(135deg,var(--accent-hi),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;}body[data-theme="light"] .wordmark{background:linear-gradient(135deg,#7c5c09,#b98f18);-webkit-background-clip:text;background-clip:text;color:transparent;}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin-top:6px;}.meta{color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px;}.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 12px;flex-wrap:wrap;}.brand-row{display:flex;align-items:center;gap:11px;min-width:0;}.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--vip);font-weight:700;margin-top:3px;background:var(--vip-soft);border:1px solid rgba(22,196,127,0.3);padding:2px 9px;border-radius:999px;}.live-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--vip);box-shadow:0 0 8px var(--vip);animation:pulseDot 1.8s infinite;}.topbar-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}.theme-switch{display:inline-flex;align-items:center;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--border);gap:2px;}.theme-btn{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;padding:6px 10px;border-radius:9px;cursor:pointer;transition:all 0.16s ease;display:inline-flex;align-items:center;gap:4px;min-height:32px;}.theme-btn:hover{color:var(--text);}.theme-btn.active{background:var(--accent-soft);color:var(--accent-hi);border:1px solid var(--border-strong);}body[data-theme="light"] .theme-btn.active{color:var(--accent);}.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:all 0.16s ease;flex:0 0 auto;}.icon-btn:hover{border-color:var(--border-strong);transform:translateY(-1px);}.desktop-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:5px;border-radius:16px;border:1px solid var(--border);position:sticky;top:8px;z-index:25;margin-bottom:14px;box-shadow:0 10px 26px rgba(0,0,0,0.2);}.tab{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:10px 8px;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all 0.18s ease;white-space:nowrap;}.tab:hover{color:var(--text);background:var(--accent-soft);}.tab.active{background:linear-gradient(135deg,var(--accent-hi),var(--accent));color:var(--accent-ink);box-shadow:0 6px 18px rgba(0,0,0,0.24);}.tab svg{width:15px;height:15px;}.mobile-nav{display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--nav-bg);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--border);border-radius:20px;padding:6px 4px;box-shadow:0 16px 40px rgba(0,0,0,0.45);}.mnav-btn{position:relative;border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:700;padding:7px 2px 6px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all 0.16s ease;min-height:48px;justify-content:center;}.mnav-btn svg{width:19px;height:19px;}.mnav-btn.active{background:var(--accent-soft);color:var(--accent-hi);box-shadow:inset 0 0 0 1px var(--border-strong);}body[data-theme="light"] .mnav-btn.active{color:var(--accent);}.nav-badge{background:var(--danger);color:#fff;font-size:9.5px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:inline-grid;place-items:center;line-height:1;}.tab.active .nav-badge{background:var(--accent-ink);color:var(--accent-hi);}.mnav-btn .nav-badge{position:absolute;top:3px;right:12%;}@media (max-width:760px){.desktop-tabs{display:none;}.mobile-nav{display:grid;}.container{padding:10px 12px 98px;}}section{animation:fadeUp 0.2s ease;}.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 10px 28px rgba(0,0,0,0.14);}.card.vip-glow{border-color:rgba(22,196,127,0.65);box-shadow:0 0 0 1px rgba(212,175,55,0.3),0 12px 32px rgba(22,196,127,0.14);background:linear-gradient(155deg,rgba(22,196,127,0.08),var(--card) 42%,rgba(212,175,55,0.07));}.card.flagged-card{border-color:rgba(255,92,92,0.5);}.rev-hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);border:1px solid rgba(212,175,55,0.4);border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,240,190,0.12);}.rev-hero::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(242,207,102,0.22),transparent 68%);pointer-events:none;}.rev-kicker{font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:#d8c79e;font-weight:700;}.rev-amount{font-size:clamp(28px,6vw,40px);font-weight:850;letter-spacing:-0.03em;margin:4px 0 6px;color:#f2cf66;}.rev-sub{font-size:12px;color:#c7bba0;}.rev-periods{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}.rev-chip{border:1px solid rgba(242,207,102,0.28);background:rgba(255,255,255,0.05);color:#f3e8c8;font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;}.rev-chip.active{background:#d4af37;color:#120e04;border-color:#d4af37;}.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px;}@media (max-width:720px){.kpi-grid{grid-template-columns:repeat(2,1fr);}.kpi-grid .kpi:last-child{grid-column:span 2;}}.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 13px;}.kpi-label{font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);font-weight:700;}.kpi-val{font-size:22px;font-weight:850;margin-top:4px;letter-spacing:-0.02em;}.kpi-note{font-size:11px;color:var(--muted);margin-top:2px;}.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}@media (max-width:680px){.split-grid{grid-template-columns:1fr;}}.split-row{margin-bottom:10px;}.split-row:last-child{margin-bottom:0;}.split-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;}.bar-track{height:9px;border-radius:999px;background:var(--input-bg);border:1px solid var(--border);overflow:hidden;}.bar-fill{height:100%;border-radius:999px;transition:width 0.35s ease;}.bar-basic{background:linear-gradient(90deg,#a68523,#d4af37);}.bar-pro{background:linear-gradient(90deg,#d4af37,#f5d87d);}.bar-vip{background:linear-gradient(90deg,#16c47f,#f2cf66);}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;}.wrap{flex-wrap:wrap;}.toolbar-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}.search-wrap{flex:1 1 200px;min-width:0;}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px;}.section-head h3{margin:0;font-size:14.5px;letter-spacing:-0.01em;}.field{margin-bottom:10px;}.field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:5px;}input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:13.5px;font-family:inherit;outline:none;transition:border-color 0.16s ease,box-shadow 0.16s ease;}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}textarea{resize:vertical;min-height:76px;}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px;}.chip{border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;transition:all 0.15s ease;min-height:32px;display:inline-flex;align-items:center;gap:5px;}.chip:hover{color:var(--text);border-color:var(--border-strong);}.chip.active{background:var(--accent-soft);color:var(--accent-hi);border-color:var(--accent);}body[data-theme="light"] .chip.active{color:var(--accent);}.chip.chip-vip.active{background:var(--vip-soft);color:var(--vip);border-color:var(--vip);}.chip.chip-danger.active{background:var(--danger-soft);color:var(--danger);border-color:var(--danger);}.badges{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px;}.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap;}.b-gold{background:var(--gold-soft);color:var(--gold);border-color:rgba(212,175,55,0.36);}.b-vip{background:var(--vip-soft);color:var(--vip);border-color:rgba(22,196,127,0.44);}.b-accent{background:var(--accent-soft);color:var(--accent-hi);border-color:var(--border-strong);}body[data-theme="light"] .b-accent{color:var(--accent);}.b-danger{background:var(--danger-soft);color:var(--danger);border-color:rgba(255,92,92,0.36);}.b-warn{background:var(--warn-soft);color:var(--warn);border-color:rgba(255,183,77,0.36);}.b-blue{background:var(--blue-soft);color:var(--blue);border-color:rgba(98,176,255,0.34);}.b-purple{background:var(--purple-soft);color:var(--purple);border-color:rgba(184,148,255,0.34);}.b-muted{background:rgba(128,128,128,0.14);color:var(--muted);border-color:var(--border);}.dot-live{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--vip);box-shadow:0 0 8px var(--vip);animation:pulseDot 1.8s infinite;flex:0 0 auto;}.btn{border:1px solid transparent;border-radius:12px;font-family:inherit;font-weight:750;font-size:13px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform 0.12s ease,opacity 0.15s ease,border-color 0.15s ease;min-height:40px;text-decoration:none;}.btn:active{transform:scale(0.98);}.btn:disabled{opacity:0.5;cursor:not-allowed;}.btn-sm{padding:7px 11px;font-size:11.5px;border-radius:10px;min-height:34px;}.btn-full{width:100%;}.btn-primary{background:linear-gradient(135deg,var(--accent-hi),var(--accent));color:var(--accent-ink);box-shadow:0 8px 20px rgba(0,0,0,0.22);}.btn-vip{background:linear-gradient(135deg,#16c47f,#0d9961);color:#03150d;}.btn-danger{background:var(--danger);color:#fff;}.btn-outline{background:transparent;color:var(--text);border-color:var(--border);}.btn-outline:hover{border-color:var(--border-strong);background:var(--accent-soft);}.btn-outline-danger{background:transparent;color:var(--danger);border-color:rgba(255,92,92,0.44);}.btn-outline-danger:hover{background:var(--danger-soft);}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;align-items:center;}.kv-list{display:grid;gap:6px;margin-top:10px;}.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;background:var(--input-bg);border:1px solid var(--border);font-size:12px;}.kv-k{color:var(--muted);font-weight:600;flex:0 0 auto;}.kv-v{font-weight:700;text-align:right;min-width:0;}.price-matrix-wrap{overflow-x:auto;margin:10px 0 12px;}.price-matrix{width:100%;min-width:520px;border-collapse:separate;border-spacing:8px;}.price-matrix th{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);font-weight:800;text-align:left;padding:2px 6px;}.price-cell{background:var(--input-bg);border:1px solid var(--border);border-radius:14px;padding:10px;vertical-align:top;}.price-cell.pro-col{border-color:var(--border-strong);background:var(--accent-soft);}.price-cell.vip-col{border-color:rgba(22,196,127,0.42);background:var(--vip-soft);}.price-cell input{font-size:14px;font-weight:800;padding:7px 9px;margin-top:4px;background:var(--card-solid);}.price-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--muted);}.save-pill{color:var(--vip);background:var(--vip-soft);padding:2px 6px;border-radius:999px;font-size:9.5px;font-weight:800;}.bc-preview{border-radius:14px;padding:11px 13px;margin:10px 0;border:1px solid var(--border);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:9px;}.bc-INFO{background:var(--blue-soft);border-color:rgba(98,176,255,0.45);color:var(--blue);}.bc-OFFER{background:var(--gold-soft);border-color:var(--border-strong);color:var(--gold);}.bc-ALERT{background:var(--danger-soft);border-color:rgba(255,92,92,0.45);color:var(--danger);}.bulk-bar{position:sticky;bottom:82px;z-index:30;background:linear-gradient(135deg,#1b1508,#0f0d08);color:#faf3e0;border:1px solid var(--border-strong);border-radius:16px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:0 18px 40px rgba(0,0,0,0.55);}.sel-chk{width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex:0 0 auto;}.modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,0.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}.modal-card{width:100%;max-width:480px;max-height:90dvh;overflow-y:auto;background:var(--card-solid);border:1px solid var(--border-strong);border-radius:22px;padding:20px;box-shadow:0 28px 64px rgba(0,0,0,0.6);animation:fadeUp 0.2s ease;}.modal-opt{background:var(--input-bg);border:1px solid var(--border);border-radius:14px;padding:13px;margin-top:10px;}.receipt-box{background:linear-gradient(160deg,#181308,#0a0804);color:#f9f3e3;border:1px solid rgba(242,207,102,0.52);border-radius:18px;padding:18px;margin:12px 0;position:relative;overflow:hidden;}.receipt-box::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(22,196,127,0.2),transparent 70%);}.receipt-code{font-family:var(--mono);font-size:13px;font-weight:800;color:#f2cf66;letter-spacing:0.04em;}.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:var(--input-bg);border:1px solid var(--border);margin-bottom:10px;}.toggle{position:relative;width:46px;height:26px;flex:0 0 auto;cursor:pointer;}.toggle input{opacity:0;width:0;height:0;}.toggle span{position:absolute;inset:0;border-radius:999px;background:rgba(128,128,128,0.3);transition:0.2s;}.toggle span::before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:0.2s;}.toggle input:checked+span{background:var(--accent);}.toggle input:checked+span::before{transform:translateX(20px);background:var(--accent-ink);}.empty{text-align:center;padding:28px 16px;color:var(--muted);border:1px dashed var(--border);border-radius:16px;font-size:13px;}#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:120;background:#14110a;color:#fbf4e2;border:1px solid rgba(242,207,102,0.48);padding:10px 16px;border-radius:13px;font-size:12.5px;font-weight:700;max-width:min(92vw,460px);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,0.55);animation:fadeUp 0.18s ease;}.err-text{color:var(--danger);font-size:12px;font-weight:700;margin-top:8px;}</style>
 </head>
 <body data-theme="gold">
 <div id="authScreen" class="auth-wrap">
@@ -234,11 +77,7 @@ body[data-theme="light"] .b-accent{color:var(--accent)}
 <section id="tab-overview">
 <div class="rev-hero">
 <div class="row wrap">
-<div>
-<div class="rev-kicker">Approved Revenue</div>
-<div id="revAmount" class="rev-amount">Rs. 0</div>
-<div id="revSub" class="rev-sub">0 approved payments</div>
-</div>
+<div><div class="rev-kicker">Approved Revenue</div><div id="revAmount" class="rev-amount">Rs. 0</div><div id="revSub" class="rev-sub">0 approved payments</div></div>
 <button id="openResetModalBtn" class="btn btn-outline btn-sm" style="color:#f2cf66;border-color:rgba(242,207,102,0.4);">Reset Revenue</button>
 </div>
 <div class="rev-periods" id="revPeriods">
@@ -257,10 +96,7 @@ body[data-theme="light"] .b-accent{color:var(--accent)}
 <div class="kpi"><div class="kpi-label">Expiring ≤3d</div><div id="kpiExpiring" class="kpi-val" style="color:var(--warn);">0</div><div id="kpiFlagged" class="kpi-note">0 flagged</div></div>
 </div>
 <div class="card">
-<div class="row wrap" style="margin-bottom:10px;">
-<h3 style="margin:0;font-size:14.5px;">Basic / Pro / VIP Split Analytics</h3>
-<span class="badge b-gold" id="splitPeriodTag">Since Reset</span>
-</div>
+<div class="row wrap" style="margin-bottom:10px;"><h3 style="margin:0;font-size:14.5px;">Basic / Pro / VIP Split Analytics</h3><span class="badge b-gold" id="splitPeriodTag">Since Reset</span></div>
 <div class="split-grid">
 <div><div class="meta" style="margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Revenue Share</div><div id="revSplitBars"></div></div>
 <div><div class="meta" style="margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Active Paid Users</div><div id="userSplitBars"></div></div>
@@ -366,10 +202,7 @@ body[data-theme="light"] .b-accent{color:var(--accent)}
 <div class="card">
 <h3 style="margin:0 0 4px;font-size:15.5px;">Admin Broadcast Banner</h3>
 <div class="meta" style="margin-bottom:10px;">Show a dismissible announcement banner at the top of Chats inside WA Ghost.</div>
-<div class="switch-row">
-<div><strong style="font-size:13px;">Banner Active</strong><div class="meta" style="margin-top:2px;">Toggle ON to publish live to users</div></div>
-<label class="toggle"><input id="bcActive" type="checkbox" /><span></span></label>
-</div>
+<div class="switch-row"><div><strong style="font-size:13px;">Banner Active</strong><div class="meta" style="margin-top:2px;">Toggle ON to publish live to users</div></div><label class="toggle"><input id="bcActive" type="checkbox" /><span></span></label></div>
 <div class="field"><label for="bcType">Banner Type</label><select id="bcType"><option value="INFO">Info (Blue update notice)</option><option value="OFFER">Offer (Gold discount/promo)</option><option value="ALERT">Alert (Red important notice)</option></select></div>
 <div class="field"><label for="bcText">Banner Message</label><textarea id="bcText" maxlength="220" placeholder="e.g. Eid Offer: Yearly VIP now Rs 8,999 with 3 WhatsApp slots!"></textarea></div>
 <div id="bcPreview" class="bc-preview bc-INFO"><span class="badge b-blue" id="bcPreviewTag">INFO</span><span id="bcPreviewText">Preview of your broadcast banner appears here.</span></div>
@@ -383,15 +216,11 @@ body[data-theme="light"] .b-accent{color:var(--accent)}
 <div class="field"><label for="cfgGh">GitHub Repo URL</label><input id="cfgGh" /></div>
 <div class="field"><label for="cfgServer">Companion Server HTTPS URL (optional)</label><input id="cfgServer" type="url" placeholder="https://your-companion-server.example.com" /></div>
 <button id="saveCfgBtn" class="btn btn-primary btn-full">Push Live Config, 9 Prices &amp; Broadcast</button>
-<div class="meta" style="margin-top:8px;">Note: Existing <code>firestore.rules</code> currently allow core config fields only. If Firestore rejects extra pricing/broadcast keys, you'll see a clear message without losing your edits.</div>
 </div>
 <div class="card">
 <h3 style="margin:0 0 6px;font-size:15.5px;">CSV Exports &amp; Quick Replies</h3>
 <div class="meta" style="margin-bottom:10px;">Formula-safe CSV backup downloads and ready-to-copy WhatsApp Support / Receipt templates.</div>
-<div class="actions" style="margin-top:0;margin-bottom:12px;">
-<button id="exportPayBtn" class="btn btn-outline btn-sm">Download Payments CSV</button>
-<button id="exportUsersBtn" class="btn btn-outline btn-sm">Download Users CSV</button>
-</div>
+<div class="actions" style="margin-top:0;margin-bottom:12px;"><button id="exportPayBtn" class="btn btn-outline btn-sm">Download Payments CSV</button><button id="exportUsersBtn" class="btn btn-outline btn-sm">Download Users CSV</button></div>
 <div id="quickReplyLibrary" class="kv-list"></div>
 </div>
 <div class="card">
@@ -423,16 +252,8 @@ body[data-theme="light"] .b-accent{color:var(--accent)}
 <div id="resetModal" class="modal-backdrop hidden">
 <div class="modal-card">
 <div class="row"><h3 style="margin:0;color:var(--gold);">Reset Revenue</h3><button id="closeResetModal" class="btn btn-outline btn-sm">Close</button></div>
-<div class="modal-opt">
-<strong style="font-size:13.5px;color:var(--vip);">1. Reset Counter Only (Recommended)</strong>
-<div class="meta">Starts the counter at Rs. 0 from now. All approved payment receipts &amp; duplicate TID protection stay safe.</div>
-<div class="actions"><button id="doSoftResetBtn" class="btn btn-primary btn-sm">Reset Counter to Rs. 0</button><button id="doRestoreAllTimeBtn" class="btn btn-outline btn-sm hidden">Restore All-Time</button></div>
-</div>
-<div class="modal-opt" style="border-color:rgba(255,92,92,0.42);">
-<strong style="font-size:13.5px;color:var(--danger);">2. Delete Approved Payments (Permanent)</strong>
-<div class="meta">Deletes all APPROVED documents from Firestore. Pending &amp; rejected stay safe.</div>
-<div class="actions"><button id="doHardResetBtn" class="btn btn-outline-danger btn-sm">Wipe Approved Records</button></div>
-</div>
+<div class="modal-opt"><strong style="font-size:13.5px;color:var(--vip);">1. Reset Counter Only (Recommended)</strong><div class="meta">Starts the counter at Rs. 0 from now. All approved payment receipts &amp; duplicate TID protection stay safe.</div><div class="actions"><button id="doSoftResetBtn" class="btn btn-primary btn-sm">Reset Counter to Rs. 0</button><button id="doRestoreAllTimeBtn" class="btn btn-outline btn-sm hidden">Restore All-Time</button></div></div>
+<div class="modal-opt" style="border-color:rgba(255,92,92,0.42);"><strong style="font-size:13.5px;color:var(--danger);">2. Delete Approved Payments (Permanent)</strong><div class="meta">Deletes all APPROVED documents from Firestore. Pending &amp; rejected stay safe.</div><div class="actions"><button id="doHardResetBtn" class="btn btn-outline-danger btn-sm">Wipe Approved Records</button></div></div>
 </div>
 </div>
 <div id="receiptModal" class="modal-backdrop hidden">
@@ -472,21 +293,8 @@ body[data-theme="light"] .b-accent{color:var(--accent)}
 <div class="meta" id="grantSlotHint">Will assign: <strong>pro_monthly</strong> • <strong>1 slot</strong> • 30 days</div>
 <div class="actions"><button id="doGrantPlanBtn" class="btn btn-primary btn-full">Apply Plan Now</button></div>
 </div>
-<div class="modal-opt">
-<strong style="font-size:13px;">Quick Actions</strong>
-<div class="actions">
-<button id="umExt7" class="btn btn-outline btn-sm">+7d</button>
-<button id="umExt30" class="btn btn-outline btn-sm">+30d</button>
-<button id="umLockToggle" class="btn btn-outline btn-sm">Lock</button>
-<button id="umBanBtn" class="btn btn-outline-danger btn-sm">Ban</button>
-<button id="umDeleteBtn" class="btn btn-danger btn-sm">Delete User</button>
-</div>
-</div>
-<div class="modal-opt">
-<strong style="font-size:13px;">Quick Reply Templates</strong>
-<div class="field" style="margin-top:8px;"><select id="umWaTpl"><option value="support">Support Welcome</option><option value="activated">Plan Activated Confirmation</option><option value="receipt">Resend Receipt Summary</option><option value="issue">Decrypt / Pairing Follow-up</option></select></div>
-<div class="actions"><button id="umCopyTplBtn" class="btn btn-outline btn-sm" style="flex:1;">Copy Template</button><a id="umOpenWaBtn" class="btn btn-vip btn-sm" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></div>
-</div>
+<div class="modal-opt"><strong style="font-size:13px;">Quick Actions</strong><div class="actions"><button id="umExt7" class="btn btn-outline btn-sm">+7d</button><button id="umExt30" class="btn btn-outline btn-sm">+30d</button><button id="umLockToggle" class="btn btn-outline btn-sm">Lock</button><button id="umBanBtn" class="btn btn-outline-danger btn-sm">Ban</button><button id="umDeleteBtn" class="btn btn-danger btn-sm">Delete User</button></div></div>
+<div class="modal-opt"><strong style="font-size:13px;">Quick Reply Templates</strong><div class="field" style="margin-top:8px;"><select id="umWaTpl"><option value="support">Support Welcome</option><option value="activated">Plan Activated Confirmation</option><option value="receipt">Resend Receipt Summary</option><option value="issue">Decrypt / Pairing Follow-up</option></select></div><div class="actions"><button id="umCopyTplBtn" class="btn btn-outline btn-sm" style="flex:1;">Copy Template</button><a id="umOpenWaBtn" class="btn btn-vip btn-sm" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></div></div>
 </div>
 </div>
 <div id="toast" class="hidden"></div>
@@ -494,17 +302,31 @@ body[data-theme="light"] .b-accent{color:var(--accent)}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, collection, doc, onSnapshot, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
 const OWNER_EMAIL_HASH = "3bb2223ae1cafb0fb34347017b4cc82833fc48b42ce493a7dd80b1403a5f1be1";
 const DATABASE_ID = "ai-studio-android-ghostlin-4ce8f757-ed69-4243-afd3-2df08a9eb5ed";
-const firebaseConfig = { apiKey: "AIzaSyCFGsuZywfJPk1p_UCJuMs7hb9F1gIdVh4", authDomain: "gen-lang-client-0740207776.firebaseapp.com", projectId: "gen-lang-client-0740207776", storageBucket: "gen-lang-client-0740207776.firebasestorage.app", messagingSenderId: "219090974154" };
+const firebaseConfig = {
+  apiKey: "AIzaSyCFGsuZywfJPk1p_UCJuMs7hb9F1gIdVh4",
+  authDomain: "gen-lang-client-0740207776.firebaseapp.com",
+  projectId: "gen-lang-client-0740207776",
+  storageBucket: "gen-lang-client-0740207776.firebasestorage.app",
+  messagingSenderId: "219090974154"
+};
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app, DATABASE_ID);
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
+
 const ONLINE_WINDOW_MS = 150000;
 const EXPIRING_WINDOW_MS = 3 * 86400000;
-const DEFAULT_PRICES = { weeklyBasicPkr: 199, weeklyProPkr: 299, weeklyVipPkr: 499, monthlyBasicPkr: 499, monthlyProPkr: 699, monthlyVipPkr: 1299, yearlyBasicPkr: 2999, yearlyProPkr: 4999, yearlyVipPkr: 8999 };
+const DEFAULT_PRICES = {
+  weeklyBasicPkr: 199, weeklyProPkr: 299, weeklyVipPkr: 499,
+  monthlyBasicPkr: 499, monthlyProPkr: 699, monthlyVipPkr: 1299,
+  yearlyBasicPkr: 2999, yearlyProPkr: 4999, yearlyVipPkr: 8999
+};
+
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const tsMs = (v) => v?.toMillis?.() || (typeof v === "number" ? v : 0);
@@ -512,31 +334,52 @@ const fmtPkr = (n) => "Rs. " + Math.round(Number(n || 0)).toLocaleString("en-PK"
 const fmtDate = (ms) => (!ms || ms <= 0) ? "Not set" : new Date(ms).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const shortHash = (h) => h ? `${h.slice(0, 8)}…${h.slice(-4)}` : "n/a";
 const safePhoneDigits = (p) => String(p || "").replace(/[^0-9]/g, "");
+
 async function sha256Hex(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+
 let toastTimer = null;
 function toast(msg, ms = 3200) {
-  const el = $("toast"); el.textContent = msg; el.classList.remove("hidden");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), ms);
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), ms);
 }
+
 function explainFsError(err, contextLabel = "Save failed") {
-  const code = String(err?.code || ""), msg = String(err?.message || err || "Unknown error");
-  if (code.includes("permission-denied") || msg.toLowerCase().includes("missing or insufficient permissions")) toast(`${contextLabel}: Firestore rules blocked this field/write. Core fields still work until rules are updated.`, 5200);
-  else toast(`${contextLabel}: ${msg}`, 4600);
+  const code = String(err?.code || "");
+  const msg = String(err?.message || err || "Unknown error");
+  if (code.includes("permission-denied") || msg.toLowerCase().includes("missing or insufficient permissions")) {
+    toast(`${contextLabel}: Firestore rules blocked this field/write. Core fields still work until rules are updated.`, 5200);
+  } else {
+    toast(`${contextLabel}: ${msg}`, 4600);
+  }
 }
+
 function parsePlan(planId) {
   const id = String(planId || "none").toLowerCase();
-  if (id.startsWith("vip_") || id === "ultra_1999" || id.includes("vip")) return { tier: "VIP", label: "VIP", rank: 4, maxSlots: 3, cycle: id.includes("yearly") ? "Yearly" : id.includes("weekly") ? "Weekly" : "Monthly" };
-  if (id.startsWith("pro_") || id === "pro_999" || id.includes("yearly")) return { tier: "PRO", label: "Pro", rank: 3, maxSlots: 1, cycle: id.includes("yearly") ? "Yearly" : id.includes("weekly") ? "Weekly" : "Monthly" };
-  if (id.startsWith("basic_") || id === "basic_399" || id.includes("basic")) return { tier: "BASIC", label: "Basic", rank: 2, maxSlots: 1, cycle: id.includes("yearly") ? "Yearly" : id.includes("weekly") ? "Weekly" : "Monthly" };
-  if (id === "trial_3d" || id.includes("trial")) return { tier: "TRIAL", label: "Trial", rank: 1, maxSlots: 1, cycle: "3 Days" };
+  if (id.startsWith("vip_") || id === "ultra_1999" || id.includes("vip")) {
+    return { tier: "VIP", label: "VIP", rank: 4, maxSlots: 3, cycle: id.includes("yearly") ? "Yearly" : id.includes("weekly") ? "Weekly" : "Monthly" };
+  }
+  if (id.startsWith("pro_") || id === "pro_999") {
+    return { tier: "PRO", label: "Pro", rank: 3, maxSlots: 1, cycle: id.includes("yearly") ? "Yearly" : id.includes("weekly") ? "Weekly" : "Monthly" };
+  }
+  if (id.startsWith("basic_") || id === "basic_399" || id.includes("basic")) {
+    return { tier: "BASIC", label: "Basic", rank: 2, maxSlots: 1, cycle: id.includes("yearly") ? "Yearly" : id.includes("weekly") ? "Weekly" : "Monthly" };
+  }
+  if (id === "trial_3d" || id.includes("trial")) {
+    return { tier: "TRIAL", label: "Trial", rank: 1, maxSlots: 1, cycle: "3 Days" };
+  }
   return { tier: "FREE", label: "Free", rank: 0, maxSlots: 1, cycle: "-" };
 }
+
 function crownSvg(size = 11) {
   return `<svg width="${size}" height="${Math.round(size * 0.75)}" viewBox="0 0 36 26" fill="none" style="vertical-align:-1px"><path d="M3 22L1 6l9 7 8-11 8 11 9-7-2 16H3z" fill="currentColor"/></svg>`;
 }
+
 function tierBadgeHtml(planId) {
   const p = parsePlan(planId);
   if (p.tier === "VIP") return `<span class="badge b-vip">${crownSvg(11)} VIP • 3 SLOTS</span>`;
@@ -545,202 +388,393 @@ function tierBadgeHtml(planId) {
   if (p.tier === "TRIAL") return `<span class="badge b-blue">TRIAL</span>`;
   return `<span class="badge b-muted">FREE</span>`;
 }
+
 function receiptCodeFor(p) {
-  const d = new Date(tsMs(p.updatedAt) || tsMs(p.createdAt) || Date.now());
+  const ms = tsMs(p.updatedAt) || tsMs(p.createdAt) || Date.now();
+  const d = new Date(ms);
   const ymd = `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
-  return `WG-${ymd}-${String(p.tid || p.id || "0000").replace(/[^A-Za-z0-9]/g, "").slice(-6).toUpperCase()}`;
+  const suf = String(p.tid || p.id || "0000").replace(/[^A-Za-z0-9]/g, "").slice(-6).toUpperCase();
+  return `WG-${ymd}-${suf}`;
 }
-let users = [], payments = [], trials = [], adminsListData = [];
-let currentCfg = { nayaPayHandle: "PK92NAYA1234503421302311", nayaPayTitle: "GhostLink Official", jazzCashNumber: "03243435286", supportWhatsApp: "+923243435286", githubRepoUrl: "https://github.com/PRINCE99418/Ghost-link", companionServerUrl: "", revenueResetAtMs: 0, broadcastActive: false, broadcastType: "INFO", broadcastText: "", broadcastId: "", ...DEFAULT_PRICES };
-let unsubs = [], payFilter = "ALL", payMethodFilter = "ALL", userFilter = "ALL", userSort = "LIVE", trialFilter = "ALL", revPeriod = "RESET";
-let selectedUserIds = new Set(), flaggedDevices = new Set(), flaggedIps = new Set();
-let activeUserModalId = null, activeRejectPayment = null, activeReceiptPayment = null;
+
+let users = [];
+let payments = [];
+let trials = [];
+let adminsListData = [];
+let currentCfg = {
+  nayaPayHandle: "PK92NAYA1234503421302311",
+  nayaPayTitle: "GhostLink Official",
+  jazzCashNumber: "03243435286",
+  supportWhatsApp: "+923243435286",
+  githubRepoUrl: "https://github.com/PRINCE99418/Ghost-link",
+  companionServerUrl: "",
+  revenueResetAtMs: 0,
+  broadcastActive: false,
+  broadcastType: "INFO",
+  broadcastText: "",
+  broadcastId: "",
+  ...DEFAULT_PRICES
+};
+let unsubs = [];
+let payFilter = "ALL";
+let payMethodFilter = "ALL";
+let userFilter = "ALL";
+let userSort = "LIVE";
+let trialFilter = "ALL";
+let revPeriod = "RESET";
+let selectedUserIds = new Set();
+let flaggedDevices = new Set();
+let flaggedIps = new Set();
+let activeUserModalId = null;
+let activeRejectPayment = null;
+let activeReceiptPayment = null;
+
 function applyTheme(mode) {
   const m = ["gold", "emerald", "light"].includes(mode) ? mode : "gold";
-  document.body.setAttribute("data-theme", m); localStorage.setItem("wg_theme", m);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", m === "light" ? "#f4f6f3" : m === "emerald" ? "#050907" : "#060504");
+  document.body.setAttribute("data-theme", m);
+  localStorage.setItem("wg_theme", m);
+  const metaColor = m === "light" ? "#f4f6f3" : m === "emerald" ? "#050907" : "#060504";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", metaColor);
   document.querySelectorAll(".theme-btn").forEach((b) => b.classList.toggle("active", b.dataset.settheme === m));
 }
 applyTheme(localStorage.getItem("wg_theme") || "gold");
 document.querySelectorAll(".theme-btn").forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.settheme)));
+
 function switchTab(name) {
   document.querySelectorAll("[data-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === name));
-  ["overview", "payments", "users", "trials", "config"].forEach((t) => { const sec = $(`tab-${t}`); if (sec) sec.classList.toggle("hidden", t !== name); });
+  ["overview", "payments", "users", "trials", "config"].forEach((t) => {
+    const sec = $(`tab-${t}`);
+    if (sec) sec.classList.toggle("hidden", t !== name);
+  });
   localStorage.setItem("wg_last_tab", name);
 }
 document.querySelectorAll("[data-tab]").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 $("jumpPayBtn").addEventListener("click", () => switchTab("payments"));
+
 function recomputeFraudFlags() {
-  const devMap = new Map(), ipMap = new Map();
+  const devMap = new Map();
+  const ipMap = new Map();
   users.forEach((u) => {
     const uid = u.userId || u.id;
-    if (u.deviceIdHash && u.deviceIdHash.length > 8) { if (!devMap.has(u.deviceIdHash)) devMap.set(u.deviceIdHash, new Set()); devMap.get(u.deviceIdHash).add(uid); }
+    if (u.deviceIdHash && u.deviceIdHash.length > 8) {
+      if (!devMap.has(u.deviceIdHash)) devMap.set(u.deviceIdHash, new Set());
+      devMap.get(u.deviceIdHash).add(uid);
+    }
     const ip = String(u.lastIp || "").trim();
-    if (ip && ip !== "unavailable" && ip !== "unknown") { if (!ipMap.has(ip)) ipMap.set(ip, new Set()); ipMap.get(ip).add(uid); }
+    if (ip && ip !== "unavailable" && ip !== "unknown") {
+      if (!ipMap.has(ip)) ipMap.set(ip, new Set());
+      ipMap.get(ip).add(uid);
+    }
   });
   flaggedDevices = new Set([...devMap.entries()].filter(([, s]) => s.size > 1).map(([k]) => k));
   flaggedIps = new Set([...ipMap.entries()].filter(([, s]) => s.size > 1).map(([k]) => k));
 }
-const isUserFlagged = (u) => (u.deviceIdHash && flaggedDevices.has(u.deviceIdHash)) || (u.lastIp && flaggedIps.has(u.lastIp));
-const isPayFlagged = (p) => (p.deviceIdHash && flaggedDevices.has(p.deviceIdHash)) || (p.ipAddress && flaggedIps.has(p.ipAddress));
-const isOnline = (u, now = Date.now()) => Boolean(u.online) && (now - Number(u.lastActiveAtMs || 0) <= ONLINE_WINDOW_MS);
-const isPaidActive = (u, now = Date.now()) => ["BASIC", "PRO", "VIP"].includes(parsePlan(u.plan).tier) && Number(u.expiresAtMs || 0) > now && u.status !== "banned";
-const isExpiringSoon = (u, now = Date.now()) => isPaidActive(u, now) && (Number(u.expiresAtMs || 0) - now <= EXPIRING_WINDOW_MS);
+
+function isUserFlagged(u) {
+  return (u.deviceIdHash && flaggedDevices.has(u.deviceIdHash)) || (u.lastIp && flaggedIps.has(u.lastIp));
+}
+function isPayFlagged(p) {
+  return (p.deviceIdHash && flaggedDevices.has(p.deviceIdHash)) || (p.ipAddress && flaggedIps.has(p.ipAddress));
+}
+function isOnline(u, now = Date.now()) {
+  return Boolean(u.online) && (now - Number(u.lastActiveAtMs || 0) <= ONLINE_WINDOW_MS);
+}
+function isPaidActive(u, now = Date.now()) {
+  const p = parsePlan(u.plan);
+  return ["BASIC", "PRO", "VIP"].includes(p.tier) && Number(u.expiresAtMs || 0) > now && u.status !== "banned";
+}
+function isExpiringSoon(u, now = Date.now()) {
+  const exp = Number(u.expiresAtMs || 0);
+  return isPaidActive(u, now) && (exp - now <= EXPIRING_WINDOW_MS);
+}
 function formatCountdown(msLeft) {
   if (msLeft <= 0) return "Expired";
   const hrs = Math.floor(msLeft / 3600000);
-  return hrs < 24 ? `${Math.max(1, hrs)}h left` : `${Math.ceil(msLeft / 86400000)}d left`;
+  if (hrs < 24) return `${Math.max(1, hrs)}h left`;
+  return `${Math.ceil(msLeft / 86400000)}d left`;
 }
+
 function revWindowStartMs() {
-  const now = Date.now(), d = new Date();
+  const now = Date.now();
+  const d = new Date();
   if (revPeriod === "TODAY") { d.setHours(0, 0, 0, 0); return d.getTime(); }
   if (revPeriod === "7D") return now - 7 * 86400000;
   if (revPeriod === "30D") return now - 30 * 86400000;
   if (revPeriod === "RESET") return Number(currentCfg.revenueResetAtMs || 0);
   return 0;
 }
-const revPeriodLabel = () => ({ RESET: "Since Reset", TODAY: "Today", "7D": "7 Days", "30D": "30 Days", ALL: "All-Time" }[revPeriod] || "Since Reset");
+function revPeriodLabel() {
+  return { RESET: "Since Reset", TODAY: "Today", "7D": "7 Days", "30D": "30 Days", ALL: "All-Time" }[revPeriod] || "Since Reset";
+}
+
 function buildTemplate(type, ctx = {}) {
-  const plan = ctx.planLabel || ctx.plan || "WA Ghost Plan", tid = ctx.tid || "N/A", rc = ctx.receiptCode || "WG-RECEIPT", amt = ctx.amountPkr ? fmtPkr(ctx.amountPkr) : "", exp = ctx.expiresAtMs ? fmtDate(ctx.expiresAtMs) : "active";
-  if (type === "receipt") return `✅ *WA Ghost Digital Receipt*\nReceipt: ${rc}\nPlan: ${plan}\nAmount: ${amt}\nTID: ${tid}\nValid until: ${exp}\n\nThank you for upgrading to Golden Crown Edition!`;
-  if (type === "activated") return `👑 *Plan Activated — WA Ghost*\nYour *${plan}* subscription is now active${ctx.maxSlots === 3 ? " with 3 WhatsApp slots & VIP Priority" : ""}.\nPlease reopen WA Ghost to enjoy your Golden Crown theme!`;
-  if (type === "issue") return `Assalam-o-Alaikum, this is WA Ghost Priority Support. Could you share your app screen or send a redacted Bug Report from Settings → Help so we can fix your issue quickly?`;
+  const plan = ctx.planLabel || ctx.plan || "WA Ghost Plan";
+  const tid = ctx.tid || "N/A";
+  const rc = ctx.receiptCode || "WG-RECEIPT";
+  const amt = ctx.amountPkr ? fmtPkr(ctx.amountPkr) : "";
+  const exp = ctx.expiresAtMs ? fmtDate(ctx.expiresAtMs) : "active";
+  if (type === "receipt") {
+    return `✅ *WA Ghost Digital Receipt*\nReceipt: ${rc}\nPlan: ${plan}\nAmount: ${amt}\nTID: ${tid}\nValid until: ${exp}\n\nThank you for upgrading to Golden Crown Edition!`;
+  }
+  if (type === "activated") {
+    return `👑 *Plan Activated — WA Ghost*\nYour *${plan}* subscription is now active${ctx.maxSlots === 3 ? " with 3 WhatsApp slots & VIP Priority" : ""}.\nPlease reopen WA Ghost to enjoy your Golden Crown theme!`;
+  }
+  if (type === "issue") {
+    return `Assalam-o-Alaikum, this is WA Ghost Priority Support. Could you share your app screen or send a redacted Bug Report from Settings → Help so we can fix your issue quickly?`;
+  }
   return `Assalam-o-Alaikum! Welcome to WA Ghost Support. How can we help you today?`;
 }
+
 function renderQuickReplyLibrary() {
-  const items = [["Support Welcome", buildTemplate("support")], ["Plan Activated", buildTemplate("activated", { planLabel: "Pro (Monthly)" })], ["Digital Receipt", buildTemplate("receipt", { receiptCode: "WG-YYYYMMDD-XXXXXX", planLabel: "VIP (Monthly) • PRIORITY", amountPkr: currentCfg.monthlyVipPkr, tid: "TID12345" })], ["Issue Follow-up", buildTemplate("issue")]];
+  const items = [
+    ["Support Welcome", buildTemplate("support")],
+    ["Plan Activated", buildTemplate("activated", { planLabel: "Pro (Monthly)" })],
+    ["Digital Receipt", buildTemplate("receipt", { receiptCode: "WG-YYYYMMDD-XXXXXX", planLabel: "VIP (Monthly) • PRIORITY", amountPkr: currentCfg.monthlyVipPkr, tid: "TID12345" })],
+    ["Issue Follow-up", buildTemplate("issue")]
+  ];
   $("quickReplyLibrary").innerHTML = items.map(([label, text], i) => `<div class="kv"><div style="min-width:0;text-align:left;"><strong style="font-size:12px;">${esc(label)}</strong><div class="meta" style="margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:460px;">${esc(text.replace(/\n/g, " "))}</div></div><button class="btn btn-outline btn-sm" data-copytpl="${i}">Copy</button></div>`).join("");
-  $("quickReplyLibrary").querySelectorAll("[data-copytpl]").forEach((btn) => btn.addEventListener("click", async () => { await navigator.clipboard.writeText(items[Number(btn.dataset.copytpl)][1]); toast("Template copied!"); }));
+  $("quickReplyLibrary").querySelectorAll("[data-copytpl]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(items[Number(btn.dataset.copytpl)][1]);
+      toast("Template copied!");
+    });
+  });
 }
-const PRICE_FIELDS = [["p_wb","weeklyBasicPkr"],["p_wp","weeklyProPkr"],["p_wv","weeklyVipPkr"],["p_mb","monthlyBasicPkr"],["p_mp","monthlyProPkr"],["p_mv","monthlyVipPkr"],["p_yb","yearlyBasicPkr"],["p_yp","yearlyProPkr"],["p_yv","yearlyVipPkr"]];
-function getPriceNum(id, fallback) { const v = Math.floor(Number($(id)?.value || fallback)); return Number.isFinite(v) && v >= 1 ? Math.min(999999, v) : fallback; }
-function pctSaved(weeklyVal, actualVal, days) { const base = (weeklyVal / 7) * days; return (!base || actualVal >= base) ? 0 : Math.min(95, Math.max(1, Math.round(((base - actualVal) / base) * 100))); }
+
+const PRICE_FIELDS = [
+  ["p_wb", "weeklyBasicPkr"], ["p_wp", "weeklyProPkr"], ["p_wv", "weeklyVipPkr"],
+  ["p_mb", "monthlyBasicPkr"], ["p_mp", "monthlyProPkr"], ["p_mv", "monthlyVipPkr"],
+  ["p_yb", "yearlyBasicPkr"], ["p_yp", "yearlyProPkr"], ["p_yv", "yearlyVipPkr"]
+];
+function getPriceNum(id, fallback) {
+  const v = Math.floor(Number($(id)?.value || fallback));
+  return Number.isFinite(v) && v >= 1 ? Math.min(999999, v) : fallback;
+}
+function pctSaved(weeklyVal, actualVal, days) {
+  const base = (weeklyVal / 7) * days;
+  if (!base || actualVal >= base) return 0;
+  return Math.min(95, Math.max(1, Math.round(((base - actualVal) / base) * 100)));
+}
 function updatePricingPreview() {
-  const wb = getPriceNum("p_wb",199), wp = getPriceNum("p_wp",299), wv = getPriceNum("p_wv",499);
-  const mb = getPriceNum("p_mb",499), mp = getPriceNum("p_mp",699), mv = getPriceNum("p_mv",1299);
-  const yb = getPriceNum("p_yb",2999), yp = getPriceNum("p_yp",4999), yv = getPriceNum("p_yv",8999);
-  $("m_wb").textContent = `Rs ${Math.max(1,Math.round(wb/7))}/day`; $("m_wp").textContent = `Rs ${Math.max(1,Math.round(wp/7))}/day`; $("m_wv").textContent = `Rs ${Math.max(1,Math.round(wv/7))}/day`;
-  $("m_mb").textContent = `Rs ${Math.max(1,Math.round(mb/30))}/day`; $("m_mp").textContent = `Rs ${Math.max(1,Math.round(mp/30))}/day`; $("m_mv").textContent = `Rs ${Math.max(1,Math.round(mv/30))}/day`;
-  $("m_yb").textContent = `Rs ${Math.max(1,Math.round(yb/365))}/day`; $("m_yp").textContent = `Rs ${Math.max(1,Math.round(yp/365))}/day`; $("m_yv").textContent = `Rs ${Math.max(1,Math.round(yv/365))}/day`;
-  [["s_mb",pctSaved(wb,mb,30)],["s_mp",pctSaved(wp,mp,30)],["s_mv",pctSaved(wv,mv,30)],["s_yb",pctSaved(wb,yb,365)],["s_yp",pctSaved(wp,yp,365)],["s_yv",pctSaved(wv,yv,365)]].forEach(([id,pct]) => { const el=$(id); el.textContent = pct>0 ? `Save ${pct}%` : "No disc."; el.style.opacity = pct>0 ? "1" : "0.45"; });
+  const wb = getPriceNum("p_wb", 199), wp = getPriceNum("p_wp", 299), wv = getPriceNum("p_wv", 499);
+  const mb = getPriceNum("p_mb", 499), mp = getPriceNum("p_mp", 699), mv = getPriceNum("p_mv", 1299);
+  const yb = getPriceNum("p_yb", 2999), yp = getPriceNum("p_yp", 4999), yv = getPriceNum("p_yv", 8999);
+  $("m_wb").textContent = `Rs ${Math.max(1, Math.round(wb / 7))}/day`;
+  $("m_wp").textContent = `Rs ${Math.max(1, Math.round(wp / 7))}/day`;
+  $("m_wv").textContent = `Rs ${Math.max(1, Math.round(wv / 7))}/day`;
+  $("m_mb").textContent = `Rs ${Math.max(1, Math.round(mb / 30))}/day`;
+  $("m_mp").textContent = `Rs ${Math.max(1, Math.round(mp / 30))}/day`;
+  $("m_mv").textContent = `Rs ${Math.max(1, Math.round(mv / 30))}/day`;
+  $("m_yb").textContent = `Rs ${Math.max(1, Math.round(yb / 365))}/day`;
+  $("m_yp").textContent = `Rs ${Math.max(1, Math.round(yp / 365))}/day`;
+  $("m_yv").textContent = `Rs ${Math.max(1, Math.round(yv / 365))}/day`;
+  [["s_mb", pctSaved(wb, mb, 30)], ["s_mp", pctSaved(wp, mp, 30)], ["s_mv", pctSaved(wv, mv, 30)],
+   ["s_yb", pctSaved(wb, yb, 365)], ["s_yp", pctSaved(wp, yp, 365)], ["s_yv", pctSaved(wv, yv, 365)]
+  ].forEach(([id, pct]) => {
+    const el = $(id);
+    el.textContent = pct > 0 ? `Save ${pct}%` : "No disc.";
+    el.style.opacity = pct > 0 ? "1" : "0.45";
+  });
 }
 PRICE_FIELDS.forEach(([id]) => $(id).addEventListener("input", updatePricingPreview));
-$("resetDefaultPricesBtn").addEventListener("click", () => { PRICE_FIELDS.forEach(([id, key]) => { $(id).value = DEFAULT_PRICES[key]; }); updatePricingPreview(); toast("Default 9 prices restored in form. Click Push to save."); });
+$("resetDefaultPricesBtn").addEventListener("click", () => {
+  PRICE_FIELDS.forEach(([id, key]) => { $(id).value = DEFAULT_PRICES[key]; });
+  updatePricingPreview();
+  toast("Default 9 prices restored in form. Click Push to save.");
+});
+
 function updateBroadcastPreview() {
-  const t = $("bcType").value || "INFO", txt = $("bcText").value.trim() || "Preview of your broadcast banner appears here.";
+  const t = $("bcType").value || "INFO";
+  const txt = $("bcText").value.trim() || "Preview of your broadcast banner appears here.";
   $("bcPreview").className = `bc-preview bc-${t}`;
   $("bcPreviewTag").textContent = t;
-  $("bcPreviewTag").className = `badge ${t==="OFFER"?"b-gold":t==="ALERT"?"b-danger":"b-blue"}`;
+  $("bcPreviewTag").className = `badge ${t === "OFFER" ? "b-gold" : t === "ALERT" ? "b-danger" : "b-blue"}`;
   $("bcPreviewText").textContent = txt;
 }
 $("bcType").addEventListener("change", updateBroadcastPreview);
 $("bcText").addEventListener("input", updateBroadcastPreview);
+
 function hydrateConfigForm() {
-  $("cfgNpHandle").value = currentCfg.nayaPayHandle || ""; $("cfgNpTitle").value = currentCfg.nayaPayTitle || ""; $("cfgJcNum").value = currentCfg.jazzCashNumber || "";
-  $("cfgWa").value = currentCfg.supportWhatsApp || ""; $("cfgGh").value = currentCfg.githubRepoUrl || ""; $("cfgServer").value = currentCfg.companionServerUrl || "";
-  PRICE_FIELDS.forEach(([id, key]) => { $(id).value = currentCfg[key] || DEFAULT_PRICES[key]; }); updatePricingPreview();
+  $("cfgNpHandle").value = currentCfg.nayaPayHandle || "";
+  $("cfgNpTitle").value = currentCfg.nayaPayTitle || "";
+  $("cfgJcNum").value = currentCfg.jazzCashNumber || "";
+  $("cfgWa").value = currentCfg.supportWhatsApp || "";
+  $("cfgGh").value = currentCfg.githubRepoUrl || "";
+  $("cfgServer").value = currentCfg.companionServerUrl || "";
+  PRICE_FIELDS.forEach(([id, key]) => { $(id).value = currentCfg[key] || DEFAULT_PRICES[key]; });
+  updatePricingPreview();
   $("bcActive").checked = Boolean(currentCfg.broadcastActive);
-  $("bcType").value = ["INFO","OFFER","ALERT"].includes(currentCfg.broadcastType) ? currentCfg.broadcastType : "INFO";
-  $("bcText").value = currentCfg.broadcastText || ""; updateBroadcastPreview();
+  $("bcType").value = ["INFO", "OFFER", "ALERT"].includes(currentCfg.broadcastType) ? currentCfg.broadcastType : "INFO";
+  $("bcText").value = currentCfg.broadcastText || "";
+  updateBroadcastPreview();
   $("doRestoreAllTimeBtn").classList.toggle("hidden", Number(currentCfg.revenueResetAtMs || 0) <= 0);
   renderQuickReplyLibrary();
 }
+
 function paymentCardHtml(p) {
-  const parsed = parsePlan(p.planId), isPending = p.status === "PENDING", isVip = parsed.tier === "VIP", flagged = isPayFlagged(p);
+  const parsed = parsePlan(p.planId);
+  const isPending = p.status === "PENDING";
+  const isVip = parsed.tier === "VIP";
+  const flagged = isPayFlagged(p);
   const statusCls = p.status === "APPROVED" ? "b-vip" : p.status === "REJECTED" ? "b-danger" : "b-warn";
   const resetAt = Number(currentCfg.revenueResetAtMs || 0);
   const archived = p.status === "APPROVED" && resetAt > 0 && (tsMs(p.updatedAt) || tsMs(p.createdAt)) < resetAt;
   const rc = receiptCodeFor(p);
-  return `<div class="card ${isPending && isVip ? "vip-glow" : ""} ${flagged ? "flagged-card" : ""}">
-<div class="row wrap"><div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong style="font-size:15px;">${esc(p.planLabel || `${parsed.label} (${parsed.cycle})`)}</strong>${isPending && isVip ? `<span class="badge b-vip">${crownSvg(10)} VIP • PRIORITY</span>` : tierBadgeHtml(p.planId)}</div><div class="meta">${esc(p.senderName || "Unknown Sender")} • ${esc(p.method || "NayaPay")} • ${fmtDate(tsMs(p.createdAt))}</div></div>
-<div style="text-align:right;"><div style="font-size:18px;font-weight:850;color:var(--gold);">${fmtPkr(p.amountPkr)}</div><span class="badge ${statusCls}">${esc(p.status)}${archived ? " • ARCHIVED" : ""}</span></div></div>
-<div class="badges"><span class="badge b-muted mono">TID: ${esc(p.tid || p.id)}</span><span class="badge b-muted">${esc(p.planDays || 30)}d</span>${p.email ? `<span class="badge b-blue">${esc(p.email)}</span>` : ""}${flagged ? `<span class="badge b-danger">⚠ Duplicate Device / IP</span>` : ""}${p.status === "APPROVED" ? `<span class="badge b-gold mono">${esc(rc)}</span>` : ""}</div>
-<div class="meta" style="margin-top:7px;">Phone: ${esc(p.userNumberMasked || "n/a")} • IP: <span class="mono">${esc(p.ipAddress || "unavailable")}</span> • Dev: <span class="mono">${esc(shortHash(p.deviceIdHash))}</span></div>
-${p.adminNote ? `<div class="meta" style="margin-top:4px;color:var(--text);">Note: ${esc(p.adminNote)}</div>` : ""}
-<div class="actions">${isPending ? `<button class="btn ${isVip ? "btn-vip" : "btn-primary"} btn-sm" data-approve="${esc(p.id)}">Approve &amp; Receipt</button><button class="btn btn-outline-danger btn-sm" data-reject="${esc(p.id)}">Reject</button>` : ""}${p.status === "APPROVED" ? `<button class="btn btn-outline btn-sm" data-receipt="${esc(p.id)}">View Receipt</button>` : ""}<button class="btn btn-outline btn-sm" data-copytid="${esc(p.tid || p.id)}">Copy TID</button></div></div>`;
+  return `<div class="card ${isPending && isVip ? "vip-glow" : ""} ${flagged ? "flagged-card" : ""}"><div class="row wrap"><div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong style="font-size:15px;">${esc(p.planLabel || `${parsed.label} (${parsed.cycle})`)}</strong>${isPending && isVip ? `<span class="badge b-vip">${crownSvg(10)} VIP • PRIORITY</span>` : tierBadgeHtml(p.planId)}</div><div class="meta">${esc(p.senderName || "Unknown Sender")} • ${esc(p.method || "NayaPay")} • ${fmtDate(tsMs(p.createdAt))}</div></div><div style="text-align:right;"><div style="font-size:18px;font-weight:850;color:var(--gold);">${fmtPkr(p.amountPkr)}</div><span class="badge ${statusCls}">${esc(p.status)}${archived ? " • ARCHIVED" : ""}</span></div></div><div class="badges"><span class="badge b-muted mono">TID: ${esc(p.tid || p.id)}</span><span class="badge b-muted">${esc(p.planDays || 30)}d</span>${p.email ? `<span class="badge b-blue">${esc(p.email)}</span>` : ""}${flagged ? `<span class="badge b-danger">⚠ Duplicate Device / IP</span>` : ""}${p.status === "APPROVED" ? `<span class="badge b-gold mono">${esc(rc)}</span>` : ""}</div><div class="meta" style="margin-top:7px;">Phone: ${esc(p.userNumberMasked || "n/a")} • IP: <span class="mono">${esc(p.ipAddress || "unavailable")}</span> • Dev: <span class="mono">${esc(shortHash(p.deviceIdHash))}</span></div>${p.adminNote ? `<div class="meta" style="margin-top:4px;color:var(--text);">Note: ${esc(p.adminNote)}</div>` : ""}<div class="actions">${isPending ? `<button class="btn ${isVip ? "btn-vip" : "btn-primary"} btn-sm" data-approve="${esc(p.id)}">Approve &amp; Receipt</button><button class="btn btn-outline-danger btn-sm" data-reject="${esc(p.id)}">Reject</button>` : ""}${p.status === "APPROVED" ? `<button class="btn btn-outline btn-sm" data-receipt="${esc(p.id)}">View Receipt</button>` : ""}<button class="btn btn-outline btn-sm" data-copytid="${esc(p.tid || p.id)}">Copy TID</button></div></div>`;
 }
+
 function wirePaymentButtons(root) {
   root.querySelectorAll("[data-copytid]").forEach((b) => b.addEventListener("click", async () => { await navigator.clipboard.writeText(b.dataset.copytid); toast("TID copied!"); }));
   root.querySelectorAll("[data-receipt]").forEach((b) => b.addEventListener("click", () => { const p = payments.find((x) => x.id === b.dataset.receipt); if (p) openReceiptModal(p); }));
   root.querySelectorAll("[data-reject]").forEach((b) => b.addEventListener("click", () => { const p = payments.find((x) => x.id === b.dataset.reject); if (p) openRejectModal(p); }));
-  root.querySelectorAll("[data-approve]").forEach((b) => b.addEventListener("click", async () => {
-    const p = payments.find((x) => x.id === b.dataset.approve); if (!p) return; b.disabled = true;
-    try {
-      const parsed = parsePlan(p.planId), days = Math.max(1, Number(p.planDays || 30)), expMs = Date.now() + days * 86400000;
-      const rc = receiptCodeFor({ ...p, updatedAt: Date.now() });
-      await updateDoc(doc(db, "paymentRequests", p.id), { status: "APPROVED", adminNote: `Approved • Receipt ${rc}`, updatedAt: serverTimestamp() });
-      if (p.userId) { const uRef = doc(db, "users", p.userId), snap = await getDoc(uRef); if (snap.exists()) await updateDoc(uRef, { plan: p.planId, status: "active", locked: false, maxNumbers: parsed.maxSlots, expiresAtMs: expMs, updatedAt: serverTimestamp() }); }
-      toast(`Approved! ${parsed.label} activated.`);
-      openReceiptModal({ ...p, status: "APPROVED", receiptCode: rc, approvedExpiresMs: expMs });
-    } catch (err) { b.disabled = false; explainFsError(err, "Approve failed"); }
-  }));
+  root.querySelectorAll("[data-approve]").forEach((b) => {
+    b.addEventListener("click", async () => {
+      const p = payments.find((x) => x.id === b.dataset.approve);
+      if (!p) return;
+      b.disabled = true;
+      try {
+        const parsed = parsePlan(p.planId);
+        const days = Math.max(1, Number(p.planDays || 30));
+        const expMs = Date.now() + days * 86400000;
+        const rc = receiptCodeFor({ ...p, updatedAt: Date.now() });
+        await updateDoc(doc(db, "paymentRequests", p.id), { status: "APPROVED", adminNote: `Approved • Receipt ${rc}`, updatedAt: serverTimestamp() });
+        if (p.userId) {
+          const uRef = doc(db, "users", p.userId);
+          const snap = await getDoc(uRef);
+          if (snap.exists()) {
+            await updateDoc(uRef, { plan: p.planId, status: "active", locked: false, maxNumbers: parsed.maxSlots, expiresAtMs: expMs, updatedAt: serverTimestamp() });
+          }
+        }
+        toast(`Approved! ${parsed.label} activated.`);
+        openReceiptModal({ ...p, status: "APPROVED", receiptCode: rc, approvedExpiresMs: expMs });
+      } catch (err) {
+        b.disabled = false;
+        explainFsError(err, "Approve failed");
+      }
+    });
+  });
 }
+
 function sortPayments(list) {
   return [...list].sort((a, b) => {
     const ap = a.status === "PENDING" ? 1 : 0, bp = b.status === "PENDING" ? 1 : 0;
     if (ap !== bp) return bp - ap;
-    if (ap && bp) { const av = parsePlan(a.planId).tier === "VIP" ? 1 : 0, bv = parsePlan(b.planId).tier === "VIP" ? 1 : 0; if (av !== bv) return bv - av; }
+    if (ap && bp) {
+      const av = parsePlan(a.planId).tier === "VIP" ? 1 : 0;
+      const bv = parsePlan(b.planId).tier === "VIP" ? 1 : 0;
+      if (av !== bv) return bv - av;
+    }
     return tsMs(b.createdAt) - tsMs(a.createdAt);
   });
 }
+
 function renderOverview() {
-  const now = Date.now(), startMs = revWindowStartMs();
+  const now = Date.now();
+  const startMs = revWindowStartMs();
   const counted = payments.filter((p) => p.status === "APPROVED" && (startMs <= 0 || (tsMs(p.updatedAt) || tsMs(p.createdAt)) >= startMs));
-  $("revAmount").textContent = fmtPkr(counted.reduce((s, p) => s + Number(p.amountPkr || 0), 0));
+  const totalRev = counted.reduce((s, p) => s + Number(p.amountPkr || 0), 0);
+  $("revAmount").textContent = fmtPkr(totalRev);
   $("revSub").textContent = `${counted.length} approved payments • ${revPeriodLabel()}`;
   $("splitPeriodTag").textContent = revPeriodLabel();
-  const liveUsers = users.filter((u) => isOnline(u, now)), paidUsers = users.filter((u) => isPaidActive(u, now));
+
+  const liveUsers = users.filter((u) => isOnline(u, now));
+  const paidUsers = users.filter((u) => isPaidActive(u, now));
+  const paidLive = liveUsers.filter((u) => isPaidActive(u, now));
+  const freeLive = liveUsers.filter((u) => !isPaidActive(u, now));
   const pending = payments.filter((p) => p.status === "PENDING");
+  const vipPending = pending.filter((p) => parsePlan(p.planId).tier === "VIP");
+  const expiring = users.filter((u) => isExpiringSoon(u, now));
+  const flagged = users.filter((u) => isUserFlagged(u));
+
   $("kpiLive").textContent = liveUsers.length;
-  $("kpiPaidLive").textContent = liveUsers.filter((u) => isPaidActive(u, now)).length;
+  $("kpiPaidLive").textContent = paidLive.length;
   $("kpiPaidTotal").textContent = `${paidUsers.length} active paid`;
-  $("kpiFreeLive").textContent = liveUsers.filter((u) => !isPaidActive(u, now)).length;
+  $("kpiFreeLive").textContent = freeLive.length;
   $("kpiUsersTotal").textContent = `${users.length} total users`;
   $("kpiPending").textContent = pending.length;
-  $("kpiVipPending").textContent = `${pending.filter((p) => parsePlan(p.planId).tier === "VIP").length} VIP priority`;
-  $("kpiExpiring").textContent = users.filter((u) => isExpiringSoon(u, now)).length;
-  $("kpiFlagged").textContent = `${users.filter((u) => isUserFlagged(u)).length} multi-acct`;
-  document.querySelectorAll(".pay-badge").forEach((el) => { el.textContent = pending.length; el.classList.toggle("hidden", pending.length === 0); });
+  $("kpiVipPending").textContent = `${vipPending.length} VIP priority`;
+  $("kpiExpiring").textContent = expiring.length;
+  $("kpiFlagged").textContent = `${flagged.length} multi-acct`;
+
+  document.querySelectorAll(".pay-badge").forEach((el) => {
+    el.textContent = pending.length;
+    el.classList.toggle("hidden", pending.length === 0);
+  });
+
   const revByTier = { BASIC: 0, PRO: 0, VIP: 0 };
   counted.forEach((p) => { const t = parsePlan(p.planId).tier; if (revByTier[t] !== undefined) revByTier[t] += Number(p.amountPkr || 0); });
-  const revTot = revByTier.BASIC + revByTier.PRO + revByTier.VIP, revSum = Math.max(1, revTot);
-  $("revSplitBars").innerHTML = [["Basic", revByTier.BASIC, "bar-basic"], ["Pro", revByTier.PRO, "bar-pro"], ["VIP", revByTier.VIP, "bar-vip"]].map(([label, amt, cls]) => { const pct = revTot ? Math.round((amt / revSum) * 100) : 0; return `<div class="split-row"><div class="split-head"><span>${label}</span><span>${fmtPkr(amt)} (${pct}%)</span></div><div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div></div>`; }).join("");
+  const revTotalTier = revByTier.BASIC + revByTier.PRO + revByTier.VIP;
+  const revSum = Math.max(1, revTotalTier);
+  $("revSplitBars").innerHTML = [["Basic", revByTier.BASIC, "bar-basic"], ["Pro", revByTier.PRO, "bar-pro"], ["VIP", revByTier.VIP, "bar-vip"]].map(([label, amt, cls]) => {
+    const pct = revTotalTier ? Math.round((amt / revSum) * 100) : 0;
+    return `<div class="split-row"><div class="split-head"><span>${label}</span><span>${fmtPkr(amt)} (${pct}%)</span></div><div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div></div>`;
+  }).join("");
+
   const usrByTier = { BASIC: 0, PRO: 0, VIP: 0 };
   paidUsers.forEach((u) => { const t = parsePlan(u.plan).tier; if (usrByTier[t] !== undefined) usrByTier[t] += 1; });
   const uSum = Math.max(1, usrByTier.BASIC + usrByTier.PRO + usrByTier.VIP);
-  $("userSplitBars").innerHTML = [["Basic", usrByTier.BASIC, "bar-basic"], ["Pro", usrByTier.PRO, "bar-pro"], ["VIP (3 slots)", usrByTier.VIP, "bar-vip"]].map(([label, cnt, cls]) => { const pct = paidUsers.length ? Math.round((cnt / uSum) * 100) : 0; return `<div class="split-row"><div class="split-head"><span>${label}</span><span>${cnt} users (${pct}%)</span></div><div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div></div>`; }).join("");
+  $("userSplitBars").innerHTML = [["Basic", usrByTier.BASIC, "bar-basic"], ["Pro", usrByTier.PRO, "bar-pro"], ["VIP (3 slots)", usrByTier.VIP, "bar-vip"]].map(([label, cnt, cls]) => {
+    const pct = paidUsers.length ? Math.round((cnt / uSum) * 100) : 0;
+    return `<div class="split-row"><div class="split-head"><span>${label}</span><span>${cnt} users (${pct}%)</span></div><div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div></div>`;
+  }).join("");
+
   const topPending = sortPayments(pending).slice(0, 4);
   $("overviewPending").innerHTML = topPending.length ? topPending.map(paymentCardHtml).join("") : `<div class="empty">All caught up — zero pending payment requests right now.</div>`;
   wirePaymentButtons($("overviewPending"));
 }
+
 function getFilteredPayments() {
   const q = $("paySearch").value.trim().toLowerCase();
-  return sortPayments(payments.filter((p) => (payFilter === "ALL" || p.status === payFilter) && (payMethodFilter === "ALL" || p.method === payMethodFilter) && (!q || `${p.tid} ${p.senderName} ${p.email} ${p.userNumberMasked} ${p.ipAddress} ${p.deviceIdHash} ${p.planLabel} ${p.planId}`.toLowerCase().includes(q))));
+  return sortPayments(payments.filter((p) => {
+    if (payFilter !== "ALL" && p.status !== payFilter) return false;
+    if (payMethodFilter !== "ALL" && p.method !== payMethodFilter) return false;
+    if (q) {
+      const hay = `${p.tid} ${p.senderName} ${p.email} ${p.userNumberMasked} ${p.ipAddress} ${p.deviceIdHash} ${p.planLabel} ${p.planId}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }));
 }
+
 function renderPayments() {
   const list = getFilteredPayments();
   $("paymentsList").innerHTML = list.length ? list.map(paymentCardHtml).join("") : `<div class="empty">No payments match your current filter.</div>`;
   wirePaymentButtons($("paymentsList"));
 }
+
 function getFilteredUsers() {
-  const now = Date.now(), q = $("userSearch").value.trim().toLowerCase();
+  const now = Date.now();
+  const q = $("userSearch").value.trim().toLowerCase();
   const filtered = users.filter((u) => {
-    const parsed = parsePlan(u.plan), online = isOnline(u, now), paid = isPaidActive(u, now);
+    const parsed = parsePlan(u.plan);
+    const online = isOnline(u, now);
+    const paid = isPaidActive(u, now);
     const expired = ["BASIC", "PRO", "VIP", "TRIAL"].includes(parsed.tier) && Number(u.expiresAtMs || 0) <= now && Number(u.expiresAtMs || 0) > 0;
     const blocked = u.locked || u.status === "banned" || u.status === "locked";
     if (userFilter === "LIVE" && !online) return false;
     if (userFilter === "FREE_LIVE" && !(online && !paid)) return false;
     if (userFilter === "PAID_LIVE" && !(online && paid)) return false;
-    if (["BASIC","PRO","VIP","TRIAL","FREE"].includes(userFilter) && parsed.tier !== userFilter) return false;
+    if (userFilter === "BASIC" && parsed.tier !== "BASIC") return false;
+    if (userFilter === "PRO" && parsed.tier !== "PRO") return false;
+    if (userFilter === "VIP" && parsed.tier !== "VIP") return false;
+    if (userFilter === "TRIAL" && parsed.tier !== "TRIAL") return false;
+    if (userFilter === "FREE" && parsed.tier !== "FREE") return false;
     if (userFilter === "EXPIRING" && !isExpiringSoon(u, now)) return false;
     if (userFilter === "EXPIRED" && !expired) return false;
     if (userFilter === "BLOCKED" && !blocked) return false;
     if (userFilter === "FLAGGED" && !isUserFlagged(u)) return false;
-    if (q && !`${u.email} ${u.phoneMasked} ${u.deviceIdHash} ${u.lastIp} ${u.userId} ${u.id} ${u.plan}`.toLowerCase().includes(q)) return false;
+    if (q) {
+      const hay = `${u.email} ${u.phoneMasked} ${u.deviceIdHash} ${u.lastIp} ${u.userId} ${u.id} ${u.plan}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
   filtered.sort((a, b) => {
-    if (userSort === "LIVE") { const ao = isOnline(a, now) ? 1 : 0, bo = isOnline(b, now) ? 1 : 0; return ao !== bo ? bo - ao : Number(b.lastActiveAtMs || 0) - Number(a.lastActiveAtMs || 0); }
+    if (userSort === "LIVE") {
+      const ao = isOnline(a, now) ? 1 : 0, bo = isOnline(b, now) ? 1 : 0;
+      if (ao !== bo) return bo - ao;
+      return Number(b.lastActiveAtMs || 0) - Number(a.lastActiveAtMs || 0);
+    }
     if (userSort === "ACTIVE") return Number(b.lastActiveAtMs || 0) - Number(a.lastActiveAtMs || 0);
     if (userSort === "EXPIRING") return Number(a.expiresAtMs || 9e15) - Number(b.expiresAtMs || 9e15);
     if (userSort === "NEWEST") return tsMs(b.createdAt) - tsMs(a.createdAt);
@@ -749,78 +783,118 @@ function getFilteredUsers() {
   });
   return filtered;
 }
+
 function renderUsers() {
-  const now = Date.now(), list = getFilteredUsers();
+  const now = Date.now();
+  const list = getFilteredUsers();
   $("filteredUsersCount").textContent = list.length;
   const selCount = selectedUserIds.size;
-  $("selectedCountLabel").textContent = `${selCount} selected`; $("selectedCountLabel").classList.toggle("hidden", selCount === 0);
-  $("bulkTitle").textContent = `${selCount} selected`; $("bulkBar").classList.toggle("hidden", selCount === 0);
+  $("selectedCountLabel").textContent = `${selCount} selected`;
+  $("selectedCountLabel").classList.toggle("hidden", selCount === 0);
+  $("bulkTitle").textContent = `${selCount} selected`;
+  $("bulkBar").classList.toggle("hidden", selCount === 0);
   $("selectAllUsersChk").checked = list.length > 0 && list.every((u) => selectedUserIds.has(u.id));
   if (!list.length) { $("usersList").innerHTML = `<div class="empty">No users match your current filter.</div>`; return; }
+
   $("usersList").innerHTML = list.map((u) => {
-    const online = isOnline(u, now), parsed = parsePlan(u.plan), paid = isPaidActive(u, now), expSoon = isExpiringSoon(u, now), flagged = isUserFlagged(u), blocked = u.locked || u.status === "banned";
-    return `<div class="card ${parsed.tier === "VIP" && paid ? "vip-glow" : ""} ${flagged ? "flagged-card" : ""}">
-<div class="row wrap"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><input type="checkbox" class="sel-chk" data-sel="${esc(u.id)}" ${selectedUserIds.has(u.id) ? "checked" : ""} /><div style="min-width:0;"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">${online ? `<span class="dot-live" title="Online now"></span>` : ""}<strong style="font-size:14px;word-break:break-all;">${esc(u.email || u.phoneMasked || u.id)}</strong></div><div class="meta">${esc(u.phoneMasked || "No phone")} • Slots: ${esc(u.maxNumbers || parsed.maxSlots)} • Last active: ${u.lastActiveAtMs ? fmtDate(Number(u.lastActiveAtMs)) : "Never"}</div></div></div><button class="btn btn-outline btn-sm" data-manage="${esc(u.id)}">Manage</button></div>
-<div class="badges">${tierBadgeHtml(u.plan)}${online ? `<span class="badge b-vip">LIVE</span>` : ""}${expSoon ? `<span class="badge b-warn">⏳ ${formatCountdown(Number(u.expiresAtMs || 0) - now)}</span>` : paid ? `<span class="badge b-muted">Exp: ${new Date(Number(u.expiresAtMs)).toLocaleDateString("en-GB")}</span>` : ""}${blocked ? `<span class="badge b-danger">${esc(u.status === "banned" ? "BANNED" : "LOCKED")}</span>` : ""}${flagged ? `<span class="badge b-danger">⚠ Multi-Account</span>` : ""}</div>
-<div class="meta" style="margin-top:6px;">IP: <span class="mono">${esc(u.lastIp || "unavailable")}</span> • Dev: <span class="mono">${esc(shortHash(u.deviceIdHash))}</span></div></div>`;
+    const online = isOnline(u, now);
+    const parsed = parsePlan(u.plan);
+    const paid = isPaidActive(u, now);
+    const expSoon = isExpiringSoon(u, now);
+    const flagged = isUserFlagged(u);
+    const blocked = u.locked || u.status === "banned";
+    const expLeft = Number(u.expiresAtMs || 0) - now;
+    return `<div class="card ${parsed.tier === "VIP" && paid ? "vip-glow" : ""} ${flagged ? "flagged-card" : ""}"><div class="row wrap"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><input type="checkbox" class="sel-chk" data-sel="${esc(u.id)}" ${selectedUserIds.has(u.id) ? "checked" : ""} /><div style="min-width:0;"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">${online ? `<span class="dot-live" title="Online now"></span>` : ""}<strong style="font-size:14px;word-break:break-all;">${esc(u.email || u.phoneMasked || u.id)}</strong></div><div class="meta">${esc(u.phoneMasked || "No phone")} • Slots: ${esc(u.maxNumbers || parsed.maxSlots)} • Last active: ${u.lastActiveAtMs ? fmtDate(Number(u.lastActiveAtMs)) : "Never"}</div></div></div><button class="btn btn-outline btn-sm" data-manage="${esc(u.id)}">Manage</button></div><div class="badges">${tierBadgeHtml(u.plan)}${online ? `<span class="badge b-vip">LIVE</span>` : ""}${expSoon ? `<span class="badge b-warn">⏳ ${formatCountdown(expLeft)}</span>` : paid ? `<span class="badge b-muted">Exp: ${new Date(Number(u.expiresAtMs)).toLocaleDateString("en-GB")}</span>` : ""}${blocked ? `<span class="badge b-danger">${esc(u.status === "banned" ? "BANNED" : "LOCKED")}</span>` : ""}${flagged ? `<span class="badge b-danger">⚠ Multi-Account</span>` : ""}</div><div class="meta" style="margin-top:6px;">IP: <span class="mono">${esc(u.lastIp || "unavailable")}</span> • Dev: <span class="mono">${esc(shortHash(u.deviceIdHash))}</span></div></div>`;
   }).join("");
-  $("usersList").querySelectorAll("[data-sel]").forEach((chk) => chk.addEventListener("change", () => { if (chk.checked) selectedUserIds.add(chk.dataset.sel); else selectedUserIds.delete(chk.dataset.sel); renderUsers(); }));
+
+  $("usersList").querySelectorAll("[data-sel]").forEach((chk) => chk.addEventListener("change", () => {
+    if (chk.checked) selectedUserIds.add(chk.dataset.sel); else selectedUserIds.delete(chk.dataset.sel);
+    renderUsers();
+  }));
   $("usersList").querySelectorAll("[data-manage]").forEach((btn) => btn.addEventListener("click", () => openUserModal(btn.dataset.manage)));
 }
+
 function renderTrials() {
   const q = $("trialSearch").value.trim().toLowerCase();
-  const list = trials.filter((t) => (trialFilter === "ALL" || t.status === trialFilter) && (!q || `${t.phoneHash} ${t.userId} ${t.deviceIdHash} ${t.lastIp} ${t.id}`.toLowerCase().includes(q)));
+  const list = trials.filter((t) => {
+    if (trialFilter !== "ALL" && t.status !== trialFilter) return false;
+    if (q && !`${t.phoneHash} ${t.userId} ${t.deviceIdHash} ${t.lastIp} ${t.id}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
   if (!list.length) { $("trialsList").innerHTML = `<div class="empty">No trial registry records match.</div>`; return; }
-  $("trialsList").innerHTML = list.map((t) => `<div class="card"><div class="row wrap"><strong class="mono" style="font-size:12px;">${esc(shortHash(t.phoneHash || t.id))}</strong><span class="badge ${t.status === "subscribed" ? "b-vip" : t.status === "banned" ? "b-danger" : "b-blue"}">${esc(t.status || "trial_used")}</span></div><div class="meta" style="margin-top:6px;">UID: <span class="mono">${esc(t.userId || "n/a")}</span> • IP: <span class="mono">${esc(t.lastIp || "unavailable")}</span></div><div class="actions"><button class="btn btn-outline btn-sm" data-tsub="${esc(t.id)}">Mark Subscribed</button><button class="btn btn-outline-danger btn-sm" data-tban="${esc(t.id)}">Ban</button><button class="btn btn-outline-danger btn-sm" data-tdel="${esc(t.id)}">Delete</button></div></div>`).join("");
+  $("trialsList").innerHTML = list.map((t) => {
+    const cls = t.status === "subscribed" ? "b-vip" : t.status === "banned" ? "b-danger" : "b-blue";
+    return `<div class="card"><div class="row wrap"><strong class="mono" style="font-size:12px;">${esc(shortHash(t.phoneHash || t.id))}</strong><span class="badge ${cls}">${esc(t.status || "trial_used")}</span></div><div class="meta" style="margin-top:6px;">UID: <span class="mono">${esc(t.userId || "n/a")}</span> • IP: <span class="mono">${esc(t.lastIp || "unavailable")}</span></div><div class="actions"><button class="btn btn-outline btn-sm" data-tsub="${esc(t.id)}">Mark Subscribed</button><button class="btn btn-outline-danger btn-sm" data-tban="${esc(t.id)}">Ban</button><button class="btn btn-outline-danger btn-sm" data-tdel="${esc(t.id)}">Delete</button></div></div>`;
+  }).join("");
   $("trialsList").querySelectorAll("[data-tsub]").forEach((b) => b.addEventListener("click", async () => { try { await updateDoc(doc(db, "trialRegistry", b.dataset.tsub), { status: "subscribed", updatedAt: serverTimestamp() }); toast("Trial marked subscribed"); } catch (e) { explainFsError(e, "Trial update failed"); } }));
   $("trialsList").querySelectorAll("[data-tban]").forEach((b) => b.addEventListener("click", async () => { try { await updateDoc(doc(db, "trialRegistry", b.dataset.tban), { status: "banned", updatedAt: serverTimestamp() }); toast("Trial banned"); } catch (e) { explainFsError(e, "Trial ban failed"); } }));
   $("trialsList").querySelectorAll("[data-tdel]").forEach((b) => b.addEventListener("click", async () => { if (!confirm("Delete this trial registry entry?")) return; try { await deleteDoc(doc(db, "trialRegistry", b.dataset.tdel)); toast("Trial entry deleted"); } catch (e) { explainFsError(e, "Trial delete failed"); } }));
 }
+
 function renderAdmins() {
   $("adminsList").innerHTML = adminsListData.length ? adminsListData.map((a) => `<div class="kv"><div style="text-align:left;min-width:0;"><strong style="font-size:12.5px;">${esc(a.email || "Co-Admin")}</strong><div class="meta mono">${esc(a.id)}</div></div><button class="btn btn-outline-danger btn-sm" data-rmadmin="${esc(a.id)}">Revoke</button></div>`).join("") : `<div class="meta">Only the primary owner email is active right now.</div>`;
   $("adminsList").querySelectorAll("[data-rmadmin]").forEach((b) => b.addEventListener("click", async () => { if (!confirm("Revoke this co-admin?")) return; try { await deleteDoc(doc(db, "admins", b.dataset.rmadmin)); toast("Co-admin revoked"); } catch (e) { explainFsError(e, "Revoke failed"); } }));
 }
+
 function renderAll() { recomputeFraudFlags(); renderOverview(); renderPayments(); renderUsers(); renderTrials(); }
+
 function openReceiptModal(p) {
   activeReceiptPayment = p;
-  const rc = p.receiptCode || receiptCodeFor(p), parsed = parsePlan(p.planId);
+  const rc = p.receiptCode || receiptCodeFor(p);
+  const parsed = parsePlan(p.planId);
   const expMs = p.approvedExpiresMs || (users.find((u) => u.id === p.userId)?.expiresAtMs || 0);
   $("receiptCardBody").innerHTML = `<div class="row"><span class="badge b-vip">${crownSvg(11)} OFFICIAL RECEIPT</span><span class="receipt-code">${esc(rc)}</span></div><div style="font-size:24px;font-weight:850;color:#f2cf66;margin:10px 0 2px;">${fmtPkr(p.amountPkr)}</div><div style="font-size:13px;font-weight:700;">${esc(p.planLabel || `${parsed.label} (${parsed.cycle})`)}</div><div class="kv-list" style="margin-top:12px;"><div class="kv" style="background:rgba(255,255,255,0.04);border-color:rgba(212,175,55,0.22);"><span class="kv-k">Sender</span><span class="kv-v">${esc(p.senderName || "n/a")}</span></div><div class="kv" style="background:rgba(255,255,255,0.04);border-color:rgba(212,175,55,0.22);"><span class="kv-k">Method</span><span class="kv-v">${esc(p.method || "NayaPay")}</span></div><div class="kv" style="background:rgba(255,255,255,0.04);border-color:rgba(212,175,55,0.22);"><span class="kv-k">TID</span><span class="kv-v mono">${esc(p.tid || p.id)}</span></div><div class="kv" style="background:rgba(255,255,255,0.04);border-color:rgba(212,175,55,0.22);"><span class="kv-k">Slots</span><span class="kv-v">${parsed.maxSlots} WhatsApp slot${parsed.maxSlots > 1 ? "s" : ""}</span></div><div class="kv" style="background:rgba(255,255,255,0.04);border-color:rgba(212,175,55,0.22);"><span class="kv-k">Valid Until</span><span class="kv-v">${fmtDate(expMs)}</span></div></div>`;
-  updateReceiptWaLink(); $("receiptModal").classList.remove("hidden");
+  updateReceiptWaLink();
+  $("receiptModal").classList.remove("hidden");
 }
 function getReceiptWaText() {
   if (!activeReceiptPayment) return "";
-  const p = activeReceiptPayment, parsed = parsePlan(p.planId);
-  return buildTemplate($("receiptTplSelect").value, { receiptCode: p.receiptCode || receiptCodeFor(p), planLabel: p.planLabel || `${parsed.label} (${parsed.cycle})`, amountPkr: p.amountPkr, tid: p.tid || p.id, maxSlots: parsed.maxSlots, expiresAtMs: p.approvedExpiresMs || (users.find((u) => u.id === p.userId)?.expiresAtMs || 0) });
+  const p = activeReceiptPayment, parsed = parsePlan(p.planId), rc = p.receiptCode || receiptCodeFor(p);
+  const expMs = p.approvedExpiresMs || (users.find((u) => u.id === p.userId)?.expiresAtMs || 0);
+  return buildTemplate($("receiptTplSelect").value, { receiptCode: rc, planLabel: p.planLabel || `${parsed.label} (${parsed.cycle})`, amountPkr: p.amountPkr, tid: p.tid || p.id, maxSlots: parsed.maxSlots, expiresAtMs: expMs });
 }
-const updateReceiptWaLink = () => { $("openReceiptWaBtn").href = `https://wa.me/${safePhoneDigits(currentCfg.supportWhatsApp || "+923243435286")}?text=${encodeURIComponent(getReceiptWaText())}`; };
+function updateReceiptWaLink() { $("openReceiptWaBtn").href = `https://wa.me/${safePhoneDigits(currentCfg.supportWhatsApp || "+923243435286")}?text=${encodeURIComponent(getReceiptWaText())}`; }
 $("receiptTplSelect").addEventListener("change", updateReceiptWaLink);
 $("copyReceiptBtn").addEventListener("click", async () => { await navigator.clipboard.writeText(getReceiptWaText()); toast("Receipt text copied for WhatsApp!"); });
 $("closeReceiptModal").addEventListener("click", () => $("receiptModal").classList.add("hidden"));
+
 function openRejectModal(p) {
   activeRejectPayment = p;
   $("rejectTargetMeta").textContent = `${p.senderName || "User"} • ${fmtPkr(p.amountPkr)} • TID: ${p.tid || p.id}`;
-  $("rejectReasonInput").value = ""; $("rejectModal").classList.remove("hidden");
+  $("rejectReasonInput").value = "";
+  $("rejectModal").classList.remove("hidden");
 }
 $("rejectQuickChips").querySelectorAll("[data-reason]").forEach((chip) => chip.addEventListener("click", () => { $("rejectReasonInput").value = chip.dataset.reason; }));
 $("closeRejectModal").addEventListener("click", () => $("rejectModal").classList.add("hidden"));
 $("confirmRejectBtn").addEventListener("click", async () => {
   if (!activeRejectPayment) return;
   const reason = $("rejectReasonInput").value.trim().slice(0, 200) || "TID not matched";
-  try { await updateDoc(doc(db, "paymentRequests", activeRejectPayment.id), { status: "REJECTED", adminNote: reason, updatedAt: serverTimestamp() }); $("rejectModal").classList.add("hidden"); toast("Payment rejected with reason."); }
-  catch (err) { explainFsError(err, "Reject failed"); }
+  try {
+    await updateDoc(doc(db, "paymentRequests", activeRejectPayment.id), { status: "REJECTED", adminNote: reason, updatedAt: serverTimestamp() });
+    $("rejectModal").classList.add("hidden");
+    toast("Payment rejected with reason.");
+  } catch (err) { explainFsError(err, "Reject failed"); }
 });
+
 function updateGrantPreview() {
-  const tier = $("grantTier").value, cycle = $("grantCycle").value, days = Math.max(1, Math.min(3650, Math.floor(Number($("grantDays").value || 30)))), slots = tier === "vip" ? 3 : 1;
+  const tier = $("grantTier").value, cycle = $("grantCycle").value;
+  const days = Math.max(1, Math.min(3650, Math.floor(Number($("grantDays").value || 30))));
+  const slots = tier === "vip" ? 3 : 1;
   $("grantSlotHint").innerHTML = `Will assign: <strong>${esc(`${tier}_${cycle}`)}</strong> • <strong>${slots} slot${slots > 1 ? "s" : ""}</strong> • ${days} days`;
 }
 $("grantTier").addEventListener("change", updateGrantPreview);
 $("grantCycle").addEventListener("change", () => { const c = $("grantCycle").value; $("grantDays").value = c === "weekly" ? 7 : c === "yearly" ? 365 : 30; updateGrantPreview(); });
 $("grantDays").addEventListener("input", updateGrantPreview);
+
 function openUserModal(uid) {
-  const u = users.find((x) => x.id === uid); if (!u) return; activeUserModalId = uid; const parsed = parsePlan(u.plan);
+  const u = users.find((x) => x.id === uid);
+  if (!u) return;
+  activeUserModalId = uid;
+  const parsed = parsePlan(u.plan);
   $("userModalSummary").innerHTML = `<div class="kv"><span class="kv-k">Email</span><span class="kv-v">${esc(u.email || "n/a")}</span></div><div class="kv"><span class="kv-k">Phone</span><span class="kv-v">${esc(u.phoneMasked || "n/a")}</span></div><div class="kv"><span class="kv-k">Current Plan</span><span class="kv-v">${esc(u.plan || "none")} (${parsed.maxSlots} slot${parsed.maxSlots > 1 ? "s" : ""})</span></div><div class="kv"><span class="kv-k">Status</span><span class="kv-v">${esc(u.status || "active")}${u.locked ? " • LOCKED" : ""}</span></div><div class="kv"><span class="kv-k">Expires</span><span class="kv-v">${fmtDate(Number(u.expiresAtMs || 0))}</span></div><div class="kv"><span class="kv-k">IP / Device</span><span class="kv-v mono">${esc(u.lastIp || "n/a")} • ${esc(shortHash(u.deviceIdHash))}</span></div>`;
-  $("umLockToggle").textContent = u.locked ? "Unlock" : "Lock"; updateGrantPreview(); updateUmWaLink(); $("userModal").classList.remove("hidden");
+  $("umLockToggle").textContent = u.locked ? "Unlock" : "Lock";
+  updateGrantPreview(); updateUmWaLink();
+  $("userModal").classList.remove("hidden");
 }
 function updateUmWaLink() {
   const u = users.find((x) => x.id === activeUserModalId);
@@ -828,39 +902,69 @@ function updateUmWaLink() {
   $("umOpenWaBtn").href = `https://wa.me/${safePhoneDigits(currentCfg.supportWhatsApp || "+923243435286")}?text=${encodeURIComponent(txt)}`;
 }
 $("umWaTpl").addEventListener("change", updateUmWaLink);
-$("umCopyTplBtn").addEventListener("click", async () => { const u = users.find((x) => x.id === activeUserModalId); await navigator.clipboard.writeText(buildTemplate($("umWaTpl").value, { planLabel: u?.plan || "WA Ghost Plan", expiresAtMs: Number(u?.expiresAtMs || 0) })); toast("Quick reply copied!"); });
-$("closeUserModal").addEventListener("click", () => $("userModal").classList.add("hidden"));
-$("doGrantPlanBtn").addEventListener("click", async () => {
-  const u = users.find((x) => x.id === activeUserModalId); if (!u) return;
-  const tier = $("grantTier").value, cycle = $("grantCycle").value, days = Math.max(1, Math.min(3650, Math.floor(Number($("grantDays").value || 30)))), slots = tier === "vip" ? 3 : 1;
-  try { await updateDoc(doc(db, "users", u.id), { plan: `${tier}_${cycle}`, maxNumbers: slots, expiresAtMs: Date.now() + days * 86400000, status: "active", locked: false, updatedAt: serverTimestamp() }); toast(`Granted ${tier.toUpperCase()} (${cycle}) for ${days}d!`); $("userModal").classList.add("hidden"); }
-  catch (err) { explainFsError(err, "Grant plan failed"); }
+$("umCopyTplBtn").addEventListener("click", async () => {
+  const u = users.find((x) => x.id === activeUserModalId);
+  await navigator.clipboard.writeText(buildTemplate($("umWaTpl").value, { planLabel: u?.plan || "WA Ghost Plan", expiresAtMs: Number(u?.expiresAtMs || 0) }));
+  toast("Quick reply copied!");
 });
+$("closeUserModal").addEventListener("click", () => $("userModal").classList.add("hidden"));
+
+$("doGrantPlanBtn").addEventListener("click", async () => {
+  const u = users.find((x) => x.id === activeUserModalId);
+  if (!u) return;
+  const tier = $("grantTier").value, cycle = $("grantCycle").value;
+  const days = Math.max(1, Math.min(3650, Math.floor(Number($("grantDays").value || 30))));
+  try {
+    await updateDoc(doc(db, "users", u.id), { plan: `${tier}_${cycle}`, maxNumbers: tier === "vip" ? 3 : 1, expiresAtMs: Date.now() + days * 86400000, status: "active", locked: false, updatedAt: serverTimestamp() });
+    toast(`Granted ${tier.toUpperCase()} (${cycle}) for ${days}d!`);
+    $("userModal").classList.add("hidden");
+  } catch (err) { explainFsError(err, "Grant plan failed"); }
+});
+
 async function extendUser(uid, days) {
-  const u = users.find((x) => x.id === uid); if (!u) return;
-  await updateDoc(doc(db, "users", uid), { expiresAtMs: Math.max(Number(u.expiresAtMs || 0), Date.now()) + days * 86400000, status: "active", locked: false, updatedAt: serverTimestamp() });
+  const u = users.find((x) => x.id === uid);
+  if (!u) return;
+  const base = Math.max(Number(u.expiresAtMs || 0), Date.now());
+  await updateDoc(doc(db, "users", uid), { expiresAtMs: base + days * 86400000, status: "active", locked: false, updatedAt: serverTimestamp() });
 }
 $("umExt7").addEventListener("click", async () => { try { await extendUser(activeUserModalId, 7); toast("+7 days added"); openUserModal(activeUserModalId); } catch (e) { explainFsError(e); } });
 $("umExt30").addEventListener("click", async () => { try { await extendUser(activeUserModalId, 30); toast("+30 days added"); openUserModal(activeUserModalId); } catch (e) { explainFsError(e); } });
 $("umLockToggle").addEventListener("click", async () => {
-  const u = users.find((x) => x.id === activeUserModalId); if (!u) return;
-  try { await updateDoc(doc(db, "users", u.id), { locked: !u.locked, status: !u.locked ? "locked" : "active", updatedAt: serverTimestamp() }); toast(!u.locked ? "User locked" : "User unlocked"); $("userModal").classList.add("hidden"); }
-  catch (e) { explainFsError(e); }
+  const u = users.find((x) => x.id === activeUserModalId);
+  if (!u) return;
+  try {
+    await updateDoc(doc(db, "users", u.id), { locked: !u.locked, status: !u.locked ? "locked" : "active", updatedAt: serverTimestamp() });
+    toast(!u.locked ? "User locked" : "User unlocked");
+    $("userModal").classList.add("hidden");
+  } catch (e) { explainFsError(e); }
 });
 $("umBanBtn").addEventListener("click", async () => {
   if (!confirm("Ban this user and expire their plan?")) return;
-  try { await updateDoc(doc(db, "users", activeUserModalId), { locked: true, status: "banned", expiresAtMs: 0, updatedAt: serverTimestamp() }); toast("User banned"); $("userModal").classList.add("hidden"); }
-  catch (e) { explainFsError(e); }
+  try {
+    await updateDoc(doc(db, "users", activeUserModalId), { locked: true, status: "banned", expiresAtMs: 0, updatedAt: serverTimestamp() });
+    toast("User banned");
+    $("userModal").classList.add("hidden");
+  } catch (e) { explainFsError(e); }
 });
 $("umDeleteBtn").addEventListener("click", async () => {
   if (!confirm("Permanently delete this user document?")) return;
-  try { await deleteDoc(doc(db, "users", activeUserModalId)); selectedUserIds.delete(activeUserModalId); toast("User deleted"); $("userModal").classList.add("hidden"); }
-  catch (e) { explainFsError(e); }
+  try {
+    await deleteDoc(doc(db, "users", activeUserModalId));
+    selectedUserIds.delete(activeUserModalId);
+    toast("User deleted");
+    $("userModal").classList.add("hidden");
+  } catch (e) { explainFsError(e); }
 });
-$("selectAllUsersChk").addEventListener("change", (e) => { const list = getFilteredUsers(); if (e.target.checked) list.forEach((u) => selectedUserIds.add(u.id)); else list.forEach((u) => selectedUserIds.delete(u.id)); renderUsers(); });
+
+$("selectAllUsersChk").addEventListener("change", (e) => {
+  const list = getFilteredUsers();
+  if (e.target.checked) list.forEach((u) => selectedUserIds.add(u.id)); else list.forEach((u) => selectedUserIds.delete(u.id));
+  renderUsers();
+});
 $("bulkClearBtn").addEventListener("click", () => { selectedUserIds.clear(); renderUsers(); });
 async function runBulk(fn, msg) {
-  const ids = [...selectedUserIds]; if (!ids.length) return;
+  const ids = [...selectedUserIds];
+  if (!ids.length) return;
   try { await Promise.all(ids.map(fn)); selectedUserIds.clear(); toast(`${msg} (${ids.length})`); renderUsers(); }
   catch (e) { explainFsError(e, "Bulk action failed"); }
 }
@@ -869,20 +973,26 @@ $("bulkUnlockBtn").addEventListener("click", () => runBulk((id) => updateDoc(doc
 $("bulkExt7Btn").addEventListener("click", () => runBulk((id) => extendUser(id, 7), "+7d extended"));
 $("bulkExt30Btn").addEventListener("click", () => runBulk((id) => extendUser(id, 30), "+30d extended"));
 $("bulkRemoveBtn").addEventListener("click", () => { if (!confirm(`Delete ${selectedUserIds.size} selected users permanently?`)) return; runBulk((id) => deleteDoc(doc(db, "users", id)), "Removed"); });
+
 $("openResetModalBtn").addEventListener("click", () => $("resetModal").classList.remove("hidden"));
 $("closeResetModal").addEventListener("click", () => $("resetModal").classList.add("hidden"));
 async function pushConfig(resetMsOverride = currentCfg.revenueResetAtMs) {
   const serverRaw = $("cfgServer").value.trim().replace(/\/+$/, "");
   const payload = {
-    nayaPayHandle: $("cfgNpHandle").value.trim().slice(0, 80), nayaPayTitle: $("cfgNpTitle").value.trim().slice(0, 80),
-    jazzCashNumber: $("cfgJcNum").value.trim().slice(0, 40), supportWhatsApp: $("cfgWa").value.trim().slice(0, 40),
-    githubRepoUrl: $("cfgGh").value.trim().slice(0, 200), companionServerUrl: serverRaw.startsWith("https://") ? serverRaw.slice(0, 256) : "",
+    nayaPayHandle: $("cfgNpHandle").value.trim().slice(0, 80),
+    nayaPayTitle: $("cfgNpTitle").value.trim().slice(0, 80),
+    jazzCashNumber: $("cfgJcNum").value.trim().slice(0, 40),
+    supportWhatsApp: $("cfgWa").value.trim().slice(0, 40),
+    githubRepoUrl: $("cfgGh").value.trim().slice(0, 200),
+    companionServerUrl: serverRaw.startsWith("https://") ? serverRaw.slice(0, 256) : "",
     revenueResetAtMs: Math.floor(Math.max(0, Number(resetMsOverride || 0))),
     weeklyBasicPkr: getPriceNum("p_wb", 199), weeklyProPkr: getPriceNum("p_wp", 299), weeklyVipPkr: getPriceNum("p_wv", 499),
     monthlyBasicPkr: getPriceNum("p_mb", 499), monthlyProPkr: getPriceNum("p_mp", 699), monthlyVipPkr: getPriceNum("p_mv", 1299),
     yearlyBasicPkr: getPriceNum("p_yb", 2999), yearlyProPkr: getPriceNum("p_yp", 4999), yearlyVipPkr: getPriceNum("p_yv", 8999),
-    broadcastActive: Boolean($("bcActive").checked), broadcastType: $("bcType").value || "INFO",
-    broadcastText: $("bcText").value.trim().slice(0, 220), broadcastId: $("bcText").value.trim() ? `bc_${Date.now()}` : "",
+    broadcastActive: Boolean($("bcActive").checked),
+    broadcastType: $("bcType").value || "INFO",
+    broadcastText: $("bcText").value.trim().slice(0, 220),
+    broadcastId: $("bcText").value.trim() ? `bc_${Date.now()}` : "",
     updatedAt: serverTimestamp()
   };
   await setDoc(doc(db, "appConfig", "payments"), payload);
@@ -903,29 +1013,66 @@ $("copyCfgBtn").addEventListener("click", async () => {
   await navigator.clipboard.writeText(`NayaPay: ${currentCfg.nayaPayHandle}\nTitle: ${currentCfg.nayaPayTitle}\nJazzCash/Easypaisa: ${currentCfg.jazzCashNumber}\nSupport WA: ${currentCfg.supportWhatsApp}`);
   toast("Payment account details copied!");
 });
-function csvCell(v) { let s = String(v ?? "").replace(/\r?\n/g, " "); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; }
-function downloadCsv(filename, headers, rows) {
-  const blob = new Blob(["\uFEFF" + [headers.map(csvCell).join(","), ...rows.map((r) => r.map(csvCell).join(","))].join("\n")], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filename; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000); toast(`Downloaded ${filename}`);
+
+function csvCell(v) {
+  let s = String(v ?? "").replace(/\r?\n/g, " ");
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
 }
-const exportPaymentsCsv = () => downloadCsv(`wa_ghost_payments_${new Date().toISOString().slice(0,10)}.csv`, ["Receipt","TID","Status","Tier","PlanId","AmountPKR","Days","Method","Sender","Email","Phone","IP","DeviceHash","Note"], payments.map((p) => [receiptCodeFor(p), p.tid || p.id, p.status, parsePlan(p.planId).tier, p.planId, p.amountPkr, p.planDays, p.method, p.senderName, p.email, p.userNumberMasked, p.ipAddress, p.deviceIdHash, p.adminNote || ""]));
-const exportUsersCsv = () => downloadCsv(`wa_ghost_users_${new Date().toISOString().slice(0,10)}.csv`, ["UID","Email","Phone","Tier","PlanId","MaxSlots","Status","Locked","ExpiresAt","LastIP","DeviceHash","Online"], users.map((u) => [u.userId || u.id, u.email, u.phoneMasked, parsePlan(u.plan).tier, u.plan, u.maxNumbers || 1, u.status, u.locked, fmtDate(Number(u.expiresAtMs || 0)), u.lastIp, u.deviceIdHash, isOnline(u)]));
-$("exportPayBtn").addEventListener("click", exportPaymentsCsv); $("exportPayBtnTop").addEventListener("click", exportPaymentsCsv);
-$("exportUsersBtn").addEventListener("click", exportUsersCsv); $("exportUsersBtnTop").addEventListener("click", exportUsersCsv);
-function syncPinUi() { const hasPin = Boolean(localStorage.getItem("wg_pin_hash")); $("clearPinBtn").classList.toggle("hidden", !hasPin); $("lockNowBtn").classList.toggle("hidden", !hasPin); }
+function downloadCsv(filename, headers, rows) {
+  const lines = [headers.map(csvCell).join(","), ...rows.map((r) => r.map(csvCell).join(","))];
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast(`Downloaded ${filename}`);
+}
+function exportPaymentsCsv() {
+  downloadCsv(`wa_ghost_payments_${new Date().toISOString().slice(0, 10)}.csv`,
+    ["Receipt", "TID", "Status", "Tier", "PlanId", "AmountPKR", "Days", "Method", "Sender", "Email", "Phone", "IP", "DeviceHash", "Note"],
+    payments.map((p) => [receiptCodeFor(p), p.tid || p.id, p.status, parsePlan(p.planId).tier, p.planId, p.amountPkr, p.planDays, p.method, p.senderName, p.email, p.userNumberMasked, p.ipAddress, p.deviceIdHash, p.adminNote || ""])
+  );
+}
+function exportUsersCsv() {
+  downloadCsv(`wa_ghost_users_${new Date().toISOString().slice(0, 10)}.csv`,
+    ["UID", "Email", "Phone", "Tier", "PlanId", "MaxSlots", "Status", "Locked", "ExpiresAt", "LastIP", "DeviceHash", "Online"],
+    users.map((u) => [u.userId || u.id, u.email, u.phoneMasked, parsePlan(u.plan).tier, u.plan, u.maxNumbers || 1, u.status, u.locked, fmtDate(Number(u.expiresAtMs || 0)), u.lastIp, u.deviceIdHash, isOnline(u)])
+  );
+}
+$("exportPayBtn").addEventListener("click", exportPaymentsCsv);
+$("exportPayBtnTop").addEventListener("click", exportPaymentsCsv);
+$("exportUsersBtn").addEventListener("click", exportUsersCsv);
+$("exportUsersBtnTop").addEventListener("click", exportUsersCsv);
+
+function syncPinUi() {
+  const hasPin = Boolean(localStorage.getItem("wg_pin_hash"));
+  $("clearPinBtn").classList.toggle("hidden", !hasPin);
+  $("lockNowBtn").classList.toggle("hidden", !hasPin);
+}
 syncPinUi();
-$("savePinBtn").addEventListener("click", async () => { const pin = $("newPinInput").value.trim(); if (!/^\d{4,8}$/.test(pin)) { toast("Enter a valid 4–8 digit PIN."); return; } localStorage.setItem("wg_pin_hash", await sha256Hex(pin)); $("newPinInput").value = ""; syncPinUi(); toast("Local privacy PIN saved!"); });
+$("savePinBtn").addEventListener("click", async () => {
+  const pin = $("newPinInput").value.trim();
+  if (!/^\d{4,8}$/.test(pin)) { toast("Enter a valid 4–8 digit PIN."); return; }
+  localStorage.setItem("wg_pin_hash", await sha256Hex(pin));
+  $("newPinInput").value = ""; syncPinUi(); toast("Local privacy PIN saved!");
+});
 $("clearPinBtn").addEventListener("click", () => { localStorage.removeItem("wg_pin_hash"); syncPinUi(); toast("Local privacy PIN removed."); });
 $("lockNowBtn").addEventListener("click", () => { $("appScreen").classList.add("hidden"); $("pinLockScreen").classList.remove("hidden"); $("pinUnlockInput").value = ""; $("pinErr").classList.add("hidden"); });
-$("pinUnlockBtn").addEventListener("click", async () => { const saved = localStorage.getItem("wg_pin_hash"); if (saved && (await sha256Hex($("pinUnlockInput").value.trim())) === saved) { $("pinLockScreen").classList.add("hidden"); $("appScreen").classList.remove("hidden"); $("pinErr").classList.add("hidden"); } else { $("pinErr").textContent = "Wrong PIN. Try again."; $("pinErr").classList.remove("hidden"); } });
+$("pinUnlockBtn").addEventListener("click", async () => {
+  const pin = $("pinUnlockInput").value.trim(), saved = localStorage.getItem("wg_pin_hash");
+  if (saved && (await sha256Hex(pin)) === saved) { $("pinLockScreen").classList.add("hidden"); $("appScreen").classList.remove("hidden"); $("pinErr").classList.add("hidden"); }
+  else { $("pinErr").textContent = "Wrong PIN. Try again."; $("pinErr").classList.remove("hidden"); }
+});
 $("pinUnlockInput").addEventListener("keydown", (e) => { if (e.key === "Enter") $("pinUnlockBtn").click(); });
+
 $("addAdminBtn").addEventListener("click", async () => {
   const uid = $("adminUidInput").value.trim(), email = $("adminEmailInput").value.trim();
   if (!/^[a-zA-Z0-9_-]{4,128}$/.test(uid) || !email.includes("@")) { toast("Enter a valid Firebase UID and email."); return; }
   try { await setDoc(doc(db, "admins", uid), { email, createdAt: serverTimestamp() }); $("adminUidInput").value = ""; $("adminEmailInput").value = ""; toast("Co-admin added!"); }
   catch (e) { explainFsError(e, "Add co-admin failed"); }
 });
+
 $("revPeriods").querySelectorAll("[data-rev]").forEach((b) => b.addEventListener("click", () => { revPeriod = b.dataset.rev; $("revPeriods").querySelectorAll("[data-rev]").forEach((x) => x.classList.toggle("active", x === b)); renderOverview(); }));
 $("payFilters").querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => { payFilter = b.dataset.filter; $("payFilters").querySelectorAll("[data-filter]").forEach((x) => x.classList.toggle("active", x === b)); renderPayments(); }));
 $("payMethodFilter").addEventListener("change", (e) => { payMethodFilter = e.target.value; renderPayments(); });
@@ -935,6 +1082,7 @@ $("userSort").addEventListener("change", (e) => { userSort = e.target.value; ren
 $("userSearch").addEventListener("input", renderUsers);
 $("trialFilters").querySelectorAll("[data-tfilter]").forEach((b) => b.addEventListener("click", () => { trialFilter = b.dataset.tfilter; $("trialFilters").querySelectorAll("[data-tfilter]").forEach((x) => x.classList.toggle("active", x === b)); renderTrials(); }));
 $("trialSearch").addEventListener("input", renderTrials);
+
 function stopListeners() { unsubs.forEach((u) => { try { u(); } catch {} }); unsubs = []; }
 function startListeners() {
   stopListeners();
@@ -944,26 +1092,62 @@ function startListeners() {
   unsubs.push(onSnapshot(collection(db, "admins"), (snap) => { adminsListData = snap.docs.map((d) => ({ id: d.id, ...d.data() })); renderAdmins(); }, () => {}));
   unsubs.push(onSnapshot(doc(db, "appConfig", "payments"), (snap) => { if (snap.exists()) { currentCfg = { ...currentCfg, ...snap.data() }; hydrateConfigForm(); renderOverview(); } }, () => {}));
 }
+
 function showAuthErr(msg) { const el = $("authErr"); el.textContent = msg; el.classList.toggle("hidden", !msg); }
-$("signInBtn").addEventListener("click", async () => { showAuthErr(""); try { await signInWithPopup(auth, provider); } catch (err) { if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") await signInWithRedirect(auth, provider); else showAuthErr(err.message || err.code); } });
+$("signInBtn").addEventListener("click", async () => {
+  showAuthErr("");
+  try { await signInWithPopup(auth, provider); }
+  catch (err) {
+    if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") await signInWithRedirect(auth, provider);
+    else showAuthErr(err.message || err.code);
+  }
+});
 const doSignOut = async () => { stopListeners(); $("pinLockScreen").classList.add("hidden"); await signOut(auth); };
-$("signOutBtn").addEventListener("click", doSignOut); $("authSignOutBtn").addEventListener("click", doSignOut); $("pinSignOutBtn").addEventListener("click", doSignOut);
+$("signOutBtn").addEventListener("click", doSignOut);
+$("authSignOutBtn").addEventListener("click", doSignOut);
+$("pinSignOutBtn").addEventListener("click", doSignOut);
 getRedirectResult(auth).catch((err) => showAuthErr(err.message || err.code));
+
 onAuthStateChanged(auth, async (user) => {
-  if (!user) { stopListeners(); $("appScreen").classList.add("hidden"); $("pinLockScreen").classList.add("hidden"); $("authScreen").classList.remove("hidden"); $("signInBtn").classList.remove("hidden"); $("authSignOutBtn").classList.add("hidden"); $("authSubtitle").textContent = "Sign in with your verified owner or co-admin Google account to manage live plans, VIP payments, broadcasts & pricing."; return; }
+  if (!user) {
+    stopListeners();
+    $("appScreen").classList.add("hidden");
+    $("pinLockScreen").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+    $("signInBtn").classList.remove("hidden");
+    $("authSignOutBtn").classList.add("hidden");
+    $("authSubtitle").textContent = "Sign in with your verified owner or co-admin Google account to manage live plans, VIP payments, broadcasts & pricing.";
+    return;
+  }
   const emailHash = await sha256Hex(String(user.email || "").trim().toLowerCase());
   let allowed = Boolean(user.emailVerified && emailHash === OWNER_EMAIL_HASH);
-  if (!allowed) { try { allowed = (await getDoc(doc(db, "admins", user.uid))).exists(); } catch { allowed = false; } }
-  if (!allowed) { stopListeners(); $("appScreen").classList.add("hidden"); $("authScreen").classList.remove("hidden"); $("signInBtn").classList.add("hidden"); $("authSignOutBtn").classList.remove("hidden"); $("authSubtitle").textContent = "Access Denied — this account is not authorized for WA Ghost Admin."; showAuthErr("Blocked by owner/co-admin allowlist and Firestore Security Rules."); return; }
-  showAuthErr(""); $("authScreen").classList.add("hidden");
-  if (localStorage.getItem("wg_pin_hash")) { $("appScreen").classList.add("hidden"); $("pinLockScreen").classList.remove("hidden"); } else { $("appScreen").classList.remove("hidden"); }
+  if (!allowed) {
+    try { const coSnap = await getDoc(doc(db, "admins", user.uid)); allowed = coSnap.exists(); } catch { allowed = false; }
+  }
+  if (!allowed) {
+    stopListeners();
+    $("appScreen").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
+    $("signInBtn").classList.add("hidden");
+    $("authSignOutBtn").classList.remove("hidden");
+    $("authSubtitle").textContent = "Access Denied — this account is not authorized for WA Ghost Admin.";
+    showAuthErr("Blocked by owner/co-admin allowlist and Firestore Security Rules.");
+    return;
+  }
+  showAuthErr("");
+  $("authScreen").classList.add("hidden");
+  if (localStorage.getItem("wg_pin_hash")) { $("appScreen").classList.add("hidden"); $("pinLockScreen").classList.remove("hidden"); }
+  else { $("appScreen").classList.remove("hidden"); }
   $("ownerEmail").textContent = emailHash === OWNER_EMAIL_HASH ? "LIVE • Owner Verified" : "LIVE • Co-Admin";
   hydrateConfigForm();
   const savedTab = localStorage.getItem("wg_last_tab");
-  if (savedTab && ["overview","payments","users","trials","config"].includes(savedTab)) switchTab(savedTab);
+  if (savedTab && ["overview", "payments", "users", "trials", "config"].includes(savedTab)) switchTab(savedTab);
   startListeners();
 });
-setInterval(() => { if (!$("appScreen").classList.contains("hidden")) { renderOverview(); renderUsers(); } }, 30000);
+
+setInterval(() => {
+  if (!$("appScreen").classList.contains("hidden")) { renderOverview(); renderUsers(); }
+}, 30000);
 </script>
 </body>
 </html>
