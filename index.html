@@ -697,6 +697,46 @@
       background: var(--input-bg); border: 1px solid var(--border);
       border-radius: 14px; padding: 13px; margin-top: 10px;
     }
+    /* Right-side Slide-Over User Inspector Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 82;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: flex; justify-content: flex-end; align-items: stretch;
+    }
+    .drawer-card {
+      width: min(460px, 100vw); height: 100dvh; overflow-y: auto;
+      background: var(--card-solid);
+      border-left: 1px solid var(--border-strong);
+      padding: 20px 18px 28px;
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65);
+      animation: drawerSlideIn 0.22s ease;
+    }
+    @keyframes drawerSlideIn {
+      from { transform: translateX(36px); opacity: 0.4; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .pay-review-grid {
+      display: grid; grid-template-columns: 1fr 148px; gap: 12px; align-items: start;
+    }
+    @media (max-width: 600px) {
+      .pay-review-grid { grid-template-columns: 1fr; }
+    }
+    .pay-shot-box {
+      border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden;
+      background: rgba(0,0,0,0.35); text-align: center; min-height: 92px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .pay-shot-box img { width: 100%; max-height: 180px; object-fit: cover; display: block; cursor: pointer; }
+    .timeline-item {
+      border-left: 2px solid var(--accent); padding: 4px 0 4px 10px; margin-bottom: 8px;
+      font-size: 12px; color: var(--text);
+    }
+    .promo-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: var(--input-bg);
+      border: 1px solid var(--border); margin-top: 6px; font-size: 12.5px;
+    }
 
     /* Digital Receipt Card */
     .receipt-box {
@@ -1006,7 +1046,7 @@
         <select id="payMethodFilter" style="width:132px;flex:0 0 auto;">
           <option value="ALL">All Methods</option>
           <option value="NayaPay">NayaPay</option>
-          <option value="JazzCash">Jazz</option>
+          <option value="JazzCash">JazzCash</option>
         </select>
         <button id="exportPayBtnTop" class="btn btn-outline btn-sm" style="min-height:42px;">Export CSV</button>
       </div>
@@ -1219,11 +1259,67 @@
         </div>
         <div class="field"><label for="cfgNpHandle">NayaPay IBAN / ID</label><input id="cfgNpHandle" /></div>
         <div class="field"><label for="cfgNpTitle">Account Title</label><input id="cfgNpTitle" /></div>
-        <div class="field"><label for="cfgJcNum">Jazz Number</label><input id="cfgJcNum" /></div>
+        <div class="field"><label for="cfgJcNum">JazzCash Number</label><input id="cfgJcNum" /></div>
         <div class="field"><label for="cfgWa">Support WhatsApp</label><input id="cfgWa" /></div>
         <div class="field"><label for="cfgGh">GitHub Repo URL</label><input id="cfgGh" /></div>
         <div class="field"><label for="cfgServer">Companion Server HTTPS URL (optional)</label><input id="cfgServer" type="url" placeholder="https://your-companion-server.example.com" /></div>
         <button id="saveCfgBtn" class="btn btn-primary btn-full">Push Live Config &amp; 9 Prices</button>
+      </div>
+
+      <!-- Live Remote Config Switches -->
+      <div class="card" style="border-color:rgba(22,196,127,0.38);">
+        <div class="row wrap" style="margin-bottom:8px;">
+          <h3 style="margin:0;font-size:15.5px;">Live Remote Config Switches</h3>
+          <span class="badge b-vip">REALTIME</span>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:13px;">Payments Submissions Enabled</strong>
+            <div class="meta" style="margin-top:2px;">Allow users to submit JazzCash / NayaPay TIDs</div>
+          </div>
+          <label class="toggle"><input id="cfgPaymentsEnabled" type="checkbox" checked /><span></span></label>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:13px;">Free Trial Enabled</strong>
+            <div class="meta" style="margin-top:2px;">Toggle new free trial activation globally</div>
+          </div>
+          <label class="toggle"><input id="cfgTrialEnabled" type="checkbox" checked /><span></span></label>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:13px;">Maintenance Mode Banner</strong>
+            <div class="meta" style="margin-top:2px;">Show maintenance notice inside the app</div>
+          </div>
+          <label class="toggle"><input id="cfgMaintMode" type="checkbox" /><span></span></label>
+        </div>
+        <div class="field"><label for="cfgMaintMsg">Maintenance Banner Message</label><input id="cfgMaintMsg" maxlength="160" placeholder="Short maintenance underway, back shortly." /></div>
+        <div class="field"><label for="cfgMinAppVer">Minimum Required App Version Code</label><input id="cfgMinAppVer" type="number" min="0" max="999999" placeholder="e.g. 1" /></div>
+        <button id="saveSwitchesBtn" type="button" class="btn btn-primary btn-full">Save Remote Switches</button>
+      </div>
+
+      <!-- Promo / Discount Codes Manager -->
+      <div class="card" style="border-color:rgba(233,192,94,0.42);">
+        <div class="row wrap" style="margin-bottom:6px;">
+          <div>
+            <h3 style="margin:0;font-size:15.5px;color:var(--gold);">Promo &amp; Discount Codes</h3>
+            <div class="meta">Create percentage (%) or fixed PKR discount codes synced to checkout.</div>
+          </div>
+          <span id="promoCountBadge" class="badge b-gold">0 codes</span>
+        </div>
+        <div class="row wrap" style="gap:8px;">
+          <div class="field" style="flex:1.2;min-width:120px;"><label for="promoCodeInput">Code</label><input id="promoCodeInput" maxlength="24" placeholder="EID20" style="text-transform:uppercase;" /></div>
+          <div class="field" style="flex:1;min-width:110px;">
+            <label for="promoTypeInput">Type</label>
+            <select id="promoTypeInput">
+              <option value="PERCENT">Percent (%)</option>
+              <option value="FIXED">Fixed (PKR)</option>
+            </select>
+          </div>
+          <div class="field" style="flex:1;min-width:96px;"><label for="promoValueInput">Value</label><input id="promoValueInput" type="number" min="1" max="50000" placeholder="20" /></div>
+        </div>
+        <button id="addPromoBtn" type="button" class="btn btn-vip btn-full">Add Promo Code</button>
+        <div id="promoCodesList" style="margin-top:8px;"></div>
       </div>
 
       <!-- In-App Update Publisher (Private GitHub Repo Safe) -->
@@ -1384,14 +1480,31 @@
     </div>
   </div>
 
-  <!-- MODAL: USER MANAGE & GRANT PLAN -->
-  <div id="userModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="row">
-        <h3 style="margin:0;">Manage User</h3>
+  <!-- RIGHT SLIDE-OVER DRAWER: USER INSPECTOR & MANAGE -->
+  <div id="userModal" class="drawer-backdrop hidden">
+    <div class="drawer-card">
+      <div class="row" style="margin-bottom:8px;">
+        <div>
+          <h3 style="margin:0;">User Inspector</h3>
+          <div class="meta">Account, device metadata &amp; billing timeline</div>
+        </div>
         <button id="closeUserModal" class="btn btn-outline btn-sm">Close</button>
       </div>
+      <div id="userModalBadges" class="badges" style="margin-bottom:8px;"></div>
       <div id="userModalSummary" class="kv-list"></div>
+
+      <div class="modal-opt">
+        <strong style="font-size:13px;color:var(--accent);">Payment &amp; Plan Timeline</strong>
+        <div id="userModalTimeline" style="margin-top:8px;max-height:170px;overflow-y:auto;"></div>
+      </div>
+
+      <div class="modal-opt">
+        <strong style="font-size:13px;color:var(--gold);">Direct Notice Popup (Single User)</strong>
+        <div class="field" style="margin-top:6px;">
+          <textarea id="umDirectNoticeText" maxlength="240" placeholder="Send a popup notice directly to this user..."></textarea>
+        </div>
+        <button id="umSendDirectNoticeBtn" type="button" class="btn btn-primary btn-sm btn-full">Send Notice to This User</button>
+      </div>
 
       <div class="modal-opt">
         <strong style="font-size:13px;color:var(--gold);">Grant / Change Plan</strong>
@@ -1422,7 +1535,7 @@
         <div class="actions">
           <button id="umExt7" class="btn btn-outline btn-sm">+7d</button>
           <button id="umExt30" class="btn btn-outline btn-sm">+30d</button>
-          <button id="umLockToggle" class="btn btn-outline btn-sm">Lock</button>
+          <button id="umLockToggle" class="btn btn-outline btn-sm">Suspend</button>
           <button id="umBanBtn" class="btn btn-outline-danger btn-sm">Ban</button>
           <button id="umDeleteBtn" class="btn btn-danger btn-sm">Delete User</button>
         </div>
@@ -2065,7 +2178,64 @@
         updBadge.className = activeUpd ? "badge b-vip" : "badge b-blue";
       }
       $("doRestoreAllTimeBtn").classList.toggle("hidden", Number(currentCfg.revenueResetAtMs || 0) <= 0);
+      if ($("cfgPaymentsEnabled")) $("cfgPaymentsEnabled").checked = currentCfg.paymentsEnabled !== false;
+      if ($("cfgTrialEnabled")) $("cfgTrialEnabled").checked = currentCfg.freeTrialEnabled !== false;
+      if ($("cfgMaintMode")) $("cfgMaintMode").checked = Boolean(currentCfg.maintenanceMode);
+      if ($("cfgMaintMsg")) $("cfgMaintMsg").value = currentCfg.maintenanceMessage || "";
+      if ($("cfgMinAppVer")) $("cfgMinAppVer").value = Number(currentCfg.minRequiredVersionCode || 0) > 0 ? String(currentCfg.minRequiredVersionCode) : "";
+      renderPromoCodesList();
       renderQuickReplyLibrary();
+    }
+
+    function renderPromoCodesList() {
+      const box = $("promoCodesList");
+      if (!box) return;
+      const list = Array.isArray(currentCfg.promoCodes) ? currentCfg.promoCodes : [];
+      if ($("promoCountBadge")) $("promoCountBadge").textContent = `${list.length} code${list.length === 1 ? "" : "s"}`;
+      if (!list.length) {
+        box.innerHTML = `<div class="meta">No promo codes added yet.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((c, idx) => `
+        <div class="promo-row">
+          <div>
+            <strong class="mono" style="color:var(--gold);">${esc(c.code)}</strong>
+            <span class="badge ${c.active !== false ? "b-vip" : "b-muted"}" style="margin-left:6px;">
+              ${c.type === "FIXED" ? `Rs ${Number(c.value || 0)} OFF` : `${Number(c.value || 0)}% OFF`}
+            </span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" data-promo-toggle="${idx}">${c.active !== false ? "Disable" : "Enable"}</button>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-promo-del="${idx}">Delete</button>
+          </div>
+        </div>
+      `).join("");
+      box.querySelectorAll("[data-promo-toggle]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const i = Number(btn.dataset.promoToggle);
+          const next = [...list];
+          if (!next[i]) return;
+          next[i] = { ...next[i], active: next[i].active === false };
+          try {
+            await setDoc(doc(db, "appConfig", "payments"), { promoCodes: next, updatedAt: serverTimestamp() }, { merge: true });
+            currentCfg.promoCodes = next;
+            renderPromoCodesList();
+            toast("Promo status updated");
+          } catch (e) { explainFsError(e, "Promo update failed"); }
+        });
+      });
+      box.querySelectorAll("[data-promo-del]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const i = Number(btn.dataset.promoDel);
+          const next = list.filter((_, idx) => idx !== i);
+          try {
+            await setDoc(doc(db, "appConfig", "payments"), { promoCodes: next, updatedAt: serverTimestamp() }, { merge: true });
+            currentCfg.promoCodes = next;
+            renderPromoCodesList();
+            toast("Promo code deleted");
+          } catch (e) { explainFsError(e, "Promo delete failed"); }
+        });
+      });
     }
 
     // Payment Card Builder
@@ -2078,39 +2248,50 @@
       const resetAt = Number(currentCfg.revenueResetAtMs || 0);
       const archived = p.status === "APPROVED" && resetAt > 0 && (tsMs(p.updatedAt) || tsMs(p.createdAt)) < resetAt;
       const rc = receiptCodeFor(p);
+      const shotUrl = String(p.screenshotUrl || p.proofUrl || p.receiptUrl || "").trim();
+      const methodLabel = p.method === "JazzCash" ? "JazzCash" : (p.method || "NayaPay");
       return `
         <div class="card ${isPending && isVip ? "vip-glow" : ""} ${flagged ? "flagged-card" : ""}">
-          <div class="row wrap">
+          <div class="pay-review-grid">
             <div style="min-width:0;">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <strong style="font-size:15px;">${esc(p.planLabel || `${parsed.label} (${parsed.cycle})`)}</strong>
-                ${isPending && isVip ? `<span class="badge b-vip">${crownSvg(10)} VIP • PRIORITY</span>` : tierBadgeHtml(p.planId)}
+              <div class="row wrap">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="font-size:15px;">${esc(p.planLabel || `${parsed.label} (${parsed.cycle})`)}</strong>
+                    ${isPending && isVip ? `<span class="badge b-vip">${crownSvg(10)} VIP • PRIORITY</span>` : tierBadgeHtml(p.planId)}
+                  </div>
+                  <div class="meta">${esc(p.senderName || "Unknown Sender")} • ${esc(methodLabel)} • ${fmtDate(tsMs(p.createdAt))}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:18px;font-weight:850;color:var(--gold);">${fmtPkr(p.amountPkr)}</div>
+                  <span class="badge ${statusCls}">${esc(p.status)}${archived ? " • ARCHIVED" : ""}</span>
+                </div>
               </div>
-              <div class="meta">${esc(p.senderName || "Unknown Sender")} • ${esc(p.method || "NayaPay")} • ${fmtDate(tsMs(p.createdAt))}</div>
+              <div class="badges">
+                <span class="badge b-muted mono">TID: ${esc(p.tid || p.id)}</span>
+                <span class="badge b-muted">${esc(p.planDays || 30)}d</span>
+                ${p.email ? `<span class="badge b-blue">${esc(p.email)}</span>` : ""}
+                ${flagged ? `<span class="badge b-danger">⚠ Duplicate Device / IP</span>` : ""}
+                ${p.status === "APPROVED" ? `<span class="badge b-gold mono">${esc(rc)}</span>` : ""}
+              </div>
+              <div class="meta" style="margin-top:7px;">
+                Phone: <span class="mono" style="color:var(--text);font-weight:700;">${esc(p.userNumberMasked || "n/a")}</span> ${carrierBadgeHtml(p.userNumberMasked)} • IP: <span class="mono">${esc(p.ipAddress || "unavailable")}</span> • Dev: <span class="mono">${esc(shortHash(p.deviceIdHash))}</span>
+              </div>
+              ${p.adminNote ? `<div class="meta" style="margin-top:4px;color:var(--text);">Note: ${esc(p.adminNote)}</div>` : ""}
+              <div class="actions">
+                ${isPending ? `
+                  <button class="btn ${isVip ? "btn-vip" : "btn-primary"} btn-sm" data-approve="${esc(p.id)}">Approve &amp; Receipt</button>
+                  <button class="btn btn-outline-danger btn-sm" data-reject="${esc(p.id)}">Reject</button>
+                ` : ""}
+                ${p.status === "APPROVED" ? `<button class="btn btn-outline btn-sm" data-receipt="${esc(p.id)}">View Receipt</button>` : ""}
+                <button class="btn btn-outline btn-sm" data-copytid="${esc(p.tid || p.id)}">Copy TID</button>
+              </div>
             </div>
-            <div style="text-align:right;">
-              <div style="font-size:18px;font-weight:850;color:var(--gold);">${fmtPkr(p.amountPkr)}</div>
-              <span class="badge ${statusCls}">${esc(p.status)}${archived ? " • ARCHIVED" : ""}</span>
+            <div class="pay-shot-box">
+              ${shotUrl.startsWith("https://")
+                ? `<a href="${esc(shotUrl)}" target="_blank" rel="noopener noreferrer" title="Open full screenshot"><img src="${esc(shotUrl)}" alt="Payment proof" loading="lazy" /></a>`
+                : `<div class="meta" style="padding:10px;">No screenshot<br/>attached</div>`}
             </div>
-          </div>
-          <div class="badges">
-            <span class="badge b-muted mono">TID: ${esc(p.tid || p.id)}</span>
-            <span class="badge b-muted">${esc(p.planDays || 30)}d</span>
-            ${p.email ? `<span class="badge b-blue">${esc(p.email)}</span>` : ""}
-            ${flagged ? `<span class="badge b-danger">⚠ Duplicate Device / IP</span>` : ""}
-            ${p.status === "APPROVED" ? `<span class="badge b-gold mono">${esc(rc)}</span>` : ""}
-          </div>
-          <div class="meta" style="margin-top:7px;">
-            Phone: <span class="mono" style="color:var(--text);font-weight:700;">${esc(p.userNumberMasked || "n/a")}</span> ${carrierBadgeHtml(p.userNumberMasked)} • IP: <span class="mono">${esc(p.ipAddress || "unavailable")}</span> • Dev: <span class="mono">${esc(shortHash(p.deviceIdHash))}</span>
-          </div>
-          ${p.adminNote ? `<div class="meta" style="margin-top:4px;color:var(--text);">Note: ${esc(p.adminNote)}</div>` : ""}
-          <div class="actions">
-            ${isPending ? `
-              <button class="btn ${isVip ? "btn-vip" : "btn-primary"} btn-sm" data-approve="${esc(p.id)}">Approve &amp; Receipt</button>
-              <button class="btn btn-outline-danger btn-sm" data-reject="${esc(p.id)}">Reject</button>
-            ` : ""}
-            ${p.status === "APPROVED" ? `<button class="btn btn-outline btn-sm" data-receipt="${esc(p.id)}">View Receipt</button>` : ""}
-            <button class="btn btn-outline btn-sm" data-copytid="${esc(p.tid || p.id)}">Copy TID</button>
           </div>
         </div>
       `;
@@ -2630,15 +2811,51 @@
       if (!u) return;
       activeUserModalId = uid;
       const parsed = parsePlan(u.plan);
+      const userPayments = payments
+        .filter((p) => (p.userId && p.userId === uid) || (u.deviceIdHash && p.deviceIdHash === u.deviceIdHash) || (u.email && p.email === u.email))
+        .sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+      const lastPay = userPayments[0];
+      const complaintCount = Number(u.supportTicketCount || u.complaintCount || 0);
+      const linkedSlots = Number(u.linkedSlotsCount ?? u.activeSlotsCount ?? 0);
+      const deviceInfo = [u.deviceModel, u.androidVersion ? `Android ${u.androidVersion}` : ""].filter(Boolean).join(" • ") || "Not reported";
+      const appInfo = `${u.appVersion || "v1.0"} • ${u.lastActiveAtMs ? fmtDate(Number(u.lastActiveAtMs)) : "offline"}`;
+      const isSuspended = Boolean(u.locked || u.status === "banned" || u.status === "locked" || u.status === "suspended");
+
+      if ($("userModalBadges")) {
+        $("userModalBadges").innerHTML = `
+          <span class="badge ${isSuspended ? "b-danger" : "b-vip"}">${isSuspended ? "SUSPENDED" : "ACTIVE"}</span>
+          ${u.trialStartedAtMs || u.trialEndsAtMs ? `<span class="badge b-blue">Trial: ${u.trialStartedAtMs ? fmtDate(Number(u.trialStartedAtMs)) : "—"} → ${u.trialEndsAtMs ? fmtDate(Number(u.trialEndsAtMs)) : "—"}</span>` : ""}
+          <span class="badge b-muted">Tickets: ${complaintCount}</span>
+          ${lastPay ? `<span class="badge ${lastPay.status === "REJECTED" ? "b-danger" : lastPay.status === "APPROVED" ? "b-gold" : "b-warn"}">Last Pay: ${esc(lastPay.status)}${lastPay.adminNote ? ` (${esc(String(lastPay.adminNote).slice(0, 28))})` : ""}</span>` : ""}
+        `;
+      }
+
       $("userModalSummary").innerHTML = `
+        <div class="kv"><span class="kv-k">User ID</span><span class="kv-v mono">${esc(u.id)}</span></div>
         <div class="kv"><span class="kv-k">Email</span><span class="kv-v">${esc(u.email || "n/a")}</span></div>
-        <div class="kv"><span class="kv-k">Phone</span><span class="kv-v mono">${esc(userDisplayPhone(u) || "n/a")} ${carrierBadgeHtml(userDisplayPhone(u))}</span></div>
-        <div class="kv"><span class="kv-k">Current Plan</span><span class="kv-v">${esc(u.plan || "none")} (${parsed.maxSlots} slot${parsed.maxSlots > 1 ? "s" : ""})</span></div>
-        <div class="kv"><span class="kv-k">Status</span><span class="kv-v">${esc(u.status || "active")}${u.locked ? " • LOCKED" : ""}</span></div>
-        <div class="kv"><span class="kv-k">Expires</span><span class="kv-v">${fmtDate(Number(u.expiresAtMs || 0))}</span></div>
-        <div class="kv"><span class="kv-k">IP / Device</span><span class="kv-v mono">${esc(u.lastIp || "n/a")} • ${esc(shortHash(u.deviceIdHash))}</span></div>
+        <div class="kv"><span class="kv-k">Plan &amp; Expiry</span><span class="kv-v">${esc(u.plan || "free")} • ${Number(u.expiresAtMs || 0) > 0 ? fmtDate(Number(u.expiresAtMs)) : "No expiry"}</span></div>
+        <div class="kv"><span class="kv-k">Device &amp; OS</span><span class="kv-v">${esc(deviceInfo)}</span></div>
+        <div class="kv"><span class="kv-k">Linked Slots</span><span class="kv-v">${linkedSlots} / ${parsed.maxSlots} slot${parsed.maxSlots > 1 ? "s" : ""}</span></div>
+        <div class="kv"><span class="kv-k">App &amp; Last Active</span><span class="kv-v">${esc(appInfo)}</span></div>
+        <div class="kv"><span class="kv-k">Device ID Hash</span><span class="kv-v mono">${esc(shortHash(u.deviceIdHash))}</span></div>
       `;
-      $("umLockToggle").textContent = u.locked ? "Unlock" : "Lock";
+
+      if ($("userModalTimeline")) {
+        $("userModalTimeline").innerHTML = userPayments.length
+          ? userPayments.slice(0, 12).map((p) => `
+              <div class="timeline-item">
+                <div style="display:flex;justify-content:space-between;gap:8px;">
+                  <strong>${esc(p.planLabel || p.planId || "Plan")} — ${fmtPkr(p.amountPkr)}</strong>
+                  <span class="badge ${p.status === "APPROVED" ? "b-vip" : p.status === "REJECTED" ? "b-danger" : "b-warn"}">${esc(p.status)}</span>
+                </div>
+                <div class="meta">${esc(p.method || "NayaPay")} • TID: <span class="mono">${esc(p.tid || p.id)}</span> • ${fmtDate(tsMs(p.createdAt))}</div>
+                ${p.adminNote ? `<div class="meta" style="color:var(--gold);">Note: ${esc(p.adminNote)}</div>` : ""}
+              </div>
+            `).join("")
+          : `<div class="meta">No payment or plan events for this user yet.</div>`;
+      }
+      if ($("umDirectNoticeText")) $("umDirectNoticeText").value = u.directNotice?.message || "";
+      $("umLockToggle").textContent = isSuspended ? "Unban / Unlock" : "Suspend";
       updateGrantPreview();
       updateUmWaLink();
       $("userModal").classList.remove("hidden");
@@ -2691,12 +2908,24 @@
     }
     $("umExt7").addEventListener("click", async () => { try { await extendUser(activeUserModalId, 7); toast("+7 days added"); openUserModal(activeUserModalId); } catch (e) { explainFsError(e); } });
     $("umExt30").addEventListener("click", async () => { try { await extendUser(activeUserModalId, 30); toast("+30 days added"); openUserModal(activeUserModalId); } catch (e) { explainFsError(e); } });
+    $("umSendDirectNoticeBtn")?.addEventListener("click", async () => {
+      const uid = activeUserModalId;
+      const msg = $("umDirectNoticeText")?.value.trim();
+      if (!uid || !msg) { toast("Type a notice message first."); return; }
+      try {
+        await updateDoc(doc(db, "users", uid), {
+          directNotice: { id: "dn_" + Date.now(), message: msg.slice(0, 240), sentAtMs: Date.now() },
+          updatedAt: serverTimestamp()
+        });
+        toast("Direct notice sent to user!");
+      } catch (e) { explainFsError(e, "Notice send failed"); }
+    });
     $("umLockToggle").addEventListener("click", async () => {
       const u = users.find((x) => x.id === activeUserModalId);
       if (!u) return;
       try {
-        await updateDoc(doc(db, "users", u.id), { locked: !u.locked, status: !u.locked ? "locked" : "active", updatedAt: serverTimestamp() });
-        toast(!u.locked ? "User locked" : "User unlocked");
+        await updateDoc(doc(db, "users", u.id), { locked: !u.locked, status: !u.locked ? "suspended" : "active", updatedAt: serverTimestamp() });
+        toast(!u.locked ? "User suspended" : "User restored");
         $("userModal").classList.add("hidden");
       } catch (e) { explainFsError(e); }
     });
@@ -2785,6 +3014,11 @@
         updateUrl: (() => { const u = $("updUrl").value.trim(); return u.startsWith("https://") ? u.slice(0, 512) : ""; })(),
         updateNotes: $("updNotes").value.trim().slice(0, 600),
         forceUpdate: Boolean($("updForce").checked),
+        paymentsEnabled: $("cfgPaymentsEnabled") ? Boolean($("cfgPaymentsEnabled").checked) : true,
+        freeTrialEnabled: $("cfgTrialEnabled") ? Boolean($("cfgTrialEnabled").checked) : true,
+        maintenanceMode: $("cfgMaintMode") ? Boolean($("cfgMaintMode").checked) : false,
+        maintenanceMessage: $("cfgMaintMsg") ? $("cfgMaintMsg").value.trim().slice(0, 160) : "",
+        minRequiredVersionCode: $("cfgMinAppVer") ? Math.max(0, Math.min(999999, Math.floor(Number($("cfgMinAppVer").value || 0)))) : 0,
         updatedAt: serverTimestamp()
       };
       await setDoc(doc(db, "appConfig", "payments"), payload, { merge: true });
@@ -2795,6 +3029,28 @@
     $("saveCfgBtn").addEventListener("click", async () => {
       try { await pushConfig(currentCfg.revenueResetAtMs); toast("Live config & 9 prices pushed (old rates saved)!"); }
       catch (e) { explainFsError(e, "Config save blocked"); }
+    });
+    $("saveSwitchesBtn")?.addEventListener("click", async () => {
+      try { await pushConfig(currentCfg.revenueResetAtMs); toast("Remote switches saved live!"); }
+      catch (e) { explainFsError(e, "Switch save failed"); }
+    });
+    $("addPromoBtn")?.addEventListener("click", async () => {
+      const code = ($("promoCodeInput")?.value || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24);
+      const type = $("promoTypeInput")?.value === "FIXED" ? "FIXED" : "PERCENT";
+      const val = Math.floor(Number($("promoValueInput")?.value || 0));
+      if (!code || val <= 0 || (type === "PERCENT" && val > 95)) {
+        toast("Enter a valid promo code and value (1–95% or PKR > 0)."); return;
+      }
+      const existing = Array.isArray(currentCfg.promoCodes) ? currentCfg.promoCodes : [];
+      const next = [...existing.filter((x) => x.code !== code), { code, type, value: val, active: true, createdAtMs: Date.now() }];
+      try {
+        await setDoc(doc(db, "appConfig", "payments"), { promoCodes: next, updatedAt: serverTimestamp() }, { merge: true });
+        currentCfg.promoCodes = next;
+        $("promoCodeInput").value = "";
+        $("promoValueInput").value = "";
+        renderPromoCodesList();
+        toast(`Promo code ${code} added!`);
+      } catch (e) { explainFsError(e, "Promo save failed"); }
     });
     $("pushUpdBtn").addEventListener("click", async () => {
       const u = $("updUrl").value.trim();
