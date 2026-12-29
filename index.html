@@ -827,6 +827,117 @@
       animation: fadeUp 0.18s ease;
     }
     .err-text { color: var(--danger); font-size: 12px; font-weight: 700; margin-top: 8px; }
+
+    /*
+     * From Uiverse.io by PriyanshuGupta28 - https://uiverse.io/PriyanshuGupta28/bright-bobcat-12
+     * MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
+     */
+    .gl-loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(5, 11, 8, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 0.25s ease;
+    }
+    .gl-loading-overlay.hidden {
+      display: none;
+    }
+    .gl-loading-label {
+      color: #00ff88;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.45);
+      opacity: 0.9;
+    }
+    .gl-matrix-loader {
+      width: 120px;
+      height: 160px;
+      margin: 12px auto 6px;
+      position: relative;
+      perspective: 800px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      align-items: center;
+    }
+    .gl-matrix-digit {
+      color: #00ff88;
+      font-family: monospace;
+      font-size: 18px;
+      text-align: center;
+      text-shadow: 0 0 5px #00ff88;
+      animation:
+        gl-matrix-fall 2s infinite,
+        gl-matrix-flicker 0.5s infinite;
+      opacity: 0;
+    }
+    .gl-matrix-digit:nth-child(1) { animation-delay: 0.1s; }
+    .gl-matrix-digit:nth-child(2) { animation-delay: 0.3s; }
+    .gl-matrix-digit:nth-child(3) { animation-delay: 0.5s; }
+    .gl-matrix-digit:nth-child(4) { animation-delay: 0.7s; }
+    .gl-matrix-digit:nth-child(5) { animation-delay: 0.9s; }
+    .gl-matrix-digit:nth-child(6) { animation-delay: 1.1s; }
+    .gl-matrix-digit:nth-child(7) { animation-delay: 1.3s; }
+    .gl-matrix-digit:nth-child(8) { animation-delay: 1.5s; }
+    .gl-matrix-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        rgba(0, 255, 136, 0.1) 0%,
+        transparent 70%
+      );
+      animation: gl-matrix-pulse 2s infinite;
+    }
+    @keyframes gl-matrix-fall {
+      0% {
+        transform: translateY(-50px) rotateX(90deg);
+        opacity: 0;
+      }
+      20%,
+      80% {
+        transform: translateY(0) rotateX(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(50px) rotateX(-90deg);
+        opacity: 0;
+      }
+    }
+    @keyframes gl-matrix-flicker {
+      0%,
+      19%,
+      21%,
+      100% {
+        opacity: 0.8;
+      }
+      20% {
+        opacity: 0.2;
+      }
+    }
+    @keyframes gl-matrix-pulse {
+      0%,
+      100% {
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
   </style>
 </head>
 <body data-theme="emerald">
@@ -1589,6 +1700,22 @@
       </div>
       <button id="confirmSendNoticeBtn" class="btn btn-vip btn-full">Send Popup Alert</button>
     </div>
+  </div>
+
+  <!-- From Uiverse.io by PriyanshuGupta28 - https://uiverse.io/PriyanshuGupta28/bright-bobcat-12 (MIT License) -->
+  <div id="glLoadingOverlay" class="gl-loading-overlay" role="status" aria-live="polite" aria-label="Loading">
+    <div class="gl-matrix-loader" aria-hidden="true">
+      <div class="gl-matrix-digit">0</div>
+      <div class="gl-matrix-digit">1</div>
+      <div class="gl-matrix-digit">0</div>
+      <div class="gl-matrix-digit">1</div>
+      <div class="gl-matrix-digit">1</div>
+      <div class="gl-matrix-digit">0</div>
+      <div class="gl-matrix-digit">0</div>
+      <div class="gl-matrix-digit">1</div>
+      <div class="gl-matrix-glow"></div>
+    </div>
+    <div id="glLoadingLabel" class="gl-loading-label">Connecting…</div>
   </div>
 
   <div id="toast" class="hidden"></div>
@@ -3210,16 +3337,52 @@
       unsubs.forEach((u) => { try { u(); } catch {} });
       unsubs = [];
     }
+    let glSyncTimer = null;
+    function showLoadingOverlay(label = "Loading…", autoHideMs = 0) {
+      const overlay = $("glLoadingOverlay");
+      const labelEl = $("glLoadingLabel");
+      if (!overlay) return;
+      if (labelEl) labelEl.textContent = label;
+      overlay.classList.remove("hidden");
+      if (glSyncTimer) { clearTimeout(glSyncTimer); glSyncTimer = null; }
+      if (autoHideMs > 0) {
+        glSyncTimer = setTimeout(() => hideLoadingOverlay(), autoHideMs);
+      }
+    }
+    function hideLoadingOverlay() {
+      const overlay = $("glLoadingOverlay");
+      if (overlay) overlay.classList.add("hidden");
+      if (glSyncTimer) { clearTimeout(glSyncTimer); glSyncTimer = null; }
+    }
+
     function startListeners() {
       stopListeners();
+      let usersLoaded = false;
+      let paymentsLoaded = false;
+      const checkInitialDone = () => {
+        if (usersLoaded && paymentsLoaded) hideLoadingOverlay();
+      };
+      showLoadingOverlay("Syncing live data…", 4500);
       unsubs.push(onSnapshot(collection(db, "users"), (snap) => {
         users = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        usersLoaded = true;
         renderAll();
-      }, (err) => explainFsError(err, "Users sync error")));
+        checkInitialDone();
+      }, (err) => {
+        usersLoaded = true;
+        checkInitialDone();
+        explainFsError(err, "Users sync error");
+      }));
       unsubs.push(onSnapshot(collection(db, "paymentRequests"), (snap) => {
         payments = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        paymentsLoaded = true;
         renderAll();
-      }, (err) => explainFsError(err, "Payments sync error")));
+        checkInitialDone();
+      }, (err) => {
+        paymentsLoaded = true;
+        checkInitialDone();
+        explainFsError(err, "Payments sync error");
+      }));
       unsubs.push(onSnapshot(collection(db, "trialRegistry"), (snap) => {
         trials = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         renderTrials();
@@ -3266,8 +3429,10 @@
     }
     $("signInBtn").addEventListener("click", async () => {
       showAuthErr("");
+      showLoadingOverlay("Signing in…", 8000);
       try { await signInWithPopup(auth, provider); }
       catch (err) {
+        hideLoadingOverlay();
         if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") await signInWithRedirect(auth, provider);
         else showAuthErr(err.message || err.code);
       }
@@ -3280,11 +3445,12 @@
     $("signOutBtn").addEventListener("click", doSignOut);
     $("authSignOutBtn").addEventListener("click", doSignOut);
     $("pinSignOutBtn").addEventListener("click", doSignOut);
-    getRedirectResult(auth).catch((err) => showAuthErr(err.message || err.code));
+    getRedirectResult(auth).catch((err) => { hideLoadingOverlay(); showAuthErr(err.message || err.code); });
 
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
         stopListeners();
+        hideLoadingOverlay();
         $("appScreen").classList.add("hidden");
         $("pinLockScreen").classList.add("hidden");
         $("authScreen").classList.remove("hidden");
@@ -3293,6 +3459,7 @@
         $("authSubtitle").textContent = "Sign in with your verified owner or co-admin Google account to manage live plans, VIP payments, broadcasts & pricing.";
         return;
       }
+      showLoadingOverlay("Verifying access…", 6000);
       const emailHash = await sha256Hex(String(user.email || "").trim().toLowerCase());
       let allowed = Boolean(user.emailVerified && emailHash === OWNER_EMAIL_HASH);
       if (!allowed) {
@@ -3303,6 +3470,7 @@
       }
       if (!allowed) {
         stopListeners();
+        hideLoadingOverlay();
         $("appScreen").classList.add("hidden");
         $("authScreen").classList.remove("hidden");
         $("signInBtn").classList.add("hidden");
