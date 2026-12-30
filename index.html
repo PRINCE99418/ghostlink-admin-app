@@ -1102,6 +1102,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
         Trials
       </button>
+      <button class="tab" data-tab="captures">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Captures
+      </button>
       <button class="tab" data-tab="config">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         Config
@@ -1239,6 +1243,34 @@
         <button class="chip" data-tfilter="banned">Banned</button>
       </div>
       <div id="trialsList"></div>
+    </section>
+
+    <!-- TAB 4B: DEVICE-WISE CAPTURES FEED -->
+    <section id="tab-captures" class="hidden">
+      <div class="card">
+        <div class="row wrap" style="gap:10px;align-items:center;">
+          <div>
+            <h3 style="margin:0;font-size:15.5px;">Device-Wise Captures Feed</h3>
+            <div class="meta">Wi-Fi batch sync (max 400) • Unique deviceId+msgHash • Auto-purge after 7 days.</div>
+          </div>
+          <div class="row" style="gap:8px;">
+            <button id="capSyncBtn" class="btn btn-vip btn-sm">Request Sync</button>
+            <button id="capPurgeBtn" class="btn btn-danger btn-sm">Purge 7d+</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label class="meta" for="capDeviceSelect" style="display:block;margin-bottom:5px;">Select Device</label>
+          <select id="capDeviceSelect" style="width:100%;padding:10px 12px;border-radius:12px;background:var(--input-bg);color:var(--text);border:1px solid var(--border);"></select>
+        </div>
+        <div class="chips" id="captureFilters" style="margin-top:10px;">
+          <button class="chip active" data-cfilter="ALL">All</button>
+          <button class="chip" data-cfilter="deleted">Deleted</button>
+          <button class="chip" data-cfilter="view_once">View-Once</button>
+          <button class="chip" data-cfilter="message">Messages</button>
+        </div>
+        <div class="meta" id="capStatsLine" style="margin-top:8px;">Select a registered device to inspect captured feed.</div>
+      </div>
+      <div id="capturesFeedList"></div>
     </section>
 
     <!-- TAB 5: CONFIG -->
@@ -1523,6 +1555,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
       Trials
     </button>
+    <button class="mnav-btn" data-tab="captures">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Feed
+    </button>
     <button class="mnav-btn" data-tab="config">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       Config
@@ -1739,7 +1775,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore, collection, doc, onSnapshot,
-      getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp
+      getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch, query, where, Timestamp, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const OWNER_EMAIL_HASH = "3bb2223ae1cafb0fb34347017b4cc82833fc48b42ce493a7dd80b1403a5f1be1";
@@ -1863,6 +1899,11 @@
     let users = [];
     let payments = [];
     let trials = [];
+    let devicesList = [];
+    let capturesList = [];
+    let selectedCaptureDeviceId = "";
+    let captureFilter = "ALL";
+    let capturesUnsub = null;
     let adminsListData = [];
     let offerTemplates = [];
     let pricingHistory = {};
@@ -1941,7 +1982,7 @@
     // Dual Nav (Desktop Top Tabs + Mobile Bottom Nav)
     function switchTab(name) {
       document.querySelectorAll("[data-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === name));
-      ["overview", "payments", "users", "trials", "config"].forEach((t) => {
+      ["overview", "payments", "users", "trials", "captures", "config"].forEach((t) => {
         const sec = $(`tab-${t}`);
         if (sec) sec.classList.toggle("hidden", t !== name);
       });
@@ -3347,6 +3388,7 @@
     function stopListeners() {
       unsubs.forEach((u) => { try { u(); } catch {} });
       unsubs = [];
+      if (capturesUnsub) { try { capturesUnsub(); } catch {} capturesUnsub = null; }
     }
     let glSyncTimer = null;
     function showLoadingOverlay(label = "Loading…", autoHideMs = 0) {
@@ -3430,7 +3472,137 @@
         offerTemplates = [...DEFAULT_OFFER_TEMPLATES];
         renderOfferTemplatesBar();
       }));
+      unsubs.push(onSnapshot(collection(db, "devices"), (snap) => {
+        devicesList = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => tsMs(b.updatedAt) - tsMs(a.updatedAt));
+        renderCaptureDevices();
+        if (!selectedCaptureDeviceId && devicesList.length > 0) {
+          selectCaptureDevice(devicesList[0].id);
+        }
+      }, () => {}));
     }
+
+    function renderCaptureDevices() {
+      const sel = $("capDeviceSelect");
+      if (!sel) return;
+      if (!devicesList.length) {
+        sel.innerHTML = `<option value="">No registered devices yet</option>`;
+        return;
+      }
+      sel.innerHTML = devicesList.map((d) => {
+        const userObj = users.find((u) => (u.userId || u.id) === d.userId);
+        const ownerLabel = userObj ? (userDisplayPhone(userObj) || userObj.email || shortHash(d.userId)) : shortHash(d.userId);
+        const selected = d.id === selectedCaptureDeviceId ? "selected" : "";
+        return `<option value="${esc(d.id)}" ${selected}>${esc(d.label || "Android")} • ${esc(ownerLabel)} • ${esc(shortHash(d.id))}</option>`;
+      }).join("");
+    }
+
+    function selectCaptureDevice(deviceId) {
+      if (capturesUnsub) { capturesUnsub(); capturesUnsub = null; }
+      selectedCaptureDeviceId = String(deviceId || "").trim();
+      capturesList = [];
+      renderCaptureDevices();
+      renderCapturesFeed();
+      if (!selectedCaptureDeviceId) return;
+      capturesUnsub = onSnapshot(collection(db, "devices", selectedCaptureDeviceId, "captures"), (snap) => {
+        capturesList = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.capturedAtMs || 0) - Number(a.capturedAtMs || 0));
+        renderCapturesFeed();
+      }, (err) => explainFsError(err, "Captures feed error"));
+    }
+
+    function renderCapturesFeed() {
+      const box = $("capturesFeedList");
+      const stats = $("capStatsLine");
+      if (!box || !stats) return;
+      if (!selectedCaptureDeviceId) {
+        stats.textContent = "No device selected.";
+        box.innerHTML = `<div class="empty">Select a registered device to inspect its cloud-synced captures.</div>`;
+        return;
+      }
+      const filtered = capturesList.filter((c) => captureFilter === "ALL" || c.category === captureFilter);
+      const delCount = capturesList.filter((c) => c.category === "deleted").length;
+      const voCount = capturesList.filter((c) => c.category === "view_once").length;
+      stats.textContent = `${capturesList.length} synced (${delCount} deleted, ${voCount} view-once) • showing ${filtered.length}`;
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty">No captures in this filter for selected device.</div>`;
+        return;
+      }
+      box.innerHTML = filtered.map((c) => {
+        const badgeCls = c.category === "deleted" ? "badge-danger" : (c.category === "view_once" ? "badge-purple" : "badge-vip");
+        const expMs = tsMs(c.expiresAt);
+        const leftLabel = expMs > Date.now() ? `Purges in ${formatCountdown(expMs - Date.now())}` : "Expired (ready to purge)";
+        const diffHtml = c.originalBody && c.originalBody !== c.body
+          ? `<div class="meta" style="margin-top:4px;text-decoration:line-through;opacity:0.75;">${esc(c.originalBody)}</div>`
+          : "";
+        return `<div class="card">
+          <div class="row wrap" style="gap:8px;align-items:center;">
+            <strong>${esc(c.chatName || c.chatJid || "Unknown Chat")}</strong>
+            <span class="badge ${badgeCls}">${esc(String(c.category || "message").toUpperCase())} • ${esc(c.type || "text")}</span>
+          </div>
+          <div class="meta" style="margin-top:3px;">From: ${esc(c.senderName || "Unknown")} • ${esc(fmtDate(Number(c.capturedAtMs || 0)))}</div>
+          <div style="margin-top:8px;white-space:pre-wrap;word-break:break-word;">${esc(c.body || "")}</div>
+          ${diffHtml}
+          <div class="meta" style="margin-top:8px;">hash: ${esc(shortHash(c.msgHash || c.id))} • ${esc(leftLabel)}</div>
+        </div>`;
+      }).join("");
+    }
+
+    $("capDeviceSelect")?.addEventListener("change", (e) => selectCaptureDevice(e.target.value));
+    document.querySelectorAll("[data-cfilter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-cfilter]").forEach((b) => b.classList.toggle("active", b === btn));
+        captureFilter = btn.dataset.cfilter || "ALL";
+        renderCapturesFeed();
+      });
+    });
+
+    $("capSyncBtn")?.addEventListener("click", async () => {
+      if (!selectedCaptureDeviceId) return toast("Select a device first");
+      const dev = devicesList.find((d) => d.id === selectedCaptureDeviceId);
+      if (!dev?.userId) return toast("Device owner UID missing");
+      try {
+        const idemKey = `sync_cap_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const cmdId = (await sha256Hex(idemKey)).slice(0, 32);
+        await setDoc(doc(db, "devices", selectedCaptureDeviceId, "commands", cmdId), {
+          type: "SYNC_CAPTURES",
+          payload: { force: true },
+          status: "queued",
+          idempotencyKey: idemKey,
+          targetUserId: dev.userId,
+          attempts: 0,
+          createdAt: serverTimestamp(),
+          expiresAt: Timestamp.fromMillis(Date.now() + 24 * 3600 * 1000),
+          updatedAt: serverTimestamp()
+        });
+        toast("SYNC_CAPTURES command queued for device");
+      } catch (err) {
+        explainFsError(err, "Sync command failed");
+      }
+    });
+
+    $("capPurgeBtn")?.addEventListener("click", async () => {
+      if (!selectedCaptureDeviceId) return toast("Select a device first");
+      try {
+        const q = query(
+          collection(db, "devices", selectedCaptureDeviceId, "captures"),
+          where("expiresAt", "<=", Timestamp.now())
+        );
+        const snap = await getDocs(q);
+        if (snap.empty) return toast("No expired (7d+) captures found");
+        let removed = 0;
+        for (let i = 0; i < snap.docs.length; i += 400) {
+          const batch = writeBatch(db);
+          const slice = snap.docs.slice(i, i + 400);
+          slice.forEach((d) => batch.delete(d.ref));
+          await batch.commit();
+          removed += slice.length;
+        }
+        toast(`Purged ${removed} expired capture(s)`);
+      } catch (err) {
+        explainFsError(err, "Purge failed");
+      }
+    });
 
     // Auth Flow (Owner email hash + Co-Admin UID allowlist)
     function showAuthErr(msg) {
@@ -3501,7 +3673,7 @@
       $("ownerEmail").textContent = emailHash === OWNER_EMAIL_HASH ? "LIVE • Owner Verified" : "LIVE • Co-Admin";
       hydrateConfigForm();
       const savedTab = localStorage.getItem("wg_last_tab");
-      if (savedTab && ["overview", "payments", "users", "trials", "config"].includes(savedTab)) switchTab(savedTab);
+      if (savedTab && ["overview", "payments", "users", "trials", "captures", "config"].includes(savedTab)) switchTab(savedTab);
       startListeners();
     });
 
