@@ -263,14 +263,14 @@
       max-width: 420px;
       background: linear-gradient(180deg, var(--glass-sheen), transparent 45%), var(--hero-bg);
       color: var(--hero-text);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
       border: 1px solid var(--hero-border);
-      border-radius: 26px;
-      padding: 32px 24px;
+      border-radius: 30px;
+      padding: 34px 26px;
       text-align: center;
-      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65), inset 0 1px 0 var(--glass-rim);
-      animation: fadeUp 0.32s ease;
+      box-shadow: 0 32px 76px rgba(0, 0, 0, 0.62), inset 0 1px 0 var(--glass-rim), inset 0 -0.5px 0 rgba(255, 255, 255, 0.06);
+      animation: fadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .auth-card .sub { color: var(--hero-sub); }
     .brand-hero {
@@ -339,87 +339,94 @@
     }
     .topbar-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-    /* 3-Mode Theme Switcher */
+    /* 3-Mode Theme Switcher (iOS capsule) */
     .theme-switch {
       display: inline-flex; align-items: center;
-      padding: 3px; border-radius: 12px;
+      padding: 3px; border-radius: 999px;
       background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      box-shadow: inset 0 1px 0 var(--glass-rim);
       gap: 2px;
     }
     .theme-btn {
       border: 0; background: transparent; color: var(--muted);
-      font-size: 11px; font-weight: 700; padding: 6px 10px;
-      border-radius: 9px; cursor: pointer; transition: all 0.16s ease;
+      font-size: 11px; font-weight: 700; padding: 6px 11px;
+      border-radius: 999px; cursor: pointer; transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       display: inline-flex; align-items: center; gap: 4px; min-height: 32px;
     }
     .theme-btn:hover { color: var(--text); }
     .theme-btn.active {
       background: var(--accent-soft); color: var(--accent-hi);
       border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
     body[data-theme="light"] .theme-btn.active { color: var(--accent); }
 
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 12px;
+      width: 38px; height: 38px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--card);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
       color: var(--text); display: grid; place-items: center;
-      cursor: pointer; transition: all 0.16s ease; flex: 0 0 auto;
+      cursor: pointer; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); flex: 0 0 auto;
+      box-shadow: inset 0 1px 0 var(--glass-rim);
     }
-    .icon-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .icon-btn:hover { border-color: var(--border-strong); transform: translateY(-1px) scale(1.03); }
 
-    /* Desktop Top Glass Tabs */
+    /* Desktop Top Floating Liquid Glass Capsule Tabs */
     .desktop-tabs {
       display: grid; grid-template-columns: repeat(5, 1fr);
       gap: 4px;
       background: linear-gradient(180deg, var(--glass-sheen), transparent 60%), var(--nav-bg);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
       padding: 5px;
-      border-radius: 16px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      position: sticky; top: 8px; z-index: 25;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--glass-rim);
+      position: sticky; top: 10px; z-index: 25;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-rim), inset 0 -0.5px 0 rgba(255, 255, 255, 0.06);
     }
     .tab {
       border: 0; background: transparent; color: var(--muted);
       font-size: 12px; font-weight: 700; padding: 10px 8px;
-      border-radius: 11px; cursor: pointer;
+      border-radius: 999px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: all 0.18s ease; white-space: nowrap;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); white-space: nowrap;
     }
     .tab:hover { color: var(--text); background: var(--accent-soft); }
     .tab.active {
       background: linear-gradient(135deg, var(--accent-hi), var(--accent));
       color: var(--accent-ink);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .tab svg { width: 15px; height: 15px; }
 
-    /* Mobile Fixed Bottom Nav */
+    /* Mobile Fixed Floating Liquid Glass Capsule Dock (iOS 26 style) */
     .mobile-nav {
       display: none;
-      position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 40;
-      grid-template-columns: repeat(5, 1fr); gap: 2px;
+      position: fixed; left: 14px; right: 14px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40;
+      grid-template-columns: repeat(5, 1fr); gap: 3px;
       background: linear-gradient(180deg, var(--glass-sheen), transparent 55%), var(--nav-bg);
-      backdrop-filter: blur(22px) saturate(145%);
-      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
       border: 1px solid var(--border);
-      border-radius: 20px; padding: 6px 4px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-rim);
+      border-radius: 999px; padding: 6px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.50), inset 0 1px 0 var(--glass-rim), inset 0 -0.5px 0 rgba(255, 255, 255, 0.08);
     }
     .mnav-btn {
       position: relative;
       border: 0; background: transparent; color: var(--muted);
       font-size: 10px; font-weight: 700; padding: 7px 2px 6px;
-      border-radius: 14px; cursor: pointer;
+      border-radius: 999px; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      transition: all 0.16s ease; min-height: 48px; justify-content: center;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); min-height: 48px; justify-content: center;
     }
     .mnav-btn svg { width: 19px; height: 19px; }
     .mnav-btn.active {
       background: var(--accent-soft); color: var(--accent-hi);
-      box-shadow: inset 0 0 0 1px var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), inset 0 0 0 1px var(--border-strong);
     }
     body[data-theme="light"] .mnav-btn.active { color: var(--accent); }
 
@@ -441,20 +448,20 @@
 
     section { animation: fadeUp 0.2s ease; }
 
-    /* Cards & Liquid-Glass Surfaces */
+    /* Cards & iOS Liquid-Glass Surfaces */
     .card {
       background: linear-gradient(180deg, var(--glass-sheen), transparent 42%), var(--card);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px;
+      border-radius: 24px;
+      padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), inset 0 1px 0 var(--glass-rim);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20), inset 0 1px 0 var(--glass-rim), inset 0 -0.5px 0 rgba(255, 255, 255, 0.05);
     }
     .card.vip-glow {
       border-color: rgba(22, 229, 133, 0.65);
-      box-shadow: 0 0 0 1px var(--border-strong), 0 12px 32px rgba(22, 229, 133, 0.14), inset 0 1px 0 var(--glass-rim);
+      box-shadow: 0 0 0 1px var(--border-strong), 0 14px 36px rgba(22, 229, 133, 0.14), inset 0 1px 0 var(--glass-rim);
       background: linear-gradient(155deg, rgba(22, 229, 133, 0.10), var(--card) 42%, rgba(212, 175, 55, 0.08));
     }
     .card.flagged-card {
@@ -466,11 +473,11 @@
       position: relative; overflow: hidden;
       background: linear-gradient(180deg, var(--glass-sheen), transparent 38%), var(--hero-bg);
       color: var(--hero-text);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
       border: 1px solid var(--hero-border);
-      border-radius: 22px; padding: 18px; margin-bottom: 12px;
-      box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+      border-radius: 28px; padding: 20px; margin-bottom: 14px;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim), inset 0 -0.5px 0 rgba(255, 255, 255, 0.06);
     }
     .rev-hero::after {
       content: ""; position: absolute; right: -50px; top: -50px;
@@ -486,23 +493,24 @@
       border: 1px solid var(--hero-border);
       background: rgba(255, 255, 255, 0.06);
       color: var(--hero-text); font-size: 11px; font-weight: 700;
-      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .rev-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
     /* KPI Grid */
     .kpi-grid {
       display: grid; grid-template-columns: repeat(5, 1fr);
-      gap: 8px; margin-bottom: 12px;
+      gap: 9px; margin-bottom: 12px;
     }
     @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .kpi-grid .kpi:last-child { grid-column: span 2; } }
     .kpi {
       background: linear-gradient(180deg, var(--glass-sheen), transparent 46%), var(--card);
-      backdrop-filter: blur(16px) saturate(135%);
-      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
       border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 13px;
-      box-shadow: inset 0 1px 0 var(--glass-rim);
+      border-radius: 20px; padding: 13px 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14), inset 0 1px 0 var(--glass-rim);
     }
     .kpi-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
     .kpi-val { font-size: 22px; font-weight: 850; margin-top: 4px; letter-spacing: -0.02em; }
@@ -536,11 +544,11 @@
       color: var(--muted); margin-bottom: 5px;
     }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
+      width: 100%; padding: 11px 14px; border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--input-bg); color: var(--text);
       font-size: 13.5px; font-family: inherit;
-      outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
@@ -553,9 +561,12 @@
     .chip {
       border: 1px solid var(--border); background: var(--card);
       color: var(--muted); font-size: 11.5px; font-weight: 700;
-      padding: 6px 12px; border-radius: 999px; cursor: pointer;
-      transition: all 0.15s ease; min-height: 32px;
+      padding: 6px 13px; border-radius: 999px; cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); min-height: 32px;
       display: inline-flex; align-items: center; gap: 5px;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: inset 0 1px 0 var(--glass-rim);
     }
     .chip:hover { color: var(--text); border-color: var(--border-strong); }
     .chip.active {
@@ -590,26 +601,26 @@
       animation: pulseDot 1.8s infinite; flex: 0 0 auto;
     }
 
-    /* Buttons */
+    /* Buttons (iOS Liquid Glass Capsules) */
     .btn {
-      border: 1px solid transparent; border-radius: 12px;
+      border: 1px solid transparent; border-radius: 999px;
       font-family: inherit; font-weight: 750; font-size: 13px;
-      padding: 10px 14px; cursor: pointer;
+      padding: 10px 16px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease, border-color 0.15s ease;
       min-height: 40px; text-decoration: none;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 7px 11px; font-size: 11.5px; border-radius: 10px; min-height: 34px; }
+    .btn-sm { padding: 7px 13px; font-size: 11.5px; border-radius: 999px; min-height: 34px; }
     .btn-full { width: 100%; }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent-hi), var(--accent));
       color: var(--accent-ink);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
-    .btn-vip { background: linear-gradient(135deg, #16c47f, #0d9961); color: #03150d; }
-    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-vip { background: linear-gradient(135deg, #16c47f, #0d9961); color: #03150d; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+    .btn-danger { background: var(--danger); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22); }
     .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
     .btn-outline:hover { border-color: var(--border-strong); background: var(--accent-soft); }
     .btn-outline-danger { background: transparent; color: var(--danger); border-color: rgba(255, 92, 92, 0.44); }
