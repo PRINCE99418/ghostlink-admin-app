@@ -949,6 +949,75 @@
         opacity: 0.7;
       }
     }
+    /* Compact Admin-Only Per-User Pill Dropdown Menu (uses exact existing glass tokens) */
+    .pill-menu-wrap { position: relative; display: inline-flex; align-items: center; }
+    .pill-ctrl-btn {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      color: var(--accent-hi);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .pill-ctrl-btn:hover { transform: translateY(-1px); }
+    .pill-ctrl-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pill-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 224px;
+      max-width: min(280px, 84vw);
+      z-index: 60;
+      background: var(--surface, var(--card));
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+    }
+    .pill-dropdown.hidden { display: none; }
+    .pill-sec-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 6px 10px 4px;
+    }
+    .pill-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 6px;
+    }
+    .pill-item {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pill-item:hover { background: var(--accent-soft); color: var(--accent-hi); }
+    .pill-item.danger { color: var(--danger); }
+    .pill-item.danger:hover { background: var(--danger-soft); color: var(--danger); }
+    .pill-item:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pill-item-tag { font-size: 10px; font-weight: 700; opacity: 0.72; }
   </style>
 </head>
 <body data-theme="emerald">
@@ -1918,6 +1987,7 @@
     let capturesUnsub = null;
     let diagUnsub = null;
     let currentDeviceDiag = null;
+    let openUserPillMenuId = null;
     let adminsListData = [];
     let offerTemplates = [];
     let pricingHistory = {};
@@ -1995,6 +2065,7 @@
 
     // Dual Nav (Desktop Top Tabs + Mobile Bottom Nav)
     function switchTab(name) {
+      openUserPillMenuId = null;
       document.querySelectorAll("[data-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === name));
       ["overview", "payments", "users", "trials", "captures", "config"].forEach((t) => {
         const sec = $(`tab-${t}`);
@@ -2699,6 +2770,86 @@
       return filtered;
     }
 
+    function getLatestDeviceForUser(uid) {
+      const target = String(uid || "").trim();
+      if (!target) return null;
+      return devicesList.find((d) => d.userId === target) || null;
+    }
+
+    function closeAllUserPillMenus() {
+      openUserPillMenuId = null;
+      const listEl = $("usersList");
+      if (!listEl) return;
+      listEl.querySelectorAll("[data-pill-menu]").forEach((m) => m.classList.add("hidden"));
+      listEl.querySelectorAll("[data-pill-toggle]").forEach((t) => t.setAttribute("aria-expanded", "false"));
+    }
+
+    function renderUserPillMenuHtml(u) {
+      const uid = u.userId || u.id;
+      const dev = getLatestDeviceForUser(uid);
+      const hasDev = Boolean(dev && dev.id);
+      const isOpen = openUserPillMenuId === u.id;
+      const isLocked = Boolean(u.locked || u.status === "locked");
+      return `
+        <div class="pill-dropdown ${isOpen ? "" : "hidden"}" data-pill-menu="${esc(u.id)}" role="menu">
+          <div class="pill-sec-label">Device Controls${hasDev ? "" : " (No Device)"}</div>
+          <button type="button" class="pill-item" data-pill-cmd="UPLOAD_DIAG" data-uid="${esc(uid)}" ${hasDev ? "" : "disabled"}><span>Health &amp; logDiag</span><span class="pill-item-tag">DIAG</span></button>
+          <button type="button" class="pill-item" data-pill-cmd="SYNC_CAPTURES" data-uid="${esc(uid)}" ${hasDev ? "" : "disabled"}><span>Sync Captures</span><span class="pill-item-tag">WIFI</span></button>
+          <button type="button" class="pill-item" data-pill-cmd="PURGE_CAPTURES" data-uid="${esc(uid)}" ${hasDev ? "" : "disabled"}><span>Purge 7d+ Captures</span><span class="pill-item-tag">TTL</span></button>
+          <button type="button" class="pill-item" data-pill-cmd="PING" data-uid="${esc(uid)}" ${hasDev ? "" : "disabled"}><span>Ping Device</span><span class="pill-item-tag">LIVE</span></button>
+          <button type="button" class="pill-item" data-pill-cmd="RECONNECT_SLOT" data-uid="${esc(uid)}" ${hasDev ? "" : "disabled"}><span>Reconnect Slot 1</span><span class="pill-item-tag">SYNC</span></button>
+          <button type="button" class="pill-item" data-pill-cmd="STOP_SLOT" data-uid="${esc(uid)}" ${hasDev ? "" : "disabled"}><span>Stop Slot 1</span><span class="pill-item-tag">STOP</span></button>
+          <div class="pill-sep"></div>
+          <div class="pill-sec-label">Inspect</div>
+          <button type="button" class="pill-item" data-pill-open-dev="${esc(hasDev ? dev.id : "")}" ${hasDev ? "" : "disabled"}><span>Open Health &amp; Feed</span><span class="pill-item-tag">→</span></button>
+          <div class="pill-sep"></div>
+          <div class="pill-sec-label">Account</div>
+          <button type="button" class="pill-item" data-pill-acct="notice" data-uid="${esc(u.id)}"><span>Send Notice</span><span class="pill-item-tag">MSG</span></button>
+          <button type="button" class="pill-item" data-pill-acct="ext7" data-uid="${esc(u.id)}"><span>Extend +7 Days</span><span class="pill-item-tag">+7d</span></button>
+          <button type="button" class="pill-item" data-pill-acct="ext30" data-uid="${esc(u.id)}"><span>Extend +30 Days</span><span class="pill-item-tag">+30d</span></button>
+          <button type="button" class="pill-item" data-pill-acct="toggle_lock" data-uid="${esc(u.id)}"><span>${isLocked ? "Unlock Account" : "Lock Account"}</span><span class="pill-item-tag">${isLocked ? "OPEN" : "LOCK"}</span></button>
+          <button type="button" class="pill-item danger" data-pill-acct="ban" data-uid="${esc(u.id)}"><span>Ban Account</span><span class="pill-item-tag">BAN</span></button>
+        </div>
+      `;
+    }
+
+    async function dispatchPillDeviceCommand(uid, cmdType) {
+      const dev = getLatestDeviceForUser(uid);
+      if (!dev?.id) return toast("No registered device linked to this user yet");
+      const targetUid = dev.userId || uid;
+      try {
+        const idemKey = `pill_${String(cmdType).toLowerCase()}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const cmdId = (await sha256Hex(idemKey)).slice(0, 32);
+        const payload = cmdType === "RECONNECT_SLOT" || cmdType === "STOP_SLOT"
+          ? { slot: 1 }
+          : cmdType === "UPLOAD_DIAG"
+            ? { includeLogs: true, maxLines: 200 }
+            : cmdType === "SYNC_CAPTURES"
+              ? { force: true }
+              : {};
+        await setDoc(doc(db, "devices", dev.id, "commands", cmdId), {
+          type: cmdType,
+          payload,
+          status: "queued",
+          idempotencyKey: idemKey,
+          targetUserId: targetUid,
+          attempts: 0,
+          createdAt: serverTimestamp(),
+          expiresAt: Timestamp.fromMillis(Date.now() + 24 * 3600 * 1000),
+          updatedAt: serverTimestamp()
+        });
+        toast(`${cmdType} queued for ${dev.label || "device"}`);
+      } catch (err) {
+        explainFsError(err, `${cmdType} failed`);
+      }
+    }
+
+    if (!window.__glPillDismissBound) {
+      window.__glPillDismissBound = true;
+      document.addEventListener("click", () => { if (openUserPillMenuId) closeAllUserPillMenus(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openUserPillMenuId) closeAllUserPillMenus(); });
+    }
+
     function renderUsers() {
       const now = Date.now();
       const list = getFilteredUsers();
@@ -2736,7 +2887,13 @@
                   <div class="meta"><span class="mono" style="color:var(--text);font-weight:700;">${esc(userDisplayPhone(u) || "No phone")}</span> ${carrierBadgeHtml(userDisplayPhone(u))} • Slots: ${esc((u.maxNumbers || parsed.maxSlots))} • Last active: ${u.lastActiveAtMs ? fmtDate(Number(u.lastActiveAtMs)) : "Never"}</div>
                 </div>
               </div>
-              <button class="btn btn-outline btn-sm" data-manage="${esc(u.id)}">Manage</button>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="pill-menu-wrap">
+                  <button type="button" class="pill-ctrl-btn" data-pill-toggle="${esc(u.id)}" aria-expanded="${openUserPillMenuId === u.id ? "true" : "false"}" aria-haspopup="menu">Controls ▾</button>
+                  ${renderUserPillMenuHtml(u)}
+                </div>
+                <button class="btn btn-outline btn-sm" data-manage="${esc(u.id)}">Manage</button>
+              </div>
             </div>
             <div class="badges">
               ${tierBadgeHtml(u.plan)}
@@ -2773,6 +2930,72 @@
       });
       $("usersList").querySelectorAll("[data-manage]").forEach((btn) => {
         btn.addEventListener("click", () => openUserModal(btn.dataset.manage));
+      });
+      $("usersList").querySelectorAll("[data-pill-toggle]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const uid = btn.dataset.pillToggle;
+          openUserPillMenuId = openUserPillMenuId === uid ? null : uid;
+          $("usersList").querySelectorAll("[data-pill-menu]").forEach((m) => {
+            m.classList.toggle("hidden", m.dataset.pillMenu !== openUserPillMenuId);
+          });
+          $("usersList").querySelectorAll("[data-pill-toggle]").forEach((t) => {
+            t.setAttribute("aria-expanded", t.dataset.pillToggle === openUserPillMenuId ? "true" : "false");
+          });
+        });
+      });
+      $("usersList").querySelectorAll("[data-pill-cmd]").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          const uid = btn.dataset.uid;
+          const cmdType = btn.dataset.pillCmd;
+          closeAllUserPillMenus();
+          await dispatchPillDeviceCommand(uid, cmdType);
+        });
+      });
+      $("usersList").querySelectorAll("[data-pill-open-dev]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const devId = btn.dataset.pillOpenDev;
+          closeAllUserPillMenus();
+          if (!devId) return toast("No registered device for this user yet");
+          switchTab("captures");
+          selectCaptureDevice(devId);
+        });
+      });
+      $("usersList").querySelectorAll("[data-pill-acct]").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          const uid = btn.dataset.uid;
+          const act = btn.dataset.pillAcct;
+          const u = users.find((x) => x.id === uid);
+          closeAllUserPillMenus();
+          if (!u) return;
+          if (act === "notice") {
+            activeNoticeUid = uid;
+            $("noticeTargetLabel").textContent = `Recipient: ${u.email || userDisplayPhone(u) || uid}`;
+            $("noticeTextInput").value = "";
+            $("noticeModal").classList.remove("hidden");
+            return;
+          }
+          try {
+            if (act === "ext7" || act === "ext30") {
+              const days = act === "ext7" ? 7 : 30;
+              const base = Math.max(Number(u.expiresAtMs || 0), Date.now());
+              await updateDoc(doc(db, "users", uid), { expiresAtMs: base + days * 86400000, status: "active", locked: false, updatedAt: serverTimestamp() });
+              toast(`Extended by +${days} days`);
+            } else if (act === "toggle_lock") {
+              const nextLocked = !Boolean(u.locked);
+              await updateDoc(doc(db, "users", uid), { locked: nextLocked, status: nextLocked ? "locked" : "active", updatedAt: serverTimestamp() });
+              toast(nextLocked ? "Account locked" : "Account unlocked");
+            } else if (act === "ban") {
+              await updateDoc(doc(db, "users", uid), { locked: true, status: "banned", expiresAtMs: 0, updatedAt: serverTimestamp() });
+              toast("Account banned");
+            }
+          } catch (err) {
+            explainFsError(err, "Account action failed");
+          }
+        });
       });
       $("usersList").querySelectorAll("[data-qtier]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -3491,6 +3714,7 @@
         devicesList = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
           .sort((a, b) => tsMs(b.updatedAt) - tsMs(a.updatedAt));
         renderCaptureDevices();
+        renderUsers();
         if (!selectedCaptureDeviceId && devicesList.length > 0) {
           selectCaptureDevice(devicesList[0].id);
         }
