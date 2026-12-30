@@ -1270,7 +1270,19 @@
         </div>
         <div class="meta" id="capStatsLine" style="margin-top:8px;">Select a registered device to inspect captured feed.</div>
       </div>
-      <div id="capturesFeedList"></div>
+      <div class="card" id="deviceHealthCard" style="margin-top:12px;">
+        <div class="row wrap" style="gap:10px;align-items:center;">
+          <div>
+            <h3 style="margin:0;font-size:15px;">Device Health &amp; Crash Diagnostics</h3>
+            <div class="meta" id="diagUpdatedLine">Select a device to inspect battery, RAM, storage, network, permissions, and last 200 logDiag lines.</div>
+          </div>
+          <button id="capDiagBtn" class="btn btn-outline btn-sm">Upload Health &amp; Logs</button>
+        </div>
+        <div id="deviceHealthBody" style="margin-top:12px;">
+          <div class="empty">No health snapshot uploaded yet. Tap "Upload Health &amp; Logs" to request a live report.</div>
+        </div>
+      </div>
+      <div id="capturesFeedList" style="margin-top:12px;"></div>
     </section>
 
     <!-- TAB 5: CONFIG -->
@@ -1904,6 +1916,8 @@
     let selectedCaptureDeviceId = "";
     let captureFilter = "ALL";
     let capturesUnsub = null;
+    let diagUnsub = null;
+    let currentDeviceDiag = null;
     let adminsListData = [];
     let offerTemplates = [];
     let pricingHistory = {};
@@ -3389,6 +3403,7 @@
       unsubs.forEach((u) => { try { u(); } catch {} });
       unsubs = [];
       if (capturesUnsub) { try { capturesUnsub(); } catch {} capturesUnsub = null; }
+      if (diagUnsub) { try { diagUnsub(); } catch {} diagUnsub = null; }
     }
     let glSyncTimer = null;
     function showLoadingOverlay(label = "Loading…", autoHideMs = 0) {
@@ -3499,9 +3514,12 @@
 
     function selectCaptureDevice(deviceId) {
       if (capturesUnsub) { capturesUnsub(); capturesUnsub = null; }
+      if (diagUnsub) { diagUnsub(); diagUnsub = null; }
       selectedCaptureDeviceId = String(deviceId || "").trim();
       capturesList = [];
+      currentDeviceDiag = null;
       renderCaptureDevices();
+      renderDeviceHealth();
       renderCapturesFeed();
       if (!selectedCaptureDeviceId) return;
       capturesUnsub = onSnapshot(collection(db, "devices", selectedCaptureDeviceId, "captures"), (snap) => {
@@ -3509,6 +3527,111 @@
           .sort((a, b) => Number(b.capturedAtMs || 0) - Number(a.capturedAtMs || 0));
         renderCapturesFeed();
       }, (err) => explainFsError(err, "Captures feed error"));
+      diagUnsub = onSnapshot(doc(db, "devices", selectedCaptureDeviceId, "diagnostics", "latest"), (snap) => {
+        currentDeviceDiag = snap.exists() ? (snap.data() || null) : null;
+        renderDeviceHealth();
+      }, () => {
+        currentDeviceDiag = null;
+        renderDeviceHealth();
+      });
+    }
+
+    function fmtMbGb(mb) {
+      const n = Number(mb || 0);
+      if (!Number.isFinite(n) || n <= 0) return "0 MB";
+      if (n >= 1024) return `${(n / 1024).toFixed(1)} GB`;
+      return `${Math.round(n)} MB`;
+    }
+
+    function renderDeviceHealth() {
+      const body = $("deviceHealthBody");
+      const meta = $("diagUpdatedLine");
+      if (!body || !meta) return;
+      if (!selectedCaptureDeviceId) {
+        meta.textContent = "Select a device to inspect battery, RAM, storage, network, permissions, and last 200 logDiag lines.";
+        body.innerHTML = `<div class="empty">No device selected.</div>`;
+        return;
+      }
+      const d = currentDeviceDiag;
+      if (!d) {
+        meta.textContent = "Waiting for device health report…";
+        body.innerHTML = `<div class="empty">No health snapshot uploaded yet. Tap "Upload Health &amp; Logs" to request a live report.</div>`;
+        return;
+      }
+      const updatedMs = tsMs(d.updatedAt);
+      const modelTxt = d.deviceModel ? `${esc(d.deviceModel)}` : "Android";
+      const sdkTxt = d.androidSdk ? ` • SDK ${esc(String(d.androidSdk))}` : "";
+      const verTxt = d.appVersion ? ` • v${esc(d.appVersion)}` : "";
+      meta.innerHTML = `${modelTxt}${sdkTxt}${verTxt} • Updated ${esc(updatedMs ? fmtDate(updatedMs) : "just now")}`;
+
+      const battPct = Number(d.batteryPct ?? -1);
+      const battLabel = battPct >= 0 ? `${battPct}%${d.batteryCharging ? " ⚡" : ""}` : "N/A";
+      const battNote = d.batteryCharging ? "Charging" : (battPct >= 0 && battPct <= 20 ? "Low battery" : "Discharging");
+      const ramUsed = Number(d.ramUsedMb || 0);
+      const ramTotal = Number(d.ramTotalMb || 0);
+      const ramPct = ramTotal > 0 ? Math.min(100, Math.round((ramUsed / ramTotal) * 100)) : 0;
+      const storFree = Number(d.storageFreeMb || 0);
+      const storTotal = Number(d.storageTotalMb || 0);
+      const netType = String(d.networkType || "OFFLINE").toUpperCase();
+      const netNote = d.networkMetered ? "Metered" : (netType === "OFFLINE" ? "No internet" : "Unmetered");
+
+      const perms = d.permissions && typeof d.permissions === "object" ? d.permissions : {};
+      const permLabels = [
+        ["POST_NOTIFICATIONS", "Notifications"],
+        ["NOTIFICATION_LISTENER", "Listener"],
+        ["BATTERY_OPT_IGNORED", "Battery Free"],
+        ["RECORD_AUDIO", "Mic"],
+        ["CAMERA", "Camera"]
+      ];
+      const permHtml = permLabels.map(([k, lbl]) => {
+        const ok = Boolean(perms[k]);
+        return `<span class="badge ${ok ? "b-vip" : "b-danger"}">${esc(lbl)}: ${ok ? "ON" : "OFF"}</span>`;
+      }).join("");
+
+      const lines = Array.isArray(d.diagLines) ? d.diagLines : [];
+      const diagHtml = lines.length
+        ? `<details style="margin-top:12px;">
+            <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--accent-hi);user-select:none;">Last ${esc(String(lines.length))} logDiag line(s)</summary>
+            <pre class="mono" style="margin:8px 0 0;padding:10px;border-radius:12px;background:rgba(0,0,0,0.28);border:1px solid var(--border);font-size:11px;line-height:1.45;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;">${esc(lines.join("\n"))}</pre>
+          </details>`
+        : `<div class="meta" style="margin-top:10px;">No logDiag lines uploaded yet.</div>`;
+
+      const crashTrace = String(d.lastCrashStacktrace || "").trim();
+      const crashMs = Number(d.lastCrashAtMs || 0);
+      const crashHtml = crashTrace
+        ? `<details style="margin-top:10px;" open>
+            <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--danger);user-select:none;">Latest Crash Stacktrace${crashMs ? ` (${esc(fmtDate(crashMs))})` : ""}</summary>
+            <pre class="mono" style="margin:8px 0 0;padding:10px;border-radius:12px;background:var(--danger-soft);border:1px solid rgba(255,92,92,0.36);color:var(--text);font-size:11px;line-height:1.45;max-height:200px;overflow:auto;white-space:pre-wrap;word-break:break-word;">${esc(crashTrace)}</pre>
+          </details>`
+        : `<div class="meta" style="margin-top:10px;color:var(--vip);">No uncaught crashes recorded.</div>`;
+
+      body.innerHTML = `
+        <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px;">
+          <div class="kpi">
+            <div class="kpi-label">Battery</div>
+            <div class="kpi-val" style="font-size:19px;">${esc(battLabel)}</div>
+            <div class="kpi-note">${esc(battNote)}</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">RAM</div>
+            <div class="kpi-val" style="font-size:19px;">${ramTotal > 0 ? `${ramPct}%` : "N/A"}</div>
+            <div class="kpi-note">${esc(fmtMbGb(ramUsed))} / ${esc(fmtMbGb(ramTotal))}</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Storage Free</div>
+            <div class="kpi-val" style="font-size:19px;">${esc(fmtMbGb(storFree))}</div>
+            <div class="kpi-note">of ${esc(fmtMbGb(storTotal))}</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Network</div>
+            <div class="kpi-val" style="font-size:19px;">${esc(netType)}</div>
+            <div class="kpi-note">${esc(netNote)}</div>
+          </div>
+        </div>
+        <div class="row wrap" style="gap:6px;align-items:center;">${permHtml}</div>
+        ${crashHtml}
+        ${diagHtml}
+      `;
     }
 
     function renderCapturesFeed() {
@@ -3578,6 +3701,30 @@
         toast("SYNC_CAPTURES command queued for device");
       } catch (err) {
         explainFsError(err, "Sync command failed");
+      }
+    });
+
+    $("capDiagBtn")?.addEventListener("click", async () => {
+      if (!selectedCaptureDeviceId) return toast("Select a device first");
+      const dev = devicesList.find((d) => d.id === selectedCaptureDeviceId);
+      if (!dev?.userId) return toast("Device owner UID missing");
+      try {
+        const idemKey = `diag_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const cmdId = (await sha256Hex(idemKey)).slice(0, 32);
+        await setDoc(doc(db, "devices", selectedCaptureDeviceId, "commands", cmdId), {
+          type: "UPLOAD_DIAG",
+          payload: { includeLogs: true, maxLines: 200 },
+          status: "queued",
+          idempotencyKey: idemKey,
+          targetUserId: dev.userId,
+          attempts: 0,
+          createdAt: serverTimestamp(),
+          expiresAt: Timestamp.fromMillis(Date.now() + 24 * 3600 * 1000),
+          updatedAt: serverTimestamp()
+        });
+        toast("UPLOAD_DIAG command queued for device");
+      } catch (err) {
+        explainFsError(err, "Health upload command failed");
       }
     });
 
